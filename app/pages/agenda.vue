@@ -1,8 +1,16 @@
 <script setup lang="ts">
-import { CalendarDays, ChevronRight, X, MapPin, Clock, Navigation, Share2 } from 'lucide-vue-next'
+import { CalendarDays, ChevronRight, X, MapPin, Clock, Navigation, Share2, Copy, MessageCircle, Mail, ExternalLink } from 'lucide-vue-next'
 import { agendaEvents, type AgendaEvent } from '~/data/agenda'
 useSeoMeta({ title: 'Agenda & Booking', description: 'Retrouvez les prochaines dates de NINO ARANGIO et réservez un DJ set.' })
 const route = useRoute()
+const requestUrl = useRequestURL()
+const sharedEvent = computed(() => agendaEvents.find(e => e.id === route.query.event && e.visibility === 'public'))
+const eventUrl = (e: AgendaEvent) => new URL('/agenda?event='+encodeURIComponent(e.id), requestUrl.origin).href
+const eventImage = (e: AgendaEvent) => e.image ? new URL(e.image, requestUrl.origin).href + (e.image.includes('?')?'&':'?') + 'w=1200&h=630&fit=crop&auto=format&q=85' : new URL('/og-image.jpg',requestUrl.origin).href
+const shareDialog = ref<HTMLDialogElement|null>(null)
+const shareTrigger = ref<HTMLButtonElement|null>(null)
+const shareItem = ref<AgendaEvent|null>(null)
+const shareFeedback = ref('')
 const upcoming = computed(() => agendaEvents.filter(e => Date.parse(e.end) >= Date.now()).sort((a,b) => Date.parse(a.start)-Date.parse(b.start)))
 const selected = ref<AgendaEvent | null>(null)
 const panel = ref<HTMLElement | null>(null)
@@ -11,6 +19,18 @@ const notice = ref('')
 const safeDate = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', ...options }).format(new Date(date))
 const compact = (date:string) => new Date(date).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/, 'Z')
 const location = (e:AgendaEvent) => [e.venue,e.address,e.city].filter(Boolean).join(', ')
+const shareText = (e:AgendaEvent) => [e.title+' — NINO ARANGIO',safeDate(e.start,{dateStyle:'full'}),safeDate(e.start,{timeStyle:'short'})+' – '+safeDate(e.end,{timeStyle:'short'})+(e.start.slice(0,10)!==e.end.slice(0,10)?' (le lendemain)':''),location(e),e.description||'DJ set — NINO ARANGIO'].join('\n')
+useSeoMeta({
+  ogTitle: () => sharedEvent.value ? sharedEvent.value.title+' | NINO ARANGIO' : 'Agenda | NINO ARANGIO',
+  ogDescription: () => sharedEvent.value ? shareText(sharedEvent.value).replace(/\n/g,' · ') : 'Retrouvez les prochaines dates de NINO ARANGIO.',
+  ogImage: () => sharedEvent.value ? eventImage(sharedEvent.value) : new URL('/og-image.jpg',requestUrl.origin).href,
+  ogImageAlt: () => sharedEvent.value ? 'Illustration de '+sharedEvent.value.title : 'NINO ARANGIO',
+  ogUrl: () => sharedEvent.value ? eventUrl(sharedEvent.value) : new URL('/agenda',requestUrl.origin).href,
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => sharedEvent.value ? sharedEvent.value.title+' | NINO ARANGIO' : 'Agenda | NINO ARANGIO',
+  twitterDescription: () => sharedEvent.value ? shareText(sharedEvent.value).replace(/\n/g,' · ') : 'Les prochaines dates de NINO ARANGIO.',
+  twitterImage: () => sharedEvent.value ? eventImage(sharedEvent.value) : new URL('/og-image.jpg',requestUrl.origin).href
+})
 const maps = (e:AgendaEvent) => 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(location(e))
 const waze = (e:AgendaEvent) => 'https://www.waze.com/ul?q='+encodeURIComponent(location(e))+'&navigate=yes'
 const apple = (e:AgendaEvent) => 'https://maps.apple.com/?daddr='+encodeURIComponent(location(e))
@@ -29,9 +49,17 @@ async function openEvent(e:AgendaEvent,event?:Event) {
 }
 async function closeEvent() { selected.value=null; notice.value=''; await nextTick(); lastButton.value?.focus() }
 async function share(e:AgendaEvent) {
-  const url=new URL(window.location.href); url.searchParams.set('event',e.id)
-  const text=[e.title,safeDate(e.start,{dateStyle:'full',timeStyle:'short'}),location(e)].join(' — ')
-  try { if(navigator.share) await navigator.share({title:e.title,text,url:url.href}); else { await navigator.clipboard.writeText(text+'\n'+url.href); notice.value='Informations copiées.' } } catch(err) { if((err as Error).name!=='AbortError') notice.value='Partage indisponible. Copiez le lien de la page.' }
+  if(e.visibility !== 'public') return
+  shareItem.value=e; shareFeedback.value=''
+  await nextTick(); shareDialog.value?.showModal()
+}
+function closeShare(){shareDialog.value?.close()}
+async function copyShare(e:AgendaEvent) {
+  try { await navigator.clipboard.writeText(shareText(e)+'\n'+eventUrl(e)); shareFeedback.value='Informations et lien copiés.' } catch { shareFeedback.value='Copiez le lien ci-dessous manuellement.' }
+}
+async function nativeShare(e:AgendaEvent) {
+  const data={title:e.title+' — NINO ARANGIO',text:shareText(e),url:eventUrl(e)}
+  try { if(navigator.share) await navigator.share(data); else await copyShare(e) } catch(err) { if((err as Error).name!=='AbortError') shareFeedback.value='Partage indisponible. Utilisez les autres options.' }
 }
 onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visibility==='public'); if(e) void openEvent(e)})
 </script>
@@ -68,7 +96,7 @@ onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visi
               <div class="actions"><a :href="maps(selected)" target="_blank" rel="noopener noreferrer">Google Maps</a><a :href="apple(selected)" target="_blank" rel="noopener noreferrer">Apple Plans</a><a :href="waze(selected)" target="_blank" rel="noopener noreferrer">Waze</a></div>
               <h3><CalendarDays :size="18"/> Ajouter à mon agenda</h3>
               <div class="actions"><a :href="googleCalendar(selected)" target="_blank" rel="noopener noreferrer">Google Calendar</a><button type="button" @click="downloadCalendar(selected)">Apple Calendar (.ics)</button></div>
-              <button type="button" class="btn share" @click="share(selected)"><Share2 :size="18"/> Partager l’événement</button>
+              <button ref="shareTrigger" type="button" class="btn share" @click="share(selected)"><Share2 :size="18"/> Partager l’événement</button>
               <p role="status">{{ notice }}</p>
             </template>
             <p v-else>Cette prestation est réservée aux invités. Les informations privées ne sont pas diffusées.</p>
@@ -84,6 +112,25 @@ onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visi
         </div>
       </div>
     </section>
+    <dialog ref="shareDialog" class="share-dialog" aria-labelledby="share-heading" @close="shareTrigger?.focus()" @click.self="closeShare">
+      <div v-if="shareItem" class="share-content">
+        <button type="button" class="share-close" aria-label="Fermer le partage" @click="closeShare"><X :size="19"/></button>
+        <span class="eyebrow">Agenda</span>
+        <h2 id="share-heading" class="display title-md">Partager l’événement</h2>
+        <article class="share-preview">
+          <div class="share-image"><img :src="eventImage(shareItem)" alt="Photographie illustrative de l’événement" width="1200" height="630" loading="lazy" decoding="async"/></div>
+          <div class="share-summary"><strong>{{ shareItem.title }}</strong><small>{{ safeDate(shareItem.start,{dateStyle:'long'}) }} · {{ safeDate(shareItem.start,{timeStyle:'short'}) }} – {{ safeDate(shareItem.end,{timeStyle:'short'}) }}</small><small>{{ location(shareItem) }}</small><p>{{ shareItem.description }}</p><small>NINO ARANGIO</small></div>
+        </article>
+        <div class="share-options">
+          <button type="button" @click="nativeShare(shareItem)"><Share2 :size="19"/>Partager</button>
+          <a :href="'https://wa.me/?text='+encodeURIComponent(shareText(shareItem)+'\n'+eventUrl(shareItem))" target="_blank" rel="noopener noreferrer"><MessageCircle :size="19"/>WhatsApp</a>
+          <a :href="'mailto:?subject='+encodeURIComponent(shareItem.title)+'&body='+encodeURIComponent(shareText(shareItem)+'\n'+eventUrl(shareItem))"><Mail :size="19"/>E-mail</a>
+          <button type="button" @click="copyShare(shareItem)"><Copy :size="19"/>Copier</button>
+        </div>
+        <label class="sr-only" for="share-url">Lien de l’événement</label><input id="share-url" class="share-url" :value="eventUrl(shareItem)" readonly @focus="($event.target as HTMLInputElement).select()"/>
+        <small role="status">{{ shareFeedback }}</small>
+      </div>
+    </dialog>
   </div>
 </template>
 <style scoped>
@@ -97,4 +144,6 @@ onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visi
 :deep(.page-hero__glow){opacity:.35;}
 .agenda{padding-block:clamp(24px,4vw,48px)}.agenda__grid{gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.agenda h2,.agenda__panel h2{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:500;margin:0 0 14px;line-height:1.35}.agenda__panel{padding:clamp(18px,2.5vw,30px);gap:12px;background:#0b0b0b;border-color:rgba(219,184,126,.22)}.agenda__panel h2{margin:0}.agenda__panel .lead,.agenda__panel p,.empty p{font-size:.9rem;line-height:1.6}.empty{padding:18px 0;gap:10px}.empty svg{width:18px;height:18px}.booking{justify-self:start;min-height:44px;padding:10px 16px;font-size:.7rem;gap:12px}.agenda__panel small{font-size:.75rem}.date{padding:14px 0;grid-template-columns:66px minmax(0,1fr) 18px;gap:12px}.date__day strong{font-size:1.5rem}.date__text strong{font-size:.95rem}.info{padding-bottom:8px;font-size:.85rem}.actions a,.actions button{font-size:.78rem}.share{justify-self:start;min-height:44px;padding:10px 14px}@media(max-width:900px){.agenda__grid{grid-template-columns:1fr}}
 .date:has(.date__thumb){grid-template-columns:60px 76px minmax(0,1fr) 18px}.date__thumb{aspect-ratio:4/3;overflow:hidden}.date__thumb :deep(img),.event-cover :deep(img){width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.event-cover{margin:0;position:relative;aspect-ratio: 2.8/1;overflow:hidden;background:#151515}.event-cover figcaption{position:absolute;bottom:0;right:0;background:#000c;color:#fff;font-size:.65rem;padding:3px 7px}.close{z-index:2;background:#000;border-radius:50%}.info{flex-wrap:wrap}.info small{font-size:.7rem}@media(max-width:420px){.date:has(.date__thumb){grid-template-columns:48px 56px minmax(0,1fr) 14px;gap:8px}}
+
+.share{background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;color:var(--gold);text-transform:none;letter-spacing:0;font-size:.85rem;justify-content:flex-start}.share:hover{background:none;color:#fff}.share-dialog{width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:#111;color:#fff;border:1px solid rgba(219,184,126,.38);padding:0;border-radius:10px}.share-dialog::backdrop{background:rgba(0,0,0,.76)}.share-content{position:relative;padding:22px;display:grid;gap:14px}.share-content h2{margin:0;font-size:1.35rem;font-weight:500}.share-close{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#dbb87e}.share-preview{border:1px solid var(--line);overflow:hidden;border-radius:5px}.share-image{aspect-ratio:1200/630;background:#222}.share-image img{width:100%;height:100%;object-fit:cover}.share-summary{display:grid;gap:4px;padding:13px;font-size:.85rem}.share-summary strong{font-family:var(--font-display);font-size:1.05rem;font-weight:500}.share-summary small{color:var(--muted)}.share-summary p{margin:4px 0;font-size:.8rem;line-height:1.5}.share-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.share-options button,.share-options a{display:grid;justify-items:center;align-content:center;gap:6px;min-height:60px;font-size:.7rem;background:none;border:1px solid var(--line);color:#fff;border-radius:4px}.share-options svg{color:#dbb87e}.share-options button:hover,.share-options a:hover{border-color:#dbb87e}.share-url{width:100%;min-width:0;background:#080808;border:1px solid var(--line);padding:10px;color:#ccc;font:inherit;font-size:.75rem}.share-content>small{font-size:.75rem;color:#dbb87e}@media(max-width:400px){.share-content{padding:16px}.share-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
