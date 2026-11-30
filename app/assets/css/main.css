@@ -378,3 +378,25 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
 .field label { font-family: var(--font-ui); }
 .signature { font-weight: 500; letter-spacing: -.04em; }
+
+/* Editorial section labels carry the main visual hierarchy. */
+.about__text > .eyebrow,
+.experience__head > .eyebrow,
+.mixes__head > .eyebrow,
+.faq__head > .eyebrow,
+.cta__content > .eyebrow {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: .025em;
+  text-transform: none;
+}
+.about__text > .title-lg,
+.experience__head > .title-lg,
+.mixes__head > .title-lg,
+.faq__head > .title-lg,
+.cta__content > .title-lg {
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1.3;
+}
