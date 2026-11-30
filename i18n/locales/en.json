@@ -1,0 +1,165 @@
+{
+  "a11y": {
+    "skip": "Skip to content",
+    "newTab": "new tab"
+  },
+  "nav": {
+    "home": "Home",
+    "presentation": "About",
+    "experience": "Experience",
+    "mixes": "Mixes",
+    "contact": "Contact"
+  },
+  "lang": {
+    "label": "Choose language",
+    "switchTo": "View the site in {language}"
+  },
+  "header": {
+    "homeAria": "{name} home",
+    "logoAlt": "{name} – DJ & producer",
+    "book": "Book",
+    "bookDate": "Book your date",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation"
+  },
+  "hero": {
+    "cta": "Book your date",
+    "scroll": "Scroll down"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title1": "Italian roots,",
+    "title2": "a passion for music",
+    "p1": "Born in Italy, NINO ARANGIO started mixing in the 90s at private parties, and quickly made a name for himself thanks to his energy and his gift for creating unique moments.",
+    "p2": "Blending house, afro and techno, his musical world mixes warm rhythms, emotion and a festive atmosphere, with one single mission: bringing people together around a positive, unforgettable vibe. Inspired by European club culture and international sounds, over the years he has played in nightclubs, lounge bars, festivals, beach bars and private events across Europe.",
+    "p3": "Known today for his authentic style, his closeness to the crowd and his own productions, NINO ARANGIO turns every set into a true moment of sharing, reunion and celebration.",
+    "promiseAria": "The experience",
+    "promiseTitle": "The {name} experience"
+  },
+  "experience": {
+    "eyebrow": "Services",
+    "title1": "Every party",
+    "title2": "deserves its own soundtrack",
+    "processEyebrow": "How it works",
+    "processTitle1": "From our first conversation",
+    "processTitle2": "to the very last track"
+  },
+  "mixes": {
+    "eyebrow": "Discography",
+    "title": "Productions & DJ sets",
+    "lead": "Discover NINO ARANGIO’s productions and dive into his house, afro and techno world. Listen to his tracks right here.",
+    "listenOn": "Listen on",
+    "listenOnAria": "Listen on {platform} (new tab)",
+    "play": "Play {title}",
+    "pause": "Pause {title}",
+    "progress": "{title} progress",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "error": "Playback unavailable. Please try again.",
+    "soon": "Preview coming soon",
+    "cover": "{title} mix cover"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title1": "Everything",
+    "title2": "you’re wondering about"
+  },
+  "cta": {
+    "eyebrow": "Availability & bookings",
+    "title1": "Let’s create a party",
+    "title2": "that feels like you",
+    "button": "Contact me / Book"
+  },
+  "footer": {
+    "aria": "Footer",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "rights": "All rights reserved",
+    "legal": "Legal notice",
+    "privacy": "Privacy",
+    "madeBy": "Website by Alerya"
+  },
+  "pages": {
+    "home": {
+      "title": "DJ & producer in France and Sicily"
+    },
+    "presentation": {
+      "title": "About",
+      "description": "From the 90s to today, discover the journey of NINO ARANGIO, house, afro and techno DJ and producer, in France and Sicily.",
+      "eyebrow": "About",
+      "heroTitle": "A life in rhythm with music"
+    },
+    "experience": {
+      "title": "Experience & references",
+      "description": "Discover the bookings and collaborations of NINO ARANGIO, house DJ and producer in Loire-Atlantique, France.",
+      "eyebrow": "Experience",
+      "heroTitle": "Parties that feel like you",
+      "intro": "Weddings, corporate events, clubs, bars and nightclubs in France and Sicily.",
+      "refsEyebrow": "Journey & collaborations",
+      "refsTitle1": "Venues, encounters,",
+      "refsTitle2": "musical stories.",
+      "refsLead": "A selection of public bookings and artistic collaborations by NINO ARANGIO in Loire-Atlantique, France.",
+      "credit": "Illustrative image · Unsplash"
+    },
+    "mixes": {
+      "title": "Musical world",
+      "description": "Listen to NINO ARANGIO’s productions right on his website and find his music on streaming platforms.",
+      "eyebrow": "Musical world",
+      "heroTitle": "Productions & DJ sets"
+    },
+    "contact": {
+      "title": "Contact & booking",
+      "description": "Book {name} for your club, party or private event: tell me your date, venue and wishes, and I’ll get back to you quickly.",
+      "eyebrow": "Availability & bookings",
+      "heroTitle": "Let’s talk about your party",
+      "intro": "Your date, your venue, your wishes: tell me a little more and I’ll get back to you quickly with my availability and a tailor-made proposal.",
+      "reach": "Get in touch",
+      "quote": "“Every party is unique. So is the music.”",
+      "successEyebrow": "Request sent",
+      "successTitle": "Thank you, your message has arrived.",
+      "successText": "I’ll get back to you very soon with my availability for your date.",
+      "backHome": "Back to home",
+      "formEyebrow": "Your event",
+      "formTitle": "Let’s imagine your party.",
+      "required": "Fields marked with an asterisk are required.",
+      "name": "Full name *",
+      "email": "Email *",
+      "phone": "Phone",
+      "eventType": "Type of event *",
+      "date": "Event date *",
+      "guests": "Number of guests",
+      "guestsPlaceholder": "e.g. 120",
+      "place": "Venue",
+      "placePlaceholder": "Club, city, private venue…",
+      "message": "Your wishes *",
+      "messagePlaceholder": "Desired mood, music styles, key moments…",
+      "honeypot": "Do not fill in",
+      "consent": "I agree that my information may be used to respond to my request.",
+      "learnMore": "Learn more",
+      "sending": "Sending…",
+      "submit": "Send my request",
+      "errorDefault": "Something went wrong. Please try again or contact me on Instagram."
+    },
+    "legal": {
+      "title": "Legal notice",
+      "description": "Legal notice of the {name} website.",
+      "eyebrow": "Information"
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "description": "How {name} processes personal data submitted through the website.",
+      "eyebrow": "Information"
+    }
+  },
+  "error": {
+    "notFoundTitle": "Page not found",
+    "errorTitle": "Error",
+    "notFoundHeading": "This page has left the dancefloor.",
+    "errorHeading": "A small technical issue.",
+    "notFoundText": "The page you’re looking for doesn’t exist or has been moved.",
+    "errorText": "Please try again in a moment.",
+    "back": "Back to home"
+  }
+}

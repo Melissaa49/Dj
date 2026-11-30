@@ -2,30 +2,32 @@
 import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
+const { t } = useI18n()
+const localePath = useLocalePath()
 
 useSeoMeta({
-  title: props.error.statusCode === 404 ? 'Page introuvable' : 'Erreur',
+  title: () => props.error.statusCode === 404 ? t('error.notFoundTitle') : t('error.errorTitle'),
   robots: 'noindex'
 })
 
 const isDev = import.meta.dev
 if (import.meta.client) console.error('[erreur]', props.error)
 
-const handleClear = () => clearError({ redirect: '/' })
+const handleClear = () => clearError({ redirect: localePath('/') })
 </script>
 
 <template>
   <div class="error">
     <span class="eyebrow">{{ error.statusCode }}</span>
     <h1 class="display title-lg">
-      {{ error.statusCode === 404 ? 'Cette page a quitté la piste.' : 'Un petit souci technique.' }}
+      {{ error.statusCode === 404 ? t('error.notFoundHeading') : t('error.errorHeading') }}
     </h1>
     <p class="lead">
-      {{ error.statusCode === 404 ? 'La page demandée n’existe pas ou a été déplacée.' : 'Réessayez dans un instant.' }}
+      {{ error.statusCode === 404 ? t('error.notFoundText') : t('error.errorText') }}
     </p>
     <pre v-if="isDev && error.statusCode !== 404" class="error__debug">{{ error.message }}{{ error.stack ? '\n\n' + error.stack : '' }}</pre>
     <button class="btn" type="button" @click="handleClear">
-      Retour à l'accueil
+      {{ t('error.back') }}
       <UiArrowIcon />
     </button>
   </div>

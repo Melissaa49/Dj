@@ -1,6 +1,17 @@
+<script setup lang="ts">
+// Balises de langue : <html lang>, liens hreflang (fr / en / it / x-default), og:locale.
+const head = useLocaleHead({ seo: true })
+
+useHead(() => ({
+  htmlAttrs: { lang: head.value.htmlAttrs?.lang },
+  link: [...(head.value.link ?? [])],
+  meta: [...(head.value.meta ?? [])]
+}))
+</script>
+
 <template>
   <div class="app">
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <a class="skip-link" href="#contenu">{{ $t('a11y.skip') }}</a>
     <LayoutAppHeader />
     <main id="contenu">
       <NuxtPage />

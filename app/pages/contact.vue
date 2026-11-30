@@ -1,19 +1,28 @@
 <script setup lang="ts">
 import { Instagram, Mail, MapPin, Phone } from 'lucide-vue-next'
-import { eventTypes, site } from '~/data/site'
+import { site } from '~/data/site'
+
+const { t, locale } = useI18n()
+const content = useContent()
+const localePath = useLocalePath()
 
 useSeoMeta({
-  title: 'Contact & réservation',
-  description: `Réservez ${site.name} pour votre club, votre soirée ou votre événement privé : indiquez votre date, votre lieu et vos envies, je vous réponds rapidement.`
+  title: () => t('pages.contact.title'),
+  description: () => t('pages.contact.description', { name: site.name })
 })
 
 const today = new Date().toISOString().slice(0, 10)
+
+// Le libellé affiché suit la langue ; la valeur envoyée reste en français (e-mail reçu par le DJ).
+const eventTypeOptions = computed(() =>
+  content.value.eventTypes.map((label, i) => ({ label, value: eventTypeValues[i] ?? label }))
+)
 
 const form = reactive({
   name: '',
   email: '',
   phone: '',
-  eventType: eventTypes[0],
+  eventType: eventTypeValues[0],
   date: '',
   place: '',
   guests: '',
@@ -30,11 +39,11 @@ const submit = async () => {
   status.value = 'sending'
   errorMessage.value = ''
   try {
-    await $fetch('/api/contact', { method: 'POST', body: { ...form } })
+    await $fetch('/api/contact', { method: 'POST', body: { ...form, locale: locale.value } })
     status.value = 'sent'
   } catch (err: unknown) {
     const e = err as { data?: { statusMessage?: string, message?: string } }
-    errorMessage.value = e.data?.message || e.data?.statusMessage ||'Une erreur est survenue. Réessayez ou contactez-moi sur Instagram.'
+    errorMessage.value = e.data?.message || e.data?.statusMessage || t('pages.contact.errorDefault')
     status.value = 'error'
   }
 }
@@ -43,92 +52,92 @@ const submit = async () => {
 <template>
   <div>
     <UiPageHero
-      eyebrow="Disponibilités & réservations"
-      title="Parlons de votre soirée"
-      intro="Votre date, votre lieu, vos envies : dites-m'en un peu plus et je reviens vers vous rapidement avec mes disponibilités et une proposition sur mesure."
+      :eyebrow="t('pages.contact.eyebrow')"
+      :title="t('pages.contact.heroTitle')"
+      :intro="t('pages.contact.intro')"
     />
 
     <section class="section contact theme-light">
       <div class="contact__inner container">
         <aside class="contact__info">
           <div class="contact__block">
-            <span class="eyebrow">Me joindre</span>
+            <span class="eyebrow">{{ t('pages.contact.reach') }}</span>
             <a v-if="site.email && site.email !== 'contact@djnino.fr'" :href="`mailto:${site.email}`" class="contact__line"><Mail :size="18" :stroke-width="1" aria-hidden="true" />{{ site.email }}</a>
             <a v-if="site.phoneHref && site.phoneHref !== '+33600000000'" :href="`tel:${site.phoneHref}`" class="contact__line"><Phone :size="18" :stroke-width="1" aria-hidden="true" />{{ site.phone }}</a>
-            <span class="contact__line"><MapPin :size="18" :stroke-width="1" aria-hidden="true" />{{ site.zone }}</span>
+            <span class="contact__line"><MapPin :size="18" :stroke-width="1" aria-hidden="true" />{{ content.zone }}</span>
             <a :href="site.instagram" target="_blank" rel="noopener" class="contact__line"><Instagram :size="18" :stroke-width="1" aria-hidden="true" />Instagram</a>
           </div>
 
           <div class="contact__block contact__quote">
-            <p class="display">« Chaque soirée est unique. La musique aussi. »</p>
+            <p class="display">{{ t('pages.contact.quote') }}</p>
             <span class="signature">{{ site.signature }}</span>
           </div>
         </aside>
 
         <div class="contact__form-wrap">
           <div v-if="status === 'sent'" class="contact__success" role="status">
-            <span class="eyebrow">Demande envoyée</span>
-            <h2 class="display title-md">Merci, votre message est bien arrivé.</h2>
-            <p class="lead">Je reviens vers vous très vite avec mes disponibilités pour votre date.</p>
-            <NuxtLink to="/" class="btn">Retour à l'accueil<UiArrowIcon /></NuxtLink>
+            <span class="eyebrow">{{ t('pages.contact.successEyebrow') }}</span>
+            <h2 class="display title-md">{{ t('pages.contact.successTitle') }}</h2>
+            <p class="lead">{{ t('pages.contact.successText') }}</p>
+            <NuxtLink :to="localePath('/')" class="btn">{{ t('pages.contact.backHome') }}<UiArrowIcon /></NuxtLink>
           </div>
 
           <form v-else class="form" @submit.prevent="submit">
-            <div class="form__intro"><span class="eyebrow">Votre événement</span><h2 class="display title-md">Imaginons votre soirée.</h2><p>Les champs marqués d’un astérisque sont obligatoires.</p></div>
+            <div class="form__intro"><span class="eyebrow">{{ t('pages.contact.formEyebrow') }}</span><h2 class="display title-md">{{ t('pages.contact.formTitle') }}</h2><p>{{ t('pages.contact.required') }}</p></div>
             <div class="form__grid">
               <div class="field">
-                <label for="name">Nom & prénom *</label>
+                <label for="name">{{ t('pages.contact.name') }}</label>
                 <input id="name" v-model.trim="form.name" type="text" autocomplete="name" required>
               </div>
               <div class="field">
-                <label for="email">E-mail *</label>
+                <label for="email">{{ t('pages.contact.email') }}</label>
                 <input id="email" v-model.trim="form.email" type="email" autocomplete="email" required>
               </div>
               <div class="field">
-                <label for="phone">Téléphone</label>
+                <label for="phone">{{ t('pages.contact.phone') }}</label>
                 <input id="phone" v-model.trim="form.phone" type="tel" autocomplete="tel">
               </div>
               <div class="field">
-                <label for="eventType">Type d'événement *</label>
+                <label for="eventType">{{ t('pages.contact.eventType') }}</label>
                 <select id="eventType" v-model="form.eventType" required>
-                  <option v-for="type in eventTypes" :key="type" :value="type">{{ type }}</option>
+                  <option v-for="type in eventTypeOptions" :key="type.value" :value="type.value">{{ type.label }}</option>
                 </select>
               </div>
               <div class="field">
-                <label for="date">Date de l'événement *</label>
+                <label for="date">{{ t('pages.contact.date') }}</label>
                 <input id="date" v-model="form.date" type="date" :min="today" required>
               </div>
               <div class="field">
-                <label for="guests">Nombre d'invités</label>
-                <input id="guests" v-model="form.guests" type="number" min="1" inputmode="numeric" placeholder="Ex. 120">
+                <label for="guests">{{ t('pages.contact.guests') }}</label>
+                <input id="guests" v-model="form.guests" type="number" min="1" inputmode="numeric" :placeholder="t('pages.contact.guestsPlaceholder')">
               </div>
               <div class="field field--full">
-                <label for="place">Lieu de réception</label>
-                <input id="place" v-model.trim="form.place" type="text" placeholder="Club, ville, lieu privé…">
+                <label for="place">{{ t('pages.contact.place') }}</label>
+                <input id="place" v-model.trim="form.place" type="text" :placeholder="t('pages.contact.placePlaceholder')">
               </div>
               <div class="field field--full">
-                <label for="message">Vos envies *</label>
-                <textarea id="message" v-model.trim="form.message" required placeholder="Ambiance souhaitée, styles musicaux, moments clés…" />
+                <label for="message">{{ t('pages.contact.message') }}</label>
+                <textarea id="message" v-model.trim="form.message" required :placeholder="t('pages.contact.messagePlaceholder')" />
               </div>
             </div>
 
             <div class="form__hp" aria-hidden="true">
-              <label for="website">Ne pas remplir</label>
+              <label for="website">{{ t('pages.contact.honeypot') }}</label>
               <input id="website" v-model="form.website" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <label class="form__consent">
               <input v-model="form.consent" type="checkbox" required>
               <span>
-                J'accepte que mes informations soient utilisées pour répondre à ma demande.
-                <NuxtLink to="/politique-confidentialite">En savoir plus</NuxtLink>
+                {{ t('pages.contact.consent') }}
+                <NuxtLink :to="localePath('/politique-confidentialite')">{{ t('pages.contact.learnMore') }}</NuxtLink>
               </span>
             </label>
 
             <p v-if="status === 'error'" class="form__error" role="alert">{{ errorMessage }}</p>
 
             <button type="submit" class="btn btn--solid form__submit" :disabled="status === 'sending'">
-              {{ status === 'sending' ? 'Envoi en cours…' : 'Envoyer ma demande' }}
+              {{ status === 'sending' ? t('pages.contact.sending') : t('pages.contact.submit') }}
               <UiArrowIcon />
             </button>
           </form>

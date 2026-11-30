@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { faq } from '~/data/site'
+const content = useContent()
 
-useHead({
+useHead(() => ({
   script: [
     {
+      key: 'faq-schema',
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: faq.map(item => ({
+        mainEntity: content.value.faq.map(item => ({
           '@type': 'Question',
           name: item.q,
           acceptedAnswer: { '@type': 'Answer', text: item.a }
@@ -16,19 +17,19 @@ useHead({
       })
     }
   ]
-})
+}))
 </script>
 
 <template>
   <section id="faq" class="faq section theme-light" aria-labelledby="faq-title">
     <div class="faq__inner container">
       <header class="faq__head">
-        <span v-reveal class="eyebrow">Questions fréquentes</span>
-        <h2 id="faq-title" v-reveal="100" class="display title-lg">Tout ce que<br>vous vous demandez</h2>
+        <span v-reveal class="eyebrow">{{ $t('faq.eyebrow') }}</span>
+        <h2 id="faq-title" v-reveal="100" class="display title-lg">{{ $t('faq.title1') }}<br>{{ $t('faq.title2') }}</h2>
       </header>
 
       <div class="faq__list">
-        <details v-for="(item, i) in faq" :key="item.q" v-reveal="i * 80" class="faq__item">
+        <details v-for="(item, i) in content.faq" :key="item.q" v-reveal="i * 80" class="faq__item">
           <summary>
             <span>{{ item.q }}</span>
             <span class="faq__plus" aria-hidden="true" />

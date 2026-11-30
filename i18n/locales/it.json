@@ -1,0 +1,165 @@
+{
+  "a11y": {
+    "skip": "Vai al contenuto",
+    "newTab": "nuova scheda"
+  },
+  "nav": {
+    "home": "Home",
+    "presentation": "Chi sono",
+    "experience": "Esperienza",
+    "mixes": "Mix",
+    "contact": "Contatti"
+  },
+  "lang": {
+    "label": "Scegli la lingua",
+    "switchTo": "Visualizza il sito in {language}"
+  },
+  "header": {
+    "homeAria": "Home {name}",
+    "logoAlt": "{name} – DJ & producer",
+    "book": "Prenota",
+    "bookDate": "Prenota la tua data",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "mainNav": "Navigazione principale",
+    "mobileNav": "Navigazione mobile"
+  },
+  "hero": {
+    "cta": "Prenota la tua data",
+    "scroll": "Scopri di più"
+  },
+  "about": {
+    "eyebrow": "Chi sono",
+    "title1": "Radici italiane,",
+    "title2": "una passione per la musica",
+    "p1": "Nato in Italia, NINO ARANGIO inizia a mixare negli anni ’90 durante feste private, facendosi notare rapidamente per la sua energia e la sua capacità di creare momenti unici.",
+    "p2": "Tra house, afro e techno, il suo universo musicale unisce ritmi caldi, emozione e atmosfera di festa, con un’unica missione: riunire le persone attorno a una vibe positiva e indimenticabile. Ispirato dalla cultura club europea e dalle sonorità internazionali, negli anni si è esibito in discoteche, lounge bar, festival, beach bar ed eventi privati in tutta Europa.",
+    "p3": "Oggi riconosciuto per il suo stile autentico, la vicinanza al pubblico e le sue produzioni, NINO ARANGIO trasforma ogni set in un vero momento di condivisione, di ritrovo e di festa.",
+    "promiseAria": "L’esperienza",
+    "promiseTitle": "L’esperienza {name}"
+  },
+  "experience": {
+    "eyebrow": "Servizi",
+    "title1": "Ogni serata",
+    "title2": "merita la sua colonna sonora",
+    "processEyebrow": "Come funziona",
+    "processTitle1": "Dal nostro primo contatto",
+    "processTitle2": "all’ultimo brano"
+  },
+  "mixes": {
+    "eyebrow": "Discografia",
+    "title": "Produzioni & DJ set",
+    "lead": "Scopri le produzioni di NINO ARANGIO e immergiti nel suo universo house, afro e techno. Ascolta i suoi brani direttamente qui.",
+    "listenOn": "Ascolta su",
+    "listenOnAria": "Ascolta su {platform} (nuova scheda)",
+    "play": "Ascolta {title}",
+    "pause": "Metti in pausa {title}",
+    "progress": "Avanzamento di {title}",
+    "mute": "Disattiva l’audio",
+    "unmute": "Riattiva l’audio",
+    "error": "Riproduzione non disponibile. Riprova.",
+    "soon": "Anteprima presto disponibile",
+    "cover": "Copertina del mix {title}"
+  },
+  "faq": {
+    "eyebrow": "Domande frequenti",
+    "title1": "Tutto quello",
+    "title2": "che vuoi sapere"
+  },
+  "cta": {
+    "eyebrow": "Disponibilità & prenotazioni",
+    "title1": "Creiamo insieme una serata",
+    "title2": "che ti somigli",
+    "button": "Contattami / Prenota"
+  },
+  "footer": {
+    "aria": "Piè di pagina",
+    "navigation": "Navigazione",
+    "contact": "Contatti",
+    "rights": "Tutti i diritti riservati",
+    "legal": "Note legali",
+    "privacy": "Privacy",
+    "madeBy": "Sito realizzato da Alerya"
+  },
+  "pages": {
+    "home": {
+      "title": "DJ & producer in Francia e in Sicilia"
+    },
+    "presentation": {
+      "title": "Chi sono",
+      "description": "Dagli anni ’90 a oggi, scopri il percorso di NINO ARANGIO, DJ e producer house, afro e techno, in Francia e in Sicilia.",
+      "eyebrow": "Chi sono",
+      "heroTitle": "Una vita al ritmo della musica"
+    },
+    "experience": {
+      "title": "Esperienza & referenze",
+      "description": "Scopri le date e le collaborazioni di NINO ARANGIO, DJ e producer house nella Loira Atlantica, in Francia.",
+      "eyebrow": "Esperienza",
+      "heroTitle": "Serate che ti somigliano",
+      "intro": "Matrimoni, eventi aziendali, club, bar e discoteche in Francia e in Sicilia.",
+      "refsEyebrow": "Percorso & collaborazioni",
+      "refsTitle1": "Luoghi, incontri,",
+      "refsTitle2": "storie musicali.",
+      "refsLead": "Una selezione di date pubbliche e collaborazioni artistiche di NINO ARANGIO nella Loira Atlantica, in Francia.",
+      "credit": "Immagine illustrativa · Unsplash"
+    },
+    "mixes": {
+      "title": "Universo musicale",
+      "description": "Ascolta le produzioni di NINO ARANGIO direttamente sul suo sito e ritrova il suo universo musicale sulle piattaforme di streaming.",
+      "eyebrow": "Universo musicale",
+      "heroTitle": "Produzioni & DJ set"
+    },
+    "contact": {
+      "title": "Contatti & prenotazioni",
+      "description": "Prenota {name} per il tuo club, la tua festa o il tuo evento privato: indicami data, location e desideri, ti rispondo rapidamente.",
+      "eyebrow": "Disponibilità & prenotazioni",
+      "heroTitle": "Parliamo della tua serata",
+      "intro": "La tua data, la location, i tuoi desideri: raccontami qualcosa in più e ti ricontatto rapidamente con le mie disponibilità e una proposta su misura.",
+      "reach": "Contattami",
+      "quote": "« Ogni serata è unica. Anche la musica. »",
+      "successEyebrow": "Richiesta inviata",
+      "successTitle": "Grazie, il tuo messaggio è arrivato.",
+      "successText": "Ti ricontatto al più presto con le mie disponibilità per la tua data.",
+      "backHome": "Torna alla home",
+      "formEyebrow": "Il tuo evento",
+      "formTitle": "Immaginiamo la tua serata.",
+      "required": "I campi contrassegnati da un asterisco sono obbligatori.",
+      "name": "Nome e cognome *",
+      "email": "E-mail *",
+      "phone": "Telefono",
+      "eventType": "Tipo di evento *",
+      "date": "Data dell’evento *",
+      "guests": "Numero di ospiti",
+      "guestsPlaceholder": "Es. 120",
+      "place": "Location",
+      "placePlaceholder": "Club, città, location privata…",
+      "message": "I tuoi desideri *",
+      "messagePlaceholder": "Atmosfera desiderata, generi musicali, momenti chiave…",
+      "honeypot": "Non compilare",
+      "consent": "Accetto che i miei dati vengano utilizzati per rispondere alla mia richiesta.",
+      "learnMore": "Scopri di più",
+      "sending": "Invio in corso…",
+      "submit": "Invia la richiesta",
+      "errorDefault": "Si è verificato un errore. Riprova o contattami su Instagram."
+    },
+    "legal": {
+      "title": "Note legali",
+      "description": "Note legali del sito {name}.",
+      "eyebrow": "Informazioni"
+    },
+    "privacy": {
+      "title": "Informativa sulla privacy",
+      "description": "Come {name} tratta i dati personali trasmessi tramite il sito.",
+      "eyebrow": "Informazioni"
+    }
+  },
+  "error": {
+    "notFoundTitle": "Pagina non trovata",
+    "errorTitle": "Errore",
+    "notFoundHeading": "Questa pagina ha lasciato la pista.",
+    "errorHeading": "Un piccolo problema tecnico.",
+    "notFoundText": "La pagina richiesta non esiste o è stata spostata.",
+    "errorText": "Riprova tra un istante.",
+    "back": "Torna alla home"
+  }
+}

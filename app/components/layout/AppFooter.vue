@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { navLinks, site } from '~/data/site'
 
+const content = useContent()
+const localePath = useLocalePath()
+
 const year = new Date().getFullYear()
 </script>
 
@@ -8,21 +11,21 @@ const year = new Date().getFullYear()
   <footer class="footer">
     <div class="footer__inner container">
       <div class="footer__brand">
-        <NuxtLink to="/" class="footer__logo display">{{ site.name }}</NuxtLink>
-        <p class="footer__tagline">{{ site.tagline }}</p>
+        <NuxtLink :to="localePath('/')" class="footer__logo display">{{ site.name }}</NuxtLink>
+        <p class="footer__tagline">{{ content.tagline }}</p>
         <p class="signature" aria-hidden="true">{{ site.signature }}</p>
       </div>
 
-      <nav class="footer__col" aria-label="Pied de page">
-        <span class="eyebrow">Navigation</span>
-        <NuxtLink v-for="link in navLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
+      <nav class="footer__col" :aria-label="$t('footer.aria')">
+        <span class="eyebrow">{{ $t('footer.navigation') }}</span>
+        <NuxtLink v-for="link in navLinks" :key="link.to" :to="localePath(link.to)">{{ $t(`nav.${link.key}`) }}</NuxtLink>
       </nav>
 
       <div class="footer__col">
-        <span class="eyebrow">Contact</span>
+        <span class="eyebrow">{{ $t('footer.contact') }}</span>
         <a :href="`mailto:${site.email}`">{{ site.email }}</a>
         <a :href="`tel:${site.phoneHref}`">{{ site.phone }}</a>
-        <span>{{ site.zone }}</span>
+        <span>{{ content.zone }}</span>
         <div class="footer__social">
           <a :href="site.instagram" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
           <a :href="site.soundcloud" target="_blank" rel="noopener" aria-label="SoundCloud">SoundCloud</a>
@@ -31,11 +34,11 @@ const year = new Date().getFullYear()
     </div>
 
     <div class="footer__bottom container">
-      <span>© {{ year }} {{ site.name }} — Tous droits réservés</span>
+      <span>© {{ year }} {{ site.name }} — {{ $t('footer.rights') }}</span>
       <div class="footer__legal">
-        <NuxtLink to="/mentions-legales">Mentions légales</NuxtLink>
-        <NuxtLink to="/politique-confidentialite">Confidentialité</NuxtLink>
-        <a href="https://www.alerya.fr" target="_blank" rel="noopener">Site créé par Alerya</a>
+        <NuxtLink :to="localePath('/mentions-legales')">{{ $t('footer.legal') }}</NuxtLink>
+        <NuxtLink :to="localePath('/politique-confidentialite')">{{ $t('footer.privacy') }}</NuxtLink>
+        <a href="https://www.alerya.fr" target="_blank" rel="noopener">{{ $t('footer.madeBy') }}</a>
       </div>
     </div>
   </footer>

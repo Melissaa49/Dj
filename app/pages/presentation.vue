@@ -1,10 +1,15 @@
 <script setup lang="ts">
-useSeoMeta({ title: "Présentation", description: "Des années 90 à aujourd’hui, découvrez le parcours de NINO ARANGIO, DJ et producteur house, afro et techno, en France et en Sicile." })
+const { t } = useI18n()
+
+useSeoMeta({
+  title: () => t('pages.presentation.title'),
+  description: () => t('pages.presentation.description')
+})
 </script>
 
 <template>
   <div>
-    <UiPageHero eyebrow="Présentation" title="Une vie au rythme de la musique" intro="Des années 90 à aujourd’hui, découvrez le parcours de NINO ARANGIO, DJ et producteur house, afro et techno, en France et en Sicile." />
+    <UiPageHero :eyebrow="t('pages.presentation.eyebrow')" :title="t('pages.presentation.heroTitle')" :intro="t('pages.presentation.description')" />
     <HomeAboutSection />
     <HomeCtaSection />
   </div>

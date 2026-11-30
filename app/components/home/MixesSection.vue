@@ -2,6 +2,8 @@
 import { Play, Pause, Youtube, Music2, AudioLines, Cloud, Volume2, VolumeX } from 'lucide-vue-next'
 import { mixes, site } from '~/data/site'
 
+const { t } = useI18n()
+
 const platforms = [
   { name: 'YouTube', url: site.youtube, icon: Youtube },
   { name: 'Apple Music', url: site.appleMusic, icon: Music2 },
@@ -35,7 +37,7 @@ async function toggle(index: number) {
     player.src = track.src
   }
   try { await player.play() }
-  catch { if (id === requestId) { playing.value = false; error.value = 'Lecture indisponible. Veuillez réessayer.' } }
+  catch { if (id === requestId) { playing.value = false; error.value = t('mixes.error') } }
 }
 function sync() {
   const player = audio.value
@@ -58,13 +60,13 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
   <section id="mixes" class="mixes section" aria-labelledby="mixes-title">
     <div class="mixes__inner container">
       <header class="mixes__head">
-        <span class="eyebrow">Discographie</span>
-        <h2 id="mixes-title" class="display title-lg">Productions &amp; DJ sets</h2>
-        <p class="lead">Découvrez les productions de NINO ARANGIO et plongez dans son univers house, afro et techno. Écoutez ses morceaux directement ici.</p>
+        <span class="eyebrow">{{ $t('mixes.eyebrow') }}</span>
+        <h2 id="mixes-title" class="display title-lg">{{ $t('mixes.title') }}</h2>
+        <p class="lead">{{ $t('mixes.lead') }}</p>
         <div class="platforms">
-          <span class="eyebrow">Écouter sur</span>
+          <span class="eyebrow">{{ $t('mixes.listenOn') }}</span>
           <div class="platforms__links">
-            <a v-for="platform in platforms" :key="platform.name" :href="platform.url" target="_blank" rel="noopener noreferrer" :aria-label="'Écouter sur ' + platform.name + ' (nouvel onglet)'" :title="platform.name">
+            <a v-for="platform in platforms" :key="platform.name" :href="platform.url" target="_blank" rel="noopener noreferrer" :aria-label="$t('mixes.listenOnAria', { platform: platform.name })" :title="platform.name">
               <component :is="platform.icon" :size="20" :stroke-width="1.5" aria-hidden="true" />
               <span>{{ platform.name }}</span>
             </a>
@@ -74,7 +76,7 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
       <div class="mixes__list">
         <audio ref="audio" preload="none" @play="playing = true" @pause="playing = false" @ended="playing = false" @timeupdate="sync" @loadedmetadata="sync" @durationchange="sync" />
         <article v-for="(mix, i) in mixes" :key="mix.src" class="track" :class="{ 'track--active': selected === i }">
-          <button class="track__play" type="button" :aria-label="(selected === i && playing ? 'Mettre en pause ' : 'Écouter ') + mix.title" @click="toggle(i)">
+          <button class="track__play" type="button" :aria-label="selected === i && playing ? $t('mixes.pause', { title: mix.title }) : $t('mixes.play', { title: mix.title })" @click="toggle(i)">
             <Pause v-if="selected === i && playing" :size="19" aria-hidden="true" />
             <Play v-else :size="19" aria-hidden="true" />
           </button>
@@ -82,9 +84,9 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
             <h3>{{ mix.title }}</h3>
             <span class="track__genre">{{ mix.subtitle }}</span>
             <div v-if="selected === i" class="track__progress">
-              <input type="range" min="0" :max="duration || 1" step="0.1" :value="elapsed" :disabled="!duration" :aria-label="'Progression de ' + mix.title" @input="seek">
+              <input type="range" min="0" :max="duration || 1" step="0.1" :value="elapsed" :disabled="!duration" :aria-label="$t('mixes.progress', { title: mix.title })" @input="seek">
               <span>{{ format(elapsed) }}</span>
-              <button type="button" class="track__mute" :aria-label="muted ? 'Rétablir le son' : 'Couper le son'" @click="toggleMute"><VolumeX v-if="muted" :size="18" aria-hidden="true" /><Volume2 v-else :size="18" aria-hidden="true" /></button>
+              <button type="button" class="track__mute" :aria-label="muted ? $t('mixes.unmute') : $t('mixes.mute')" @click="toggleMute"><VolumeX v-if="muted" :size="18" aria-hidden="true" /><Volume2 v-else :size="18" aria-hidden="true" /></button>
             </div>
           </div>
           <span class="track__duration">{{ selected === i && duration ? format(duration) : mix.duration }}</span>

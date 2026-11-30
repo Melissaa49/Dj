@@ -73,13 +73,13 @@ const seekKey = (event: KeyboardEvent) => {
 <template>
   <div class="player" :class="{ 'is-playing': playing }">
     <div class="player__cover">
-      <UiPhoto :src="cover" :alt="`Pochette du mix ${title}`" sizes="110px" :widths="[220, 330]" />
+      <UiPhoto :src="cover" :alt="$t('mixes.cover', { title })" sizes="110px" :widths="[220, 330]" />
     </div>
 
     <button
       class="player__btn"
       type="button"
-      :aria-label="playing ? `Mettre en pause ${title}` : `Écouter ${title}`"
+      :aria-label="playing ? $t('mixes.pause', { title }) : $t('mixes.play', { title })"
       :disabled="unavailable"
       @click="toggle"
     >
@@ -94,7 +94,7 @@ const seekKey = (event: KeyboardEvent) => {
           <p class="player__sub">{{ artist }} — {{ subtitle }}</p>
         </div>
         <span class="player__time">
-          <template v-if="unavailable">Extrait bientôt disponible</template>
+          <template v-if="unavailable">{{ $t('mixes.soon') }}</template>
           <template v-else-if="playing || current > 0">{{ format(current) }} / {{ total ? format(total) : duration }}</template>
           <template v-else>{{ duration }}</template>
         </span>
@@ -104,7 +104,7 @@ const seekKey = (event: KeyboardEvent) => {
         class="wave"
         role="slider"
         tabindex="0"
-        :aria-label="`Progression de ${title}`"
+        :aria-label="$t('mixes.progress', { title })"
         aria-valuemin="0"
         :aria-valuemax="Math.round(total)"
         :aria-valuenow="Math.round(current)"

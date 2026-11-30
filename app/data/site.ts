@@ -1,5 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-//  Toutes les infos du DJ sont ici : nom, contact, photos, mixes, FAQ…
+//  Infos du DJ qui ne changent pas selon la langue : nom, contact, liens, photos, mixes.
+//  Les textes traduits sont dans :
+//    - i18n/locales/{fr,en,it}.json   → textes d'interface (boutons, titres, formulaire…)
+//    - app/data/content/{fr,en,it}.ts → contenus (prestations, déroulé, FAQ, références…)
 //  Remplacer les valeurs marquées « À COMPLÉTER » avant la mise en ligne.
 // ─────────────────────────────────────────────────────────────
 
@@ -7,15 +10,14 @@ export const site = {
   name: 'NINO ARANGIO',
   // À COMPLÉTER : nom de domaine définitif
   url: 'https://www.djnino.fr',
+  // Description par défaut (FR) utilisée par la config SEO globale.
   description:
     'NINO ARANGIO, DJ et producteur de musique house, afro et techno. Mariages, événements professionnels, clubs et soirées en France et en Sicile.',
-  tagline: 'DJ & producteur · House, afro & techno',
   signature: 'NINO ARANGIO',
   // À COMPLÉTER
   email: 'contact@djnino.fr',
   phone: '06 00 00 00 00',
   phoneHref: '+33600000000',
-  zone: 'France & Sicile',
   instagram: 'https://www.instagram.com/ninoarangiodj/',
   soundcloud: 'https://soundcloud.com/nino-arangio',
   spotify: 'https://open.spotify.com/search/nino%20arangio',
@@ -26,59 +28,30 @@ export const site = {
 
 // Photos libres de droits (licence Unsplash : usage commercial autorisé, attribution non obligatoire).
 // À remplacer par les vraies photos du DJ : les déposer dans public/images/ et mettre ici '/images/nom.webp'.
+// Les textes alternatifs (alt) sont traduits dans app/data/content/*.ts (photoAlts).
 const u = (id: string) => `https://images.unsplash.com/${id}`
 
 export const photos = {
-  hero: { src: u('photo-1470225620780-dba8ba36b745'), alt: 'DJ aux platines dans la lumière d’une soirée' },
-  portrait: { src: u('photo-1541126274323-dbac58d14741'), alt: 'Photographie illustrative de DJ' },
-  stage: { src: u('photo-1581417478175-a9ef18f210c2'), alt: 'Scène illuminée pendant une soirée' },
-  club: { src: u('photo-1788344646661-faa200508f17'), alt: 'Foule qui danse en club sous les lumières' },
-  ibiza: { src: u('photo-1602212356541-b9b31ea96a42'), alt: 'Silhouettes sur la plage au coucher du soleil' },
-  private: { src: u('photo-1758810409996-583f3bad7d51'), alt: 'Couple qui danse lors d’une soirée privée' }
+  hero: u('photo-1470225620780-dba8ba36b745'),
+  portrait: u('photo-1541126274323-dbac58d14741'),
+  stage: u('photo-1581417478175-a9ef18f210c2'),
+  club: u('photo-1788344646661-faa200508f17'),
+  ibiza: u('photo-1602212356541-b9b31ea96a42'),
+  private: u('photo-1758810409996-583f3bad7d51')
 }
 
+export type PhotoKey = keyof typeof photos
+
+// Libellés traduits dans i18n/locales/*.json (nav.home, nav.presentation…)
 export const navLinks = [
-  { label: 'Accueil', to: '/' },
-  { label: 'Présentation', to: '/presentation' },
-  { label: 'Expérience', to: '/experience' },
-  { label: 'Mixes', to: '/mixes' },
-  { label: 'Contact', to: '/contact' }
-]
-
-export const promises = [
-  'Sets sur-mesure, lus en direct',
-  'Mariages, événements professionnels & clubs',
-  'France & Sicile'
-]
-
-export const events = [
-  { icon: 'disc', photo: 'club', title: 'Clubs & discothèques', text: 'Des sets house, afro et techno adaptés à l’énergie du dancefloor.' },
-  { icon: 'wine', photo: 'private', title: 'Mariages', text: 'Une ambiance musicale pensée pour les mariés, leurs invités et les moments forts de la réception.' },
-  { icon: 'sun', photo: 'stage', title: 'Événements professionnels', text: 'Soirées d’entreprise, réceptions et événements professionnels en France et en Sicile.' },
-  { icon: 'disc', photo: 'ibiza', title: 'Bars & beach bars', text: 'Des sélections musicales chaleureuses, du début de soirée aux moments les plus festifs.' }
-]
-
-export const steps = [
-  {
-    title: 'Premier échange',
-    text: 'Vous me présentez votre soirée, votre lieu et vos envies. Je vérifie ma disponibilité à votre date.'
-  },
-  {
-    title: 'Préparation',
-    text: 'On cale ensemble l’ambiance : horaires, temps forts, styles musicaux, morceaux incontournables… et ceux à éviter.'
-  },
-  {
-    title: 'Set sur mesure',
-    text: 'Je prépare une sélection unique, pensée pour votre public, que j’adapte en direct à l’énergie de la piste.'
-  },
-  {
-    title: 'Le soir J',
-    text: 'Installation discrète, son soigné, énergie maîtrisée : vous n’avez plus qu’à profiter.'
-  }
-]
+  { key: 'home', to: '/' },
+  { key: 'presentation', to: '/presentation' },
+  { key: 'experience', to: '/experience' },
+  { key: 'mixes', to: '/mixes' },
+  { key: 'contact', to: '/contact' }
+] as const
 
 // Déposer les fichiers audio dans public/audio/ (mp3).
-// Si un fichier est absent, le lecteur affiche « Extrait bientôt disponible ».
 export const mixes = [
   { title: 'Renaissance', subtitle: 'House', duration: '4:03', src: '/audio/renaissance.mp3', cover: '', url: site.appleMusic },
   { title: 'Again (Extended Version)', subtitle: 'House', duration: '5:16', src: '/audio/again-extended-mix.mp3', cover: '', url: site.youtube },
@@ -87,36 +60,9 @@ export const mixes = [
   { title: 'Remedy (Extended Instrumental)', subtitle: 'House', duration: '5:17', src: '/audio/remedy-extended-instrumental.mp3', cover: '', url: site.youtube }
 ]
 
-export const faq = [
-  {
-    q: 'Quels types de soirées faites-vous ?',
-    a: 'Mariages, événements professionnels, clubs, bars, discothèques et soirées privées. Chaque set est construit pour le lieu et le public.'
-  },
-  {
-    q: 'Vous déplacez-vous en dehors de la France ?',
-    a: 'Oui, je me produis en France et en Sicile, selon la date et le lieu de votre événement.'
-  },
-  {
-    q: 'Combien de temps à l’avance faut-il réserver ?',
-    a: 'Le plus tôt possible pour les week-ends et la saison d’été. Pour une date proche, écrivez-moi quand même : je vous réponds avec mes disponibilités.'
-  },
-  {
-    q: 'Peut-on choisir les musiques ?',
-    a: 'Bien sûr. Vous me donnez l’ambiance voulue, vos incontournables et ce que vous ne voulez pas entendre ; je construis le set autour.'
-  },
-  {
-    q: 'Comment se passe la réservation ?',
-    a: 'Après un premier échange, je vous envoie un devis personnalisé. Votre date est bloquée à la signature du devis et au versement de l’acompte.'
-  }
-]
-
-export const eventTypes = [
-  'Club / discothèque',
-  'Bar',
-  'Beach club / rooftop',
-  'Soirée privée',
-  'Anniversaire',
-  "Événement d'entreprise",
-  'Mariage',
-  'Autre'
+// Références (page Expérience) : infos fixes. Textes traduits dans content/*.ts (references, même ordre).
+export const references = [
+  { title: 'Les Krapados', place: 'Saint-Lyphard', date: '2026-10-30', image: 'photo-1470225620780-dba8ba36b745', source: 'https://www.jds.fr/saint-nazaire/manifestations/halloween/halloween-party-1825474_A' },
+  { title: 'Les Nantais – La Carrière', place: 'Saint-Herblain', date: '2026-09-27', image: 'photo-1602212356541-b9b31ea96a42', source: 'https://www.bigcitynantes.fr/que-faire-a-nantes/week-end-de-cloture-de-la-guinguette-les-nantais/' },
+  { title: 'KOLLAB – Live @ DB7 Autos', place: 'Guérande', date: '2021', image: 'photo-1571266028243-d220c6a7edbf', source: 'https://www.youtube.com/watch?v=akdFLWsOG5I' }
 ]

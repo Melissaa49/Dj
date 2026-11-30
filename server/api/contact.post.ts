@@ -12,7 +12,36 @@ interface ContactBody {
   message?: string
   consent?: boolean
   website?: string
+  locale?: string
 }
+
+// Messages d'erreur renvoyés au visiteur, dans sa langue.
+const messages = {
+  fr: {
+    required: 'Merci de remplir les champs obligatoires (*).',
+    email: 'Adresse e-mail invalide.',
+    consent: 'Merci d’accepter l’utilisation de vos informations.',
+    unavailable: 'Le formulaire est momentanément indisponible. Écrivez-moi directement par e-mail.',
+    failed: 'L’envoi a échoué. Réessayez dans un instant ou écrivez-moi directement par e-mail.'
+  },
+  en: {
+    required: 'Please fill in the required fields (*).',
+    email: 'Invalid email address.',
+    consent: 'Please agree to the use of your information.',
+    unavailable: 'The form is temporarily unavailable. Please email me directly.',
+    failed: 'Sending failed. Please try again in a moment or email me directly.'
+  },
+  it: {
+    required: 'Compila i campi obbligatori (*).',
+    email: 'Indirizzo e-mail non valido.',
+    consent: 'Accetta l’utilizzo dei tuoi dati.',
+    unavailable: 'Il modulo è momentaneamente non disponibile. Scrivimi direttamente via e-mail.',
+    failed: 'Invio non riuscito. Riprova tra un istante o scrivimi direttamente via e-mail.'
+  }
+} as const
+
+const languageNames = { fr: 'Français', en: 'Anglais', it: 'Italien' } as const
+type Lang = keyof typeof messages
 
 const escapeHtml = (value: unknown) =>
   String(value ?? '')
@@ -30,6 +59,9 @@ export default defineEventHandler(async (event) => {
   // Anti-spam : le champ caché doit rester vide.
   if (body?.website) return { ok: true }
 
+  const lang: Lang = body?.locale && body.locale in messages ? body.locale as Lang : 'fr'
+  const msg = messages[lang]
+
   const data = {
     name: clean(body?.name, 120),
     email: clean(body?.email, 160),
@@ -42,15 +74,15 @@ export default defineEventHandler(async (event) => {
   }
 
   if (!data.name || !data.email || !data.date || !data.message) {
-    throw createError({ statusCode: 400, message: 'Merci de remplir les champs obligatoires (*).' })
+    throw createError({ statusCode: 400, message: msg.required })
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    throw createError({ statusCode: 400, message: 'Adresse e-mail invalide.' })
+    throw createError({ statusCode: 400, message: msg.email })
   }
 
   if (!body?.consent) {
-    throw createError({ statusCode: 400, message: 'Merci d’accepter l’utilisation de vos informations.' })
+    throw createError({ statusCode: 400, message: msg.consent })
   }
 
   const config = useRuntimeConfig(event)
@@ -59,7 +91,7 @@ export default defineEventHandler(async (event) => {
     console.error('[contact] Variables NUXT_RESEND_API_KEY / NUXT_CONTACT_TO / NUXT_CONTACT_FROM manquantes')
     throw createError({
       statusCode: 503,
-      message: 'Le formulaire est momentanément indisponible. Écrivez-moi directement par e-mail.'
+      message: msg.unavailable
     })
   }
 
@@ -74,7 +106,8 @@ export default defineEventHandler(async (event) => {
     ['Événement', data.eventType],
     ['Date', dateFr],
     ['Lieu', data.place || '—'],
-    ['Invités', data.guests || '—']
+    ['Invités', data.guests || '—'],
+    ['Langue du visiteur', languageNames[lang]]
   ]
 
   const html = `
@@ -102,7 +135,7 @@ export default defineEventHandler(async (event) => {
     console.error('[contact] Échec de l’envoi Resend', error)
     throw createError({
       statusCode: 502,
-      message: 'L’envoi a échoué. Réessayez dans un instant ou écrivez-moi directement par e-mail.'
+      message: msg.failed
     })
   }
 

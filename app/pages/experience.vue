@@ -1,34 +1,51 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Expérience & références', description: 'Découvrez les programmations et collaborations de NINO ARANGIO, DJ et producteur house en Loire-Atlantique.' })
-const references = [
-  { title: 'Les Krapados', place: 'Saint-Lyphard', date: '2026-10-30', dateLabel: '30 octobre 2026', type: 'Programmation · Halloween Party', text: 'DJ set annoncé pour la soirée Halloween du restaurant, entre cocktails, buffet et ambiance festive.', image: 'photo-1470225620780-dba8ba36b745', source: 'https://www.jds.fr/saint-nazaire/manifestations/halloween/halloween-party-1825474_A', sourceLabel: 'Voir la programmation' },
-  { title: 'Les Nantais – La Carrière', place: 'Saint-Herblain', date: '2026-09-27', dateLabel: '27 septembre 2026', type: 'Programmation · Guinguette', text: 'DJ set programmé de 16 h à 20 h pour la clôture de saison de la guinguette.', image: 'photo-1602212356541-b9b31ea96a42', source: 'https://www.bigcitynantes.fr/que-faire-a-nantes/week-end-de-cloture-de-la-guinguette-les-nantais/', sourceLabel: 'Voir la programmation' },
-  { title: 'KOLLAB – Live @ DB7 Autos', place: 'Guérande', date: '2021', dateLabel: '2021', type: 'Collaboration artistique', text: 'Un DJ set en collaboration avec Chris Da Goya, enregistré dans un lieu insolite.', image: 'photo-1571266028243-d220c6a7edbf', source: 'https://www.youtube.com/watch?v=akdFLWsOG5I', sourceLabel: 'Découvrir le live' }
-]
+import { references as referencesData } from '~/data/site'
+
+const { t, locale, locales } = useI18n()
+const content = useContent()
+
+useSeoMeta({
+  title: () => t('pages.experience.title'),
+  description: () => t('pages.experience.description')
+})
+
+const formatDate = (date: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return date
+  const lang = locales.value.find(l => l.code === locale.value)?.language ?? 'fr-FR'
+  return new Date(`${date}T12:00:00`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
+const references = computed(() => referencesData.map((item, i) => ({
+  ...item,
+  dateLabel: formatDate(item.date),
+  type: content.value.references[i]?.type ?? '',
+  text: content.value.references[i]?.text ?? '',
+  sourceLabel: content.value.references[i]?.link ?? ''
+})))
 </script>
 
 <template>
   <div>
-    <UiPageHero eyebrow="Expérience" title="Des soirées à votre image" intro="Mariages, événements professionnels, clubs, bars et discothèques en France et en Sicile." />
+    <UiPageHero :eyebrow="t('pages.experience.eyebrow')" :title="t('pages.experience.heroTitle')" :intro="t('pages.experience.intro')" />
     <section class="section theme-light references" aria-labelledby="references-title">
       <div class="container">
         <header class="references__head">
-          <span class="eyebrow">Parcours & collaborations</span>
-          <h2 id="references-title" class="display title-lg">Des lieux, des rencontres,<br>des histoires musicales.</h2>
-          <p class="lead">Une sélection de programmations publiques et de collaborations artistiques de NINO ARANGIO en Loire-Atlantique.</p>
+          <span class="eyebrow">{{ t('pages.experience.refsEyebrow') }}</span>
+          <h2 id="references-title" class="display title-lg">{{ t('pages.experience.refsTitle1') }}<br>{{ t('pages.experience.refsTitle2') }}</h2>
+          <p class="lead">{{ t('pages.experience.refsLead') }}</p>
         </header>
         <div class="references__grid">
           <article v-for="item in references" :key="item.title" class="reference">
             <div class="reference__media">
               <UiPhoto :src="'https://images.unsplash.com/' + item.image" alt="" loading="lazy" fetchpriority="low" sizes="(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 350px" :widths="[320, 480, 720]" />
-              <span class="reference__credit">Visuel d’illustration · Unsplash</span>
+              <span class="reference__credit">{{ t('pages.experience.credit') }}</span>
             </div>
             <div class="reference__body">
               <span class="reference__meta"><time :datetime="item.date">{{ item.dateLabel }}</time> · {{ item.place }}</span>
               <h3 class="display title-md">{{ item.title }}</h3>
               <p class="reference__type">{{ item.type }}</p>
               <p class="reference__text">{{ item.text }}</p>
-              <a :href="item.source" target="_blank" rel="noopener noreferrer" class="reference__link">{{ item.sourceLabel }} <span class="sr-only"> : {{ item.title }} (nouvel onglet)</span><UiArrowIcon /></a>
+              <a :href="item.source" target="_blank" rel="noopener noreferrer" class="reference__link">{{ item.sourceLabel }} <span class="sr-only"> : {{ item.title }} ({{ t('a11y.newTab') }})</span><UiArrowIcon /></a>
             </div>
           </article>
         </div>

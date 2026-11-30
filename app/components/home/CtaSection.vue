@@ -1,22 +1,24 @@
 <script setup lang="ts">
 import { photos } from '~/data/site'
+
+const localePath = useLocalePath()
 </script>
 
 <template>
   <section class="cta" aria-labelledby="cta-title">
-    <UiPhoto :src="photos.stage.src" alt="" class="cta__bg" />
+    <UiPhoto :src="photos.stage" alt="" class="cta__bg" />
     <div class="cta__veil" aria-hidden="true" />
     <svg class="cta__arc" viewBox="0 0 400 400" fill="none" aria-hidden="true">
       <path d="M400 10 C 180 40, 40 180, 10 400" stroke="currentColor" stroke-width="1" />
     </svg>
 
     <div class="cta__content container">
-      <span v-reveal class="eyebrow">Disponibilités &amp; réservations</span>
+      <span v-reveal class="eyebrow">{{ $t('cta.eyebrow') }}</span>
       <h2 id="cta-title" v-reveal="100" class="display title-lg">
-        Créons ensemble une soirée<br>à votre image
+        {{ $t('cta.title1') }}<br>{{ $t('cta.title2') }}
       </h2>
-      <NuxtLink v-reveal="200" to="/contact" class="btn btn--solid">
-        Me contacter / Réserver
+      <NuxtLink v-reveal="200" :to="localePath('/contact')" class="btn btn--solid">
+        {{ $t('cta.button') }}
         <UiArrowIcon />
       </NuxtLink>
     </div>
