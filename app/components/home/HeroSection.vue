@@ -22,7 +22,7 @@ import { photos, site } from '~/data/site'
         <span class="hero__line">NINO ARANGIO</span>
       </h1>
       <p class="hero__tagline">{{ site.tagline }}</p>
-      <NuxtLink to="/contact" class="btn hero__cta">
+      <NuxtLink to="/reserver" class="btn hero__cta">
         Réserver votre date
         <UiArrowIcon />
       </NuxtLink>
