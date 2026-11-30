@@ -127,7 +127,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 }
 
 .card__title {
-  font-size: 2rem;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
   margin-top: 12px;
 }
 
@@ -183,7 +183,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
   margin: 0 0 6px;
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--cream);
 }
