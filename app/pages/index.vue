@@ -2,9 +2,9 @@
 import { site } from '~/data/site'
 
 useSeoMeta({
-  title: 'DJ & producteur house à Nantes',
+  title: 'DJ & producteur en France et en Sicile',
   description: site.description,
-  ogTitle: `${site.name} | DJ & producteur house à Nantes`,
+  ogTitle: `${site.name} | DJ & producteur en France et en Sicile`,
   ogDescription: site.description
 })
 
@@ -19,7 +19,7 @@ useHead({
         description: site.description,
         url: site.url,
         jobTitle: 'DJ et producteur de musique',
-        sameAs: [site.instagram, site.mixcloud, site.youtube, site.appleMusic]
+        sameAs: [site.instagram, site.mixcloud, site.youtube, site.appleMusic, site.soundcloud]
       })
     }
   ]
