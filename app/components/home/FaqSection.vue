@@ -20,7 +20,7 @@ useHead({
 </script>
 
 <template>
-  <section id="faq" class="faq section" aria-labelledby="faq-title">
+  <section id="faq" class="faq section theme-light" aria-labelledby="faq-title">
     <div class="faq__inner container">
       <header class="faq__head">
         <span v-reveal class="eyebrow">Questions fréquentes</span>

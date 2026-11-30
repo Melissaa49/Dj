@@ -6,7 +6,7 @@ const icons = { heart: Heart, wine: Wine, briefcase: Briefcase } as const
 </script>
 
 <template>
-  <section id="experience" class="experience section" aria-labelledby="experience-title">
+  <section id="experience" class="experience section theme-brown" aria-labelledby="experience-title">
     <div class="container">
       <header class="experience__head">
         <span v-reveal class="eyebrow">Prestations</span>
@@ -50,9 +50,6 @@ const icons = { heart: Heart, wine: Wine, briefcase: Briefcase } as const
 
 <style scoped>
 .experience {
-  background:
-    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(201, 162, 122, 0.08), transparent 70%),
-    var(--bg-2);
   border-block: 1px solid var(--line-soft);
 }
 

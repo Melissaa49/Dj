@@ -3,7 +3,7 @@ import { promises, site } from '~/data/site'
 </script>
 
 <template>
-  <section id="presentation" class="about section" aria-labelledby="about-title">
+  <section id="presentation" class="about section theme-light" aria-labelledby="about-title">
     <div class="about__inner container">
       <div v-reveal class="about__media">
         <NuxtImg

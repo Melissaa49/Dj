@@ -4,16 +4,28 @@
    ───────────────────────────────────────────── */
 
 :root {
-  --bg: #0d0b09;
-  --bg-2: #14100c;
-  --surface: #1a1510;
-  --line: rgba(201, 162, 122, 0.28);
-  --line-soft: rgba(239, 228, 214, 0.1);
-  --gold: #c9a27a;
-  --gold-light: #e2c39f;
-  --cream: #efe4d6;
-  --text: #e9e0d4;
-  --muted: #b2a594;
+  /* Palette premium : noir, marron, beige */
+  --black: #0e0b09;
+  --espresso: #1a120d;
+  --chocolate: #2a1d15;
+  --brown: #4a3426;
+  --mocha: #7a5a43;
+  --caramel: #b8916b;
+  --beige: #d9c6ad;
+  --sand: #ebe1d3;
+  --ivory: #f5efe6;
+
+  /* Rôles (les sections claires les redéfinissent, voir .theme-light) */
+  --bg: var(--black);
+  --bg-2: var(--espresso);
+  --surface: var(--chocolate);
+  --line: rgba(217, 198, 173, 0.26);
+  --line-soft: rgba(217, 198, 173, 0.1);
+  --gold: #c9a884;
+  --gold-light: #e2cdb2;
+  --cream: #f1e8dc;
+  --text: #e8ded2;
+  --muted: #b5a491;
 
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -23,6 +35,35 @@
   --gutter: clamp(20px, 5vw, 48px);
   --section: clamp(80px, 11vw, 150px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Section claire : sable / beige avec textes marron */
+.theme-light {
+  --bg: var(--ivory);
+  --bg-2: var(--sand);
+  --surface: #e2d5c3;
+  --line: rgba(74, 52, 38, 0.3);
+  --line-soft: rgba(74, 52, 38, 0.14);
+  --gold: var(--mocha);
+  --gold-light: var(--brown);
+  --cream: var(--chocolate);
+  --text: #3a2a1f;
+  --muted: #6f5a49;
+  background: var(--sand);
+  color: var(--text);
+}
+
+.theme-light input[type='date']::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+/* Section chocolat */
+.theme-brown {
+  --bg-2: var(--chocolate);
+  --surface: #33241a;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(217, 198, 173, 0.07), transparent 70%),
+    var(--chocolate);
 }
 
 *,

@@ -48,8 +48,8 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 70% 80% at 50% 50%, rgba(13, 11, 9, 0.55), rgba(13, 11, 9, 0.88)),
-    linear-gradient(180deg, var(--bg) 0%, transparent 25%, transparent 75%, var(--bg) 100%);
+    radial-gradient(ellipse 70% 80% at 50% 50%, rgba(42, 29, 21, 0.55), rgba(14, 11, 9, 0.9)),
+    linear-gradient(180deg, transparent 75%, var(--bg) 100%);
 }
 
 .cta__arc {

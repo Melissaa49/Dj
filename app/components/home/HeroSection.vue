@@ -72,8 +72,8 @@ import { site } from '~/data/site'
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(13, 11, 9, 0.92) 0%, rgba(13, 11, 9, 0.62) 45%, rgba(13, 11, 9, 0.15) 100%),
-    linear-gradient(0deg, var(--bg) 0%, rgba(13, 11, 9, 0) 30%);
+    linear-gradient(90deg, rgba(14, 11, 9, 0.94) 0%, rgba(26, 18, 13, 0.66) 45%, rgba(42, 29, 21, 0.18) 100%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(14, 11, 9, 0) 30%);
 }
 
 .hero__arc {

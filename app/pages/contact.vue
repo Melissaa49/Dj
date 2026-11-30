@@ -48,7 +48,7 @@ const submit = async () => {
       intro="Votre date, votre lieu, vos envies : dites-m'en un peu plus et je reviens vers vous rapidement avec mes disponibilités et une proposition sur mesure."
     />
 
-    <section class="section contact">
+    <section class="section contact theme-light">
       <div class="contact__inner container">
         <aside class="contact__info">
           <div class="contact__block">
