@@ -1,57 +1,27 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Expérience & références', description: 'Découvrez les programmations et collaborations de NINO ARANGIO, DJ et producteur house en Loire-Atlantique.' })
-const references = [
-  { title: 'Les Krapados', place: 'Saint-Lyphard', date: '2026-10-30', dateLabel: '30 octobre 2026', type: 'Programmation · Halloween Party', text: 'DJ set annoncé pour la soirée Halloween du restaurant, entre cocktails, buffet et ambiance festive.', image: 'photo-1470225620780-dba8ba36b745', source: 'https://www.jds.fr/saint-nazaire/manifestations/halloween/halloween-party-1825474_A', sourceLabel: 'Voir la programmation' },
-  { title: 'Les Nantais – La Carrière', place: 'Saint-Herblain', date: '2026-09-27', dateLabel: '27 septembre 2026', type: 'Programmation · Guinguette', text: 'DJ set programmé de 16 h à 20 h pour la clôture de saison de la guinguette.', image: 'photo-1602212356541-b9b31ea96a42', source: 'https://www.bigcitynantes.fr/que-faire-a-nantes/week-end-de-cloture-de-la-guinguette-les-nantais/', sourceLabel: 'Voir la programmation' },
-  { title: 'KOLLAB – Live @ DB7 Autos', place: 'Guérande', date: '2021', dateLabel: '2021', type: 'Collaboration artistique', text: 'Un DJ set en collaboration avec Chris Da Goya, enregistré dans un lieu insolite.', image: 'photo-1571266028243-d220c6a7edbf', source: 'https://www.youtube.com/watch?v=akdFLWsOG5I', sourceLabel: 'Découvrir le live' }
-]
+import { publicExperiences, experienceCategories, type ExperienceCategory } from '~/data/experiences'
+import { ArrowUpRight } from 'lucide-vue-next'
+useSeoMeta({title:'Expériences — Journal événementiel',description:'Retrouvez les événements, collaborations et reportages musicaux de NINO ARANGIO.'})
+const category=ref<ExperienceCategory|'all'>('all')
+const filters=[{id:'all' as const,label:'Tous'},...Object.entries(experienceCategories).map(([id,label])=>({id:id as ExperienceCategory,label}))]
+const featured=computed(()=>category.value==='all'?publicExperiences.find(e=>e.featured&&e.status==='reportage'):undefined)
+const visible=computed(()=>publicExperiences.filter(e=>(category.value==='all'||e.category===category.value)&&e.slug!==featured.value?.slug))
 </script>
-
 <template>
-  <div>
-    <UiPageHero eyebrow="Expérience" title="Des soirées à votre image" intro="Mariages, événements professionnels, clubs, bars et discothèques en France et en Sicile." />
-    <section class="section theme-light references" aria-labelledby="references-title">
-      <div class="container">
-        <header class="references__head">
-          <span class="eyebrow">Parcours & collaborations</span>
-          <h2 id="references-title" class="display title-lg">Des lieux, des rencontres,<br>des histoires musicales.</h2>
-          <p class="lead">Une sélection de programmations publiques et de collaborations artistiques de NINO ARANGIO en Loire-Atlantique.</p>
-        </header>
-        <div class="references__grid">
-          <article v-for="item in references" :key="item.title" class="reference">
-            <div class="reference__media">
-              <UiPhoto :src="'https://images.unsplash.com/' + item.image" alt="" loading="lazy" fetchpriority="low" sizes="(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 350px" :widths="[320, 480, 720]" />
-              <span class="reference__credit">Visuel d’illustration · Unsplash</span>
-            </div>
-            <div class="reference__body">
-              <span class="reference__meta"><time :datetime="item.date">{{ item.dateLabel }}</time> · {{ item.place }}</span>
-              <h3 class="display title-md">{{ item.title }}</h3>
-              <p class="reference__type">{{ item.type }}</p>
-              <p class="reference__text">{{ item.text }}</p>
-              <a :href="item.source" target="_blank" rel="noopener noreferrer" class="reference__link">{{ item.sourceLabel }} <span class="sr-only"> : {{ item.title }} (nouvel onglet)</span><UiArrowIcon /></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <HomeExperienceSection />
-    <HomeCtaSection />
-  </div>
+<div class="journal-page">
+  <header class="container journal-intro"><span class="eyebrow journal-label">Expériences</span><h1 class="display">Des moments uniques,<br>des souvenirs en musique.</h1><p class="lead">Découvrez les lieux, les rencontres et les ambiances qui rythment mon parcours musical.</p></header>
+  <section class="container journal-content" aria-label="Journal des événements">
+    <nav class="filters" aria-label="Filtrer les expériences"><button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="category===filter.id" @click="category=filter.id">{{filter.label}}</button></nav>
+    <article v-if="featured" class="featured">
+      <NuxtLink :to="'/experience/'+featured.slug" class="featured-media"><UiPhoto :src="featured.cover" :alt="featured.coverAlt" sizes="(max-width:760px) 100vw, 60vw" :widths="[480,800,1200]"/><span v-if="featured.illustrative" class="credit">Visuel d’illustration</span></NuxtLink>
+      <div class="featured-text"><span class="eyebrow">À la une · {{experienceCategories[featured.category]}}</span><h2 class="display title-lg">{{featured.title}}</h2><p class="meta">{{featured.dateLabel}} · {{featured.city}}</p><p>{{featured.excerpt}}</p><NuxtLink :to="'/experience/'+featured.slug" class="story-link">Découvrir cette expérience <ArrowUpRight :size="17"/></NuxtLink></div>
+    </article>
+    <div v-if="visible.length" class="stories"><JournalExperienceCard v-for="item in visible" :key="item.slug" :item="item"/></div>
+    <p v-else-if="!featured" class="empty">Aucune expérience publiée dans cette catégorie pour le moment.</p>
+  </section>
+  <HomeCtaSection/>
+</div>
 </template>
-
 <style scoped>
-.references__head { display:grid; gap:18px; margin-bottom:clamp(32px,5vw,64px); }
-.references__head .lead { margin:0; }
-.references__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,40px); }
-.reference { min-width:0; display:flex; flex-direction:column; border-bottom:1px solid var(--line); }
-.reference__media { position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--sand); }
-.reference__media :deep(img) { width:100%; height:100%; object-fit:cover; filter:grayscale(1); }
-.reference__credit { position:absolute; bottom:0; right:0; background:#151515; color:#fff; padding:4px 8px; font-size:.65rem; }
-.reference__body { display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:24px 0; flex:1; }
-.reference__meta { font-size:.8rem; color:var(--muted); }
-.reference__type { font-size:.8rem; font-weight:500; color:var(--text); margin:0; }
-.reference__text { color:var(--muted); margin:0; }
-.reference__link { display:inline-flex; align-items:center; gap:12px; margin-top:auto; padding:10px 0; text-decoration:underline; text-underline-offset:4px; font-size:.85rem; color:var(--text); }
-@media(max-width:1000px){.references__grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:700px){.references__grid{grid-template-columns:minmax(0,1fr);}}
+.journal-intro{padding-top:112px;padding-bottom:24px;display:grid;gap:12px}.journal-label{font-family:var(--font-display);font-size:clamp(1.65rem,3vw,2.45rem);text-transform:none;letter-spacing:.025em}.journal-intro h1{font-size:clamp(1.4rem,2.8vw,2.1rem)}.journal-intro .lead{margin:0}.journal-content{padding-bottom:48px}.filters{display:flex;flex-wrap:wrap;gap:8px 18px;border-block:1px solid var(--line);padding:8px 0;margin-bottom:24px}.filters button{min-height:44px;background:transparent;border:0;border-bottom:1px solid transparent;color:var(--muted);padding:4px 0;font-size:.83rem;text-align:left}.filters button[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold)}.featured{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:center;margin-bottom:32px}.featured-media{position:relative;display:block;aspect-ratio:16/10;overflow:hidden}.featured-media :deep(img){width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.12) brightness(.85)}.credit{position:absolute;bottom:0;right:0;background:#000b;padding:4px 8px;font-size:.65rem}.featured-text{display:grid;gap:10px}.featured-text p{margin:0;color:var(--muted)}.meta{font-size:.8rem}.story-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);min-height:44px;font-size:.9rem}.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.empty{padding:20px 0;color:var(--muted)}@media(max-width:1000px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.journal-intro{padding-top:94px;padding-bottom:18px}.featured{grid-template-columns:1fr;gap:14px;margin-bottom:24px}.filters{gap:4px 12px}.stories{grid-template-columns:1fr}.journal-content{padding-bottom:30px}}
 </style>
