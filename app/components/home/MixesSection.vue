@@ -96,15 +96,15 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
 </template>
 
 <style scoped>
-.mixes__inner { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr); gap:clamp(32px,6vw,88px); align-items:center; }
-.mixes__head { display:grid; gap:20px; }
+.mixes__inner { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr); gap:clamp(20px,4vw,48px); align-items:center; }
+.mixes__head { display:grid; gap:12px; }
 .mixes__head .lead { margin:0; }
 .platforms { display:grid; gap:12px; margin-top:8px; }
 .platforms__links { display:flex; flex-wrap:wrap; gap:12px; }
 .platforms__links a { display:inline-flex; align-items:center; gap:7px; min-height:44px; color:var(--gold); font-family:var(--font-ui); font-size:.72rem; }
 .platforms__links a:hover { color:#fff; }
 .mixes__list { min-width:0; }
-.track { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:16px; padding:20px 0; border-bottom:1px solid var(--line); }
+.track { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
 .track__play { width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--gold); border-radius:50%; color:var(--gold); background:transparent; }
 .track__play:hover,.track--active .track__play { background:var(--gold); color:#000; }
 .track__info { min-width:0; }
