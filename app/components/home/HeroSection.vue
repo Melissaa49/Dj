@@ -19,8 +19,7 @@ import { photos, site } from '~/data/site'
 
     <div class="hero__content container">
       <h1 id="hero-title" class="display title-xl hero__title">
-        <span class="hero__line">Nino</span>
-        <span class="hero__line">Arangio</span>
+        <span class="hero__line">NINO ARANGIO</span>
       </h1>
       <p class="hero__tagline">{{ site.tagline }}</p>
       <NuxtLink to="/contact" class="btn hero__cta">
@@ -94,6 +93,9 @@ import { photos, site } from '~/data/site'
 .hero__title {
   display: flex;
   flex-direction: column;
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  overflow-wrap: normal;
 }
 
 .hero__line {
@@ -123,7 +125,7 @@ import { photos, site } from '~/data/site'
   max-width: 34ch;
   font-size: 0.78rem;
   font-weight: 400;
-  letter-spacing: 0.46em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cream);
   opacity: 0;
@@ -181,8 +183,10 @@ import { photos, site } from '~/data/site'
       linear-gradient(0deg, var(--bg) 0%, rgba(15, 15, 15, 0.75) 45%, rgba(15, 15, 15, 0.25) 100%);
   }
 
+  .hero__title { font-size: clamp(1.65rem, 7.1vw, 3rem); }
+
   .hero__tagline {
-    letter-spacing: 0.32em;
+    letter-spacing: 0.12em;
   }
 
   .hero__content {
