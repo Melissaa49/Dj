@@ -92,7 +92,8 @@ let mqMotion: MediaQueryList | null = null
 function applyMedia() {
   const v = videoEl.value
   if (!v || !mqMobile || !mqMotion) return
-  const target = mqMobile.matches ? media.mobile : media.desktop
+  // Use the original wide composition on narrow screens to avoid the portrait crop and side bars.
+  const target = media.desktop
   if (!v.src.endsWith(target.video)) {
     v.poster = target.poster
     v.src = target.video
@@ -478,9 +479,9 @@ onBeforeUnmount(() => {
 .hero__listen { background:none; border:0; padding:0; cursor:pointer; }
 @media(max-width:720px){
   .hero { display:flex; flex-direction:column; align-items:stretch; min-height:0; padding-top:76px; }
-  .hero__media { position:relative; inset:auto; height:clamp(195px,58vw,310px); width:100%; z-index:0; order:0; overflow:hidden; background:#090909; }
-  .hero__video { object-fit:contain; object-position:center; width:100%; height:100%; }
-  .hero__veil { background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 25%,transparent 75%,#000 100%); }
+  .hero__media { position:relative; inset:auto; height:clamp(190px,56.25vw,405px); width:100%; z-index:0; order:0; overflow:hidden; background:#090909; }
+  .hero__video { object-fit:cover; object-position:65% 50%; width:100%; height:100%; }
+  .hero__veil { background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 18%,transparent 80%,#000 100%); }
   .hero__content { order:1; position:relative; z-index:1; padding-top:12px; padding-bottom:30px; text-align:center; }
   .hero__title { font-size:clamp(1.7rem,6.6vw,2.4rem); line-height:1.15; }
   .hero__tagline { flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px; margin-top:8px; font-size:.62rem; letter-spacing:.06em; }
@@ -490,7 +491,7 @@ onBeforeUnmount(() => {
   .hero__description-short { display:inline; }
   .hero__ctas { margin-top:16px; gap:6px; }
   .hero__ctas .btn { width:auto; min-width:210px; }
-  .hero__sound { bottom:auto; top:calc(76px + clamp(195px,58vw,310px) - 58px); right:14px; }
+  .hero__sound { bottom:auto; top:calc(76px + clamp(190px,56.25vw,405px) - 58px); right:14px; }
   .hero__line,.hero__tagline,.hero__services,.hero__ctas { animation:none; opacity:1; transform:none; }
 }
 </style>
