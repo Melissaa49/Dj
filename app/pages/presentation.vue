@@ -1,10 +1,10 @@
 <script setup lang="ts">
-useSeoMeta({ title: "Présentation", description: "De ses racines italiennes à la scène française, découvrez le parcours de NINO ARANGIO, DJ et producteur de house depuis 1997." })
+useSeoMeta({ title: "Présentation", description: "Des années 90 à aujourd’hui, découvrez le parcours de NINO ARANGIO, DJ et producteur house, afro et techno, en France et en Sicile." })
 </script>
 
 <template>
   <div>
-    <UiPageHero eyebrow="Présentation" title="Une vie au rythme de la house" intro="De ses racines italiennes à la scène française, découvrez le parcours de NINO ARANGIO, DJ et producteur de house depuis 1997." />
+    <UiPageHero eyebrow="Présentation" title="Une vie au rythme de la musique" intro="Des années 90 à aujourd’hui, découvrez le parcours de NINO ARANGIO, DJ et producteur house, afro et techno, en France et en Sicile." />
     <HomeAboutSection />
     <HomeCtaSection />
   </div>
