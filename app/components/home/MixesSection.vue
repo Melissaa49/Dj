@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { mixes, site } from '~/data/site'
 
+const filenames = ['renaissance-extended.mp3', 'again-extended-mix.mp3', 'your-love-extended.mp3', 'read-your-mind.mp3']
+const config = useRuntimeConfig()
+const available = computed(() => String(config.public.artistAudioFiles || '').split(',').map(s => s.trim()))
+const active = ref<HTMLAudioElement | null>(null)
+function onPlay(event: Event) {
+  const player = event.target as HTMLAudioElement
+  if (active.value && active.value !== player) active.value.pause()
+  active.value = player
+}
 </script>
 
 <template>
@@ -15,14 +24,16 @@ import { mixes, site } from '~/data/site'
         <p v-reveal="200" class="lead">
           Découvrez ses sorties house de 2025 et retrouvez ses sélections de DJ sur Mixcloud.
         </p>
-        <a v-reveal="250" :href="site.mixcloud" target="_blank" rel="noopener" class="mixes__more">
-          Écouter les DJ sets sur Mixcloud
-        </a>
+        <p class="lead">Écoutez les extraits disponibles directement ici.</p>
       </header>
 
       <div class="mixes__list">
         <div v-for="(mix, i) in mixes" :key="mix.title" v-reveal="i * 120">
-          <a :href="mix.url" target="_blank" rel="noopener noreferrer" class="release"><span><span class="eyebrow">{{ mix.subtitle }}</span><strong>{{ mix.title }}</strong></span><span>{{ mix.url === site.appleMusic ? "Apple Music" : "YouTube · profil artiste" }} <UiArrowIcon /></span></a>
+          <div class="release">
+  <span><span class="eyebrow">{{ mix.subtitle }}</span><strong>{{ mix.title }}</strong></span>
+  <audio v-if="available.includes(filenames[i] || '')" :src="'/audio/' + filenames[i]" controls preload="none" :aria-label="'Écouter ' + mix.title" @play="onPlay" />
+  <span v-else class="release-status">Audio à venir</span>
+</div>
         </div>
       </div>
     </div>
@@ -94,4 +105,7 @@ import { mixes, site } from '~/data/site'
 .release > span:last-child { display:flex; align-items:center; gap:8px; font-size:.8rem; color:var(--muted); }
 .release:hover { color:var(--gold); }
 @media(max-width:480px){.release{align-items:flex-start;flex-direction:column;}}
+.release audio { width: min(100%, 320px); height: 40px; }
+.release-status { color: var(--muted); font-size: .8rem; }
+@media(max-width:720px){.release{flex-direction:column;align-items:flex-start}.release audio{width:100%}}
 </style>
