@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { promises, site } from '~/data/site'
+import { photos, promises, site } from '~/data/site'
 </script>
 
 <template>
   <section id="presentation" class="about section theme-light" aria-labelledby="about-title">
     <div class="about__inner container">
       <div v-reveal class="about__media">
-        <NuxtImg
-          src="/images/portrait.webp"
-          alt="Portrait de DJ M."
-          sizes="xs:90vw sm:90vw md:420px"
-          loading="lazy"
+        <UiPhoto
+          :src="photos.portrait.src"
+          :alt="photos.portrait.alt"
+          sizes="(max-width: 760px) 90vw, 420px"
+          :widths="[480, 840, 1200]"
           class="about__img"
         />
       </div>
@@ -18,15 +18,15 @@ import { promises, site } from '~/data/site'
       <div class="about__text">
         <span v-reveal class="eyebrow">À propos</span>
         <h2 id="about-title" v-reveal="100" class="display title-lg">
-          Un DJ sur-mesure<br>pour des événements uniques
+          Un DJ sur-mesure<br>pour des soirées uniques
         </h2>
         <p v-reveal="200" class="lead">
-          DJ passionné, j'imagine des expériences musicales élégantes, intelligentes et profondément
-          personnalisées, où chaque détail sonore sublime l'atmosphère et l'émotion de votre événement.
+          Des clubs aux sunsets d'Ibiza, j'imagine des sets élégants et profondément personnalisés,
+          où chaque transition fait monter l'énergie au bon moment.
         </p>
         <p v-reveal="250" class="lead">
           Lire une salle, sentir le bon moment, enchaîner sans jamais casser l'élan : c'est là que tout se joue.
-          Mon rôle est simple, que vos invités se souviennent de la soirée, et vous de chaque instant.
+          Mon rôle est simple : que la piste ne se vide jamais, et que chacun reparte avec le souvenir de la soirée.
         </p>
         <div v-reveal="300" class="about__sign">
           <hr class="rule">

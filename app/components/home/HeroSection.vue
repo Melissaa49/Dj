@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import { site } from '~/data/site'
+import { photos, site } from '~/data/site'
 </script>
 
 <template>
   <section class="hero" aria-labelledby="hero-title">
-    <NuxtImg
-      src="/images/hero.webp"
-      alt="DJ aux platines pendant une réception élégante"
+    <UiPhoto
+      :src="photos.hero.src"
+      :alt="photos.hero.alt"
       class="hero__bg"
-      sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw xxl:100vw"
-      preload
+      loading="eager"
       fetchpriority="high"
     />
     <div class="hero__veil" aria-hidden="true" />
@@ -20,8 +19,8 @@ import { site } from '~/data/site'
 
     <div class="hero__content container">
       <h1 id="hero-title" class="display title-xl hero__title">
-        <span class="hero__line">Mariages &amp;</span>
-        <span class="hero__line">Événements</span>
+        <span class="hero__line">Clubs, Soirées</span>
+        <span class="hero__line">&amp; Événements</span>
         <span class="hero__line">Privés</span>
       </h1>
       <p class="hero__tagline">{{ site.tagline }}</p>
@@ -53,7 +52,8 @@ import { site } from '~/data/site'
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 65% center;
+  object-position: 60% center;
+  filter: sepia(0.55) saturate(0.75) brightness(0.85);
   z-index: -2;
   animation: hero-zoom 14s var(--ease) forwards;
 }

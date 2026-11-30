@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Briefcase, Heart, Wine } from 'lucide-vue-next'
-import { events, steps } from '~/data/site'
+import { Disc3, Sun, Wine } from 'lucide-vue-next'
+import { events, photos, steps } from '~/data/site'
 
-const icons = { heart: Heart, wine: Wine, briefcase: Briefcase } as const
+const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 </script>
 
 <template>
@@ -11,7 +11,7 @@ const icons = { heart: Heart, wine: Wine, briefcase: Briefcase } as const
       <header class="experience__head">
         <span v-reveal class="eyebrow">Prestations</span>
         <h2 id="experience-title" v-reveal="100" class="display title-lg">
-          Chaque événement<br>mérite sa propre bande-son
+          Chaque soirée<br>mérite sa propre bande-son
         </h2>
       </header>
 
@@ -22,6 +22,14 @@ const icons = { heart: Heart, wine: Wine, briefcase: Briefcase } as const
           v-reveal="i * 120"
           class="card"
         >
+          <div class="card__media">
+            <UiPhoto
+              :src="photos[event.photo as keyof typeof photos].src"
+              :alt="photos[event.photo as keyof typeof photos].alt"
+              sizes="(max-width: 900px) 90vw, 400px"
+              :widths="[480, 800, 1200]"
+            />
+          </div>
           <component :is="icons[event.icon as keyof typeof icons]" class="card__icon" :size="26" :stroke-width="1" aria-hidden="true" />
           <span class="card__num">0{{ i + 1 }}</span>
           <h3 class="display card__title">{{ event.title }}</h3>
@@ -70,7 +78,7 @@ const icons = { heart: Heart, wine: Wine, briefcase: Briefcase } as const
 
 .card {
   position: relative;
-  padding: clamp(32px, 4vw, 52px) clamp(26px, 3vw, 40px);
+  padding: 0 clamp(26px, 3vw, 40px) clamp(32px, 4vw, 52px);
   background: var(--bg-2);
   display: flex;
   flex-direction: column;
@@ -82,14 +90,36 @@ const icons = { heart: Heart, wine: Wine, briefcase: Briefcase } as const
   background: var(--surface);
 }
 
+.card__media {
+  margin: 0 calc(-1 * clamp(26px, 3vw, 40px)) 12px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.45) saturate(0.75) brightness(0.9);
+  transform: scale(1.02);
+  transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
+}
+
+.card:hover .card__media img {
+  transform: scale(1.07);
+  filter: sepia(0.25) saturate(0.9) brightness(1);
+}
+
 .card__icon {
   color: var(--gold);
 }
 
 .card__num {
   position: absolute;
-  top: 28px;
-  right: 32px;
+  top: calc(min(100%, 0px) + 18px);
+  right: 22px;
+  z-index: 1;
+  color: var(--ivory);
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.1rem;

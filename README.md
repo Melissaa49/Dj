@@ -1,4 +1,4 @@
-# Site DJ M. — Mariages & Événements Privés
+# Site DJ M. — Clubs, Soirées & Événements Privés
 
 Site vitrine premium pour DJ, en **Nuxt 4** (Nuxt SEO, Nuxt Image, Lucide), avec formulaire de réservation envoyé par e-mail (Resend).
 
@@ -30,12 +30,9 @@ public/                      → images, audio, favicons, manifest, robots, imag
 ## À faire avant la mise en ligne
 
 1. **Infos du DJ** dans `app/data/site.ts` : nom de scène, nom de domaine, e-mail, téléphone, zone, Instagram, SoundCloud.
-2. **Photos** dans `public/images/` (mêmes noms de fichiers, format `.webp`) :
-   - `hero.webp` → photo du DJ en action (paysage, 2400 px de large idéalement)
-   - `portrait.webp` → portrait (vertical 4:5)
-   - `crowd.webp` → photo de piste / foule (paysage)
-   - `mix-sunset.webp`, `mix-golden.webp`, `mix-midnight.webp` → pochettes des mixes (carré)
-   Les visuels actuels sont des ambiances provisoires.
+2. **Photos** : le site utilise pour l'instant des photos libres d'Unsplash (licence gratuite, usage commercial autorisé),
+   chargées depuis leur CDN. Pour mettre les vraies photos du DJ : les déposer dans `public/images/`
+   (format `.webp`), puis remplacer l'adresse correspondante dans `photos` (`app/data/site.ts`) par `/images/nom.webp`.
 3. **Mixes** dans `public/audio/` : `sunset-vibes.mp3`, `golden-hour.mp3`, `after-midnight.mp3`
    (titres et durées modifiables dans `app/data/site.ts`). Sans fichier, le lecteur affiche « Extrait bientôt disponible ».
 4. **Textes** : relire les prestations, le déroulé et la FAQ avec le DJ.

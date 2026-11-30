@@ -4,7 +4,7 @@ import { eventTypes, site } from '~/data/site'
 
 useSeoMeta({
   title: 'Contact & réservation',
-  description: `Réservez ${site.name} pour votre mariage ou votre événement privé : indiquez votre date, votre lieu et vos envies, je vous réponds rapidement.`
+  description: `Réservez ${site.name} pour votre club, votre soirée ou votre événement privé : indiquez votre date, votre lieu et vos envies, je vous réponds rapidement.`
 })
 
 const today = new Date().toISOString().slice(0, 10)
@@ -44,7 +44,7 @@ const submit = async () => {
   <div>
     <UiPageHero
       eyebrow="Disponibilités & réservations"
-      title="Parlons de votre événement"
+      title="Parlons de votre soirée"
       intro="Votre date, votre lieu, vos envies : dites-m'en un peu plus et je reviens vers vous rapidement avec mes disponibilités et une proposition sur mesure."
     />
 
@@ -60,7 +60,7 @@ const submit = async () => {
           </div>
 
           <div class="contact__block contact__quote">
-            <p class="display">« Chaque événement est unique. La musique aussi. »</p>
+            <p class="display">« Chaque soirée est unique. La musique aussi. »</p>
             <span class="signature">{{ site.signature }}</span>
           </div>
         </aside>
@@ -103,7 +103,7 @@ const submit = async () => {
               </div>
               <div class="field field--full">
                 <label for="place">Lieu de réception</label>
-                <input id="place" v-model.trim="form.place" type="text" placeholder="Ville, domaine, château…">
+                <input id="place" v-model.trim="form.place" type="text" placeholder="Club, ville, lieu privé…">
               </div>
               <div class="field field--full">
                 <label for="message">Vos envies *</label>

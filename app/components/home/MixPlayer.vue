@@ -73,7 +73,7 @@ const seekKey = (event: KeyboardEvent) => {
 <template>
   <div class="player" :class="{ 'is-playing': playing }">
     <div class="player__cover">
-      <NuxtImg :src="cover" :alt="`Pochette du mix ${title}`" width="240" height="240" loading="lazy" />
+      <UiPhoto :src="cover" :alt="`Pochette du mix ${title}`" sizes="110px" :widths="[220, 330]" />
     </div>
 
     <button
@@ -157,6 +157,7 @@ const seekKey = (event: KeyboardEvent) => {
   width: 110px;
   height: 80px;
   object-fit: cover;
+  filter: sepia(0.5) saturate(0.8);
 }
 
 .player__btn {

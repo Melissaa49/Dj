@@ -19,8 +19,8 @@ const onPlay = (audio: HTMLAudioElement) => {
           <span class="mixes__slash" aria-hidden="true" />
         </div>
         <p v-reveal="200" class="lead">
-          Un avant-goût de l'univers musical : deep house solaire pour le cocktail, grooves élégants pour le dîner,
-          et une piste qui s'embrase jusqu'au bout de la nuit.
+          Un avant-goût de l'univers : des sessions sunset aux sets de club,
+          pour une piste qui s'embrase jusqu'au bout de la nuit.
         </p>
         <a v-reveal="250" :href="site.soundcloud" target="_blank" rel="noopener" class="mixes__more">
           Tous les mixes sur SoundCloud

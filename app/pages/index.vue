@@ -2,9 +2,9 @@
 import { site } from '~/data/site'
 
 useSeoMeta({
-  title: 'DJ mariage & événements privés',
+  title: 'DJ club, soirées & événements privés',
   description: site.description,
-  ogTitle: `${site.name} | DJ mariage & événements privés`,
+  ogTitle: `${site.name} | DJ club, soirées & événements privés`,
   ogDescription: site.description
 })
 
@@ -21,7 +21,7 @@ useHead({
         email: site.email,
         telephone: site.phoneHref,
         image: `${site.url}/og-image.jpg`,
-        areaServed: 'FR',
+        areaServed: ['FR', 'ES'],
         sameAs: [site.instagram, site.soundcloud]
       })
     }

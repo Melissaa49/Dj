@@ -1,12 +1,10 @@
+<script setup lang="ts">
+import { photos } from '~/data/site'
+</script>
+
 <template>
   <section class="cta" aria-labelledby="cta-title">
-    <NuxtImg
-      src="/images/crowd.webp"
-      alt=""
-      class="cta__bg"
-      sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw xxl:100vw"
-      loading="lazy"
-    />
+    <UiPhoto :src="photos.stage.src" alt="" class="cta__bg" />
     <div class="cta__veil" aria-hidden="true" />
     <svg class="cta__arc" viewBox="0 0 400 400" fill="none" aria-hidden="true">
       <path d="M400 10 C 180 40, 40 180, 10 400" stroke="currentColor" stroke-width="1" />
@@ -15,7 +13,7 @@
     <div class="cta__content container">
       <span v-reveal class="eyebrow">Disponibilités &amp; réservations</span>
       <h2 id="cta-title" v-reveal="100" class="display title-lg">
-        Créons ensemble un événement<br>à votre image
+        Créons ensemble une soirée<br>à votre image
       </h2>
       <NuxtLink v-reveal="200" to="/contact" class="btn btn--solid">
         Me contacter / Réserver
@@ -40,6 +38,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: sepia(0.6) saturate(0.7);
   z-index: -2;
 }
 
