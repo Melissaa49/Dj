@@ -1,4 +1,4 @@
-# Site DJ M. — Clubs, Soirées & Événements Privés
+# Site DJ Nino — Clubs, Soirées & Événements Privés
 
 Site vitrine premium pour DJ, en **Nuxt 4** (Nuxt SEO, Nuxt Image, Lucide), avec formulaire de réservation envoyé par e-mail (Resend).
 

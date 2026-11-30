@@ -4,15 +4,15 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: 'DJ M.',
+  name: 'DJ Nino',
   // À COMPLÉTER : nom de domaine définitif
-  url: 'https://www.dj-m.fr',
+  url: 'https://www.djnino.fr',
   description:
     'DJ pour clubs, soirées et événements privés, en France comme à Ibiza : des sets sur mesure qui font vibrer la piste du premier au dernier morceau.',
   tagline: 'Des clubs à Ibiza, chaque soirée a sa signature',
-  signature: 'DJ M.',
+  signature: 'Nino',
   // À COMPLÉTER
-  email: 'contact@dj-m.fr',
+  email: 'contact@djnino.fr',
   phone: '06 00 00 00 00',
   phoneHref: '+33600000000',
   zone: 'France, Ibiza & international',
@@ -26,7 +26,7 @@ const u = (id: string) => `https://images.unsplash.com/${id}`
 
 export const photos = {
   hero: { src: u('photo-1470225620780-dba8ba36b745'), alt: 'DJ aux platines dans la lumière d’une soirée' },
-  portrait: { src: u('photo-1541126274323-dbac58d14741'), alt: 'DJ M. à ses platines' },
+  portrait: { src: u('photo-1541126274323-dbac58d14741'), alt: 'DJ Nino à ses platines' },
   stage: { src: u('photo-1581417478175-a9ef18f210c2'), alt: 'Scène illuminée pendant une soirée' },
   club: { src: u('photo-1788344646661-faa200508f17'), alt: 'Foule qui danse en club sous les lumières' },
   ibiza: { src: u('photo-1602212356541-b9b31ea96a42'), alt: 'Silhouettes sur la plage au coucher du soleil' },
