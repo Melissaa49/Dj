@@ -51,7 +51,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
         </NuxtLink>
       </nav>
 
-      <NuxtLink to="/contact" class="btn header__cta">Réserver</NuxtLink>
+      <NuxtLink to="/reserver" class="btn header__cta">Réserver</NuxtLink>
 
       <button
         class="burger"
@@ -80,7 +80,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
             {{ link.label }}
           </NuxtLink>
         </nav>
-        <NuxtLink to="/contact" class="btn btn--solid menu__cta" @click="closeMenu">
+        <NuxtLink to="/reserver" class="btn btn--solid menu__cta" @click="closeMenu">
           Réserver votre date
           <UiArrowIcon />
         </NuxtLink>
