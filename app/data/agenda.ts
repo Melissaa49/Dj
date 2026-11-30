@@ -16,3 +16,14 @@ export const agendaEvents: AgendaEvent[] = [
   { id: 'sainte-barbe-les-touches-2026', title: 'Sainte-Barbe', start: '2026-12-05T20:00:00+01:00', end: '2026-12-06T02:00:00+01:00', visibility: 'public', city: 'Les Touches (44), France', description: 'DJ set à l’occasion de la Sainte-Barbe. Les modalités d’accès et le lieu précis restent à confirmer.', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745', preview: true }
 ]
 export const availability: Record<string, 'available' | 'unavailable' | 'pending'> = {}
+
+export function eventsOnDate(date: string) {
+  return agendaEvents.filter(e => date >= e.start.slice(0,10) &&
+    (date === e.start.slice(0,10) || date < e.end.slice(0,10) ||
+    (date === e.end.slice(0,10) && e.end.slice(11,16) >= '06:00')))
+}
+export function bookingStatus(date: string, today: string) {
+  if (date < today) return 'past'
+  if (eventsOnDate(date).length) return 'booked'
+  return availability[date] || 'unknown'
+}
