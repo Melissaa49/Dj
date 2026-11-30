@@ -16,6 +16,59 @@ const duration = ref(0)
 const muted = ref(false)
 const error = ref('')
 let requestId = 0
+let context: AudioContext | undefined
+let analyser: AnalyserNode | undefined
+let frame = 0
+let bins: Uint8Array<ArrayBuffer> | undefined
+const spectrum = ref<number[]>(Array(48).fill(0.035))
+function initSpectrum(player: HTMLAudioElement) {
+  try {
+    if (!context) {
+      const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!AudioContextClass) return
+      context = new AudioContextClass()
+      analyser = context.createAnalyser()
+      analyser.fftSize = 2048
+      analyser.smoothingTimeConstant = .72
+      analyser.minDecibels = -85
+      analyser.maxDecibels = -15
+      context.createMediaElementSource(player).connect(analyser)
+      analyser.connect(context.destination)
+      bins = new Uint8Array(analyser.frequencyBinCount)
+    }
+    if (context.state === 'suspended') void context.resume().catch(() => {})
+  } catch {
+    // The native player remains usable when Web Audio is unavailable.
+  }
+}
+function stopSpectrum() {
+  cancelAnimationFrame(frame)
+  frame = 0
+  spectrum.value = Array(48).fill(.035)
+}
+function startSpectrum() {
+  stopSpectrum()
+  if (!analyser || !bins || !context || !playing.value || muted.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const render = () => {
+    if (!analyser || !bins || !context || !playing.value || muted.value) { stopSpectrum(); return }
+    analyser.getByteFrequencyData(bins)
+    const hz = context.sampleRate / analyser.fftSize
+    const values = Array.from({length:48}, (_, i) => {
+      const lo = Math.max(1, Math.floor(45 * Math.pow(14000 / 45, i / 48) / hz))
+      const hi = Math.min(bins!.length, Math.max(lo + 1, Math.ceil(45 * Math.pow(14000 / 45, (i + 1) / 48) / hz)))
+      let peak = 0
+      for (let j = lo; j < hi; j++) peak = Math.max(peak, bins![j] || 0)
+      return Math.max(.035, Math.pow(peak / 255, 1.45))
+    })
+    spectrum.value = values
+    frame = requestAnimationFrame(render)
+  }
+  frame = requestAnimationFrame(render)
+}
+watch([playing, muted], ([active, silent]) => {
+  if (active && !silent) startSpectrum()
+  else stopSpectrum()
+})
 const format = (value: number) => {
   const seconds = Math.floor(Number.isFinite(value) ? Math.max(0, value) : 0)
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
@@ -34,6 +87,7 @@ async function toggle(index: number) {
     duration.value = 0
     player.src = track.src
   }
+  initSpectrum(player)
   try { await player.play() }
   catch { if (id === requestId) { playing.value = false; error.value = 'Lecture indisponible. Veuillez réessayer.' } }
 }
@@ -51,7 +105,7 @@ function toggleMute() {
   muted.value = !muted.value
   if (audio.value) audio.value.muted = muted.value
 }
-onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
+onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void context?.close().catch(() => {}) })
 </script>
 
 <template>
@@ -72,7 +126,7 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
         </div>
       </header>
       <div class="mixes__list">
-        <audio ref="audio" preload="none" @play="playing = true" @pause="playing = false" @ended="playing = false" @timeupdate="sync" @loadedmetadata="sync" @durationchange="sync" />
+        <audio ref="audio" preload="none" @playing="playing = true" @waiting="playing = false" @pause="playing = false" @ended="playing = false" @timeupdate="sync" @loadedmetadata="sync" @durationchange="sync" />
         <article v-for="(mix, i) in mixes" :key="mix.src" class="track" :class="{ 'track--active': selected === i }">
           <button class="track__play" type="button" :aria-label="(selected === i && playing ? 'Mettre en pause ' : 'Écouter ') + mix.title" @click="toggle(i)">
             <Pause v-if="selected === i && playing" :size="19" aria-hidden="true" />
@@ -85,7 +139,7 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
           <span class="track__duration">{{ selected === i && duration ? format(duration) : mix.duration }}</span>
           <div v-if="selected === i" class="track__player">
             <div class="track__visual" :class="{ 'is-playing': playing && !muted }" aria-hidden="true">
-              <span v-for="bar in 32" :key="bar" :style="{ '--level': (0.25 + ((bar * 17) % 23) / 32), '--delay': `-${(bar * 113) % 900}ms`, '--speed': `${420 + (bar * 79) % 580}ms` }" />
+              <span v-for="(level, bar) in spectrum" :key="bar" :style="{ transform: 'scaleY(' + level + ')' }" />
             </div>
             <div class="track__progress">
               <input type="range" min="0" :max="duration || 1" step="0.1" :value="elapsed" :disabled="!duration" :aria-label="'Progression de ' + mix.title" @input="seek">
@@ -104,46 +158,33 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
 .mixes__inner { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr); gap:clamp(20px,4vw,48px); align-items:center; }
 .mixes__head { display:grid; gap:12px; }
 .mixes__head .lead { margin:0; }
-.platforms { display:grid; gap:12px; margin-top:8px; }
-.platforms__links { display:flex; flex-wrap:wrap; gap:12px; }
-.platforms__links a { display:inline-flex; align-items:center; gap:7px; min-height:44px; color:var(--gold); font-family:var(--font-ui); font-size:.72rem; }
+.platforms { display:grid; gap:6px; margin-top:5px; }
+.platforms__links { display:flex; flex-wrap:wrap; gap:0 16px; }
+.platforms__links a { display:inline-flex; align-items:center; gap:6px; min-height:40px; color:var(--gold); font-family:var(--font-ui); font-size:.72rem; }
 .platforms__links a:hover { color:#fff; }
+.platforms__links a svg { flex-shrink:0; }
 .mixes__list { min-width:0; }
-.track { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+.track { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid rgba(219,184,126,.19); }
 .track__play { width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--gold); border-radius:50%; color:var(--gold); background:transparent; }
 .track__play:hover,.track--active .track__play { background:var(--gold); color:#000; }
 .track__info { min-width:0; }
-.track__info h3 { font-family:var(--font-display); font-size:clamp(1rem,1.5vw,1.25rem); line-height:1.35; font-weight:500; margin:0 0 3px; overflow-wrap:anywhere; }
-.track__genre,.track__duration { font-size:.8rem; color:var(--muted); }
-.track__duration { font-variant-numeric:tabular-nums; }
-.track__progress { display:flex; align-items:center; gap:8px; margin-top:8px; }
+.track__info h3 { font-family:var(--font-display); font-size:clamp(.94rem,1.3vw,1.12rem); line-height:1.35; font-weight:500; margin:0 0 3px; overflow-wrap:anywhere; }
+.track--active .track__info h3 { color:var(--gold); }
+.track__genre,.track__duration { font-size:.78rem; color:var(--muted); }
+.track__duration,.track__time { font-variant-numeric:tabular-nums; }
+.track__player { grid-column:1/-1; min-width:0; padding:0 0 2px; }
+.track__visual { display:flex; align-items:center; justify-content:space-between; height:58px; gap:3px; overflow:hidden; }
+.track__visual span { display:block; flex:1; min-width:0; max-width:3px; height:100%; background:#dbb87e; border-radius:1px; transform-origin:center; }
+.track__progress { display:flex; align-items:center; gap:8px; margin-top:0; }
 .track__progress input { flex:1; min-width:0; accent-color:#dbb87e; }
-.track__progress span { font-size:.75rem; color:var(--muted); }
+.track__time { font-size:.75rem; color:var(--muted); min-width:34px; }
 .track__mute { display:grid; place-items:center; min-height:44px; min-width:44px; background:none; border:0; color:var(--gold); }
 .track__error { color:#fff; font-size:.85rem; }
-@media(max-width:900px){.mixes__inner{grid-template-columns:1fr}}
-@media(max-width:480px){.track{gap:10px;padding:16px 0}.platforms__links{gap:8px 14px}}
-
-.track { border:1px solid rgba(219,184,126,.19); border-radius:3px; padding:12px; gap:10px; background:#0b0a09; }
-.mixes__list { display:grid; gap:7px; }
-.track--active { border-color:rgba(219,184,126,.65); background:#19150f; }
-.track__info h3 { font-size:clamp(.94rem,1.3vw,1.12rem); }
-.track__player { grid-column:1/-1; min-width:0; border-top:1px solid rgba(219,184,126,.15); padding:10px 0 0; }
-.track__visual { display:flex; align-items:center; justify-content:space-between; height:40px; gap:3px; padding-inline:4px; overflow:hidden; }
-.track__visual span { display:block; flex:1; min-width:0; height:100%; background:#dbb87e; border-radius:1px; opacity:.72; transform:scaleY(var(--level)); animation:mix-wave var(--speed) ease-in-out var(--delay) infinite alternate; animation-play-state:paused; }
-.track__visual.is-playing span { animation-play-state:running; }
-@keyframes mix-wave { from { transform:scaleY(.13); opacity:.45; } to { transform:scaleY(var(--level)); opacity:1; } }
-.track__progress { margin-top:3px; }
-.track__time { min-width:34px; font-variant-numeric:tabular-nums; }
 @media(max-width:900px){
-  .mixes__inner { gap:22px; }
+  .mixes__inner { grid-template-columns:1fr; gap:16px; }
   .mixes__head .lead { font-size:1rem; line-height:1.55; }
-  .platforms { gap:7px; margin-top:3px; }
-  .platforms__links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
-  .platforms__links a { border:1px solid rgba(219,184,126,.28); padding:7px 10px; min-height:44px; font-size:.72rem; }
-  .platforms__links a svg { flex-shrink:0; }
-  .track { padding:9px 10px; gap:9px; }
-  .track__visual { height:32px; }
+  .platforms__links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
+  .track { padding:10px 0; gap:9px; }
+  .track__visual { height:46px; gap:2px; }
 }
-@media(prefers-reduced-motion:reduce){.track__visual span { animation:none; }}
 </style>
