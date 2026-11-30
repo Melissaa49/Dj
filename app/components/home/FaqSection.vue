@@ -44,13 +44,13 @@ useHead({
 .faq__inner {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(24px, 4vw, 48px);
 }
 
 .faq__head {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 .faq__item {
@@ -67,10 +67,10 @@ useHead({
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 26px 0;
+  padding: 16px 0;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.15rem;
   font-style: italic;
   color: var(--cream);
   transition: color 0.3s;
@@ -113,7 +113,7 @@ useHead({
 
 .faq__item p {
   margin: 0;
-  padding: 0 40px 28px 0;
+  padding: 0 24px 16px 0;
   color: var(--muted);
 }
 
@@ -123,7 +123,7 @@ useHead({
   }
 
   .faq__item summary {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
   }
 }
 </style>
