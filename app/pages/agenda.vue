@@ -47,21 +47,24 @@ onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visi
           <div v-else class="dates">
             <button v-for="e in upcoming" :key="e.id" type="button" class="date" :aria-pressed="selected?.id===e.id" @click="openEvent(e,$event)">
               <span class="date__day"><strong>{{ safeDate(e.start,{day:'numeric'}) }}</strong><span>{{ safeDate(e.start,{month:'short',year:'numeric'}) }}</span></span>
-              <span class="date__text"><strong>{{ e.visibility==='private'?'Événement privé':e.title }}</strong><small>{{ e.city }} · {{ e.visibility==='public'?'Public':'Privé' }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
+              <span v-if="e.image && e.visibility==='public'" class="date__thumb"><UiPhoto :src="e.image" alt="" :widths="[160,320]" sizes="76px" /></span>
+              <span class="date__text"><strong>{{ e.visibility==='private'?'Événement privé':e.title }}</strong><small>{{ e.city }} · {{ e.preview?'Accès à confirmer':e.visibility==='public'?'Public':'Privé' }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
             </button>
           </div>
         </div>
         <div ref="panel" tabindex="-1" class="agenda__panel" @keydown.esc="closeEvent">
           <template v-if="selected">
             <button class="close" type="button" aria-label="Fermer les détails" @click="closeEvent"><X :size="20"/></button>
-            <span class="eyebrow">{{ selected.visibility==='public'?'Événement public':'Événement privé' }}</span>
+            <figure v-if="selected.image && selected.visibility==='public'" class="event-cover"><UiPhoto :src="selected.image" alt="Ambiance musicale, photographie illustrative" :widths="[320,640,960]" sizes="(max-width: 900px) 90vw, 420px" /><figcaption>Photo illustrative · Unsplash</figcaption></figure>
+            <span class="eyebrow">{{ selected.preview?'Accès à confirmer':selected.visibility==='public'?'Événement public':'Événement privé' }}</span>
             <h2 class="display title-md">{{ selected.visibility==='private'?'Événement privé':selected.title }}</h2>
             <p class="info"><CalendarDays :size="18"/> {{ safeDate(selected.start,{dateStyle:'full'}) }}</p>
             <template v-if="selected.visibility==='public'">
-              <p class="info"><Clock :size="18"/> {{ safeDate(selected.start,{timeStyle:'short'}) }} – {{ safeDate(selected.end,{timeStyle:'short'}) }}</p>
+              <p class="info"><Clock :size="18"/> {{ safeDate(selected.start,{timeStyle:'short'}) }} – {{ safeDate(selected.end,{timeStyle:'short'}) }} <small v-if="selected.start.slice(0,10)!==selected.end.slice(0,10)">(le lendemain)</small></p>
               <p class="info"><MapPin :size="18"/> {{ location(selected) }}</p>
               <p v-if="selected.description">{{ selected.description }}</p>
               <h3><Navigation :size="18"/> Y aller</h3>
+              <small v-if="!selected.address && !selected.venue">Itinéraire vers la commune uniquement : adresse exacte à confirmer.</small>
               <div class="actions"><a :href="maps(selected)" target="_blank" rel="noopener noreferrer">Google Maps</a><a :href="apple(selected)" target="_blank" rel="noopener noreferrer">Apple Plans</a><a :href="waze(selected)" target="_blank" rel="noopener noreferrer">Waze</a></div>
               <h3><CalendarDays :size="18"/> Ajouter à mon agenda</h3>
               <div class="actions"><a :href="googleCalendar(selected)" target="_blank" rel="noopener noreferrer">Google Calendar</a><button type="button" @click="downloadCalendar(selected)">Apple Calendar (.ics)</button></div>
@@ -93,4 +96,5 @@ onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visi
 :deep(.page-hero .lead){font-size:.95rem;line-height:1.5;}
 :deep(.page-hero__glow){opacity:.35;}
 .agenda{padding-block:clamp(24px,4vw,48px)}.agenda__grid{gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.agenda h2,.agenda__panel h2{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:500;margin:0 0 14px;line-height:1.35}.agenda__panel{padding:clamp(18px,2.5vw,30px);gap:12px;background:#0b0b0b;border-color:rgba(219,184,126,.22)}.agenda__panel h2{margin:0}.agenda__panel .lead,.agenda__panel p,.empty p{font-size:.9rem;line-height:1.6}.empty{padding:18px 0;gap:10px}.empty svg{width:18px;height:18px}.booking{justify-self:start;min-height:44px;padding:10px 16px;font-size:.7rem;gap:12px}.agenda__panel small{font-size:.75rem}.date{padding:14px 0;grid-template-columns:66px minmax(0,1fr) 18px;gap:12px}.date__day strong{font-size:1.5rem}.date__text strong{font-size:.95rem}.info{padding-bottom:8px;font-size:.85rem}.actions a,.actions button{font-size:.78rem}.share{justify-self:start;min-height:44px;padding:10px 14px}@media(max-width:900px){.agenda__grid{grid-template-columns:1fr}}
+.date:has(.date__thumb){grid-template-columns:60px 76px minmax(0,1fr) 18px}.date__thumb{aspect-ratio:4/3;overflow:hidden}.date__thumb :deep(img),.event-cover :deep(img){width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.event-cover{margin:0;position:relative;aspect-ratio: 2.8/1;overflow:hidden;background:#151515}.event-cover figcaption{position:absolute;bottom:0;right:0;background:#000c;color:#fff;font-size:.65rem;padding:3px 7px}.close{z-index:2;background:#000;border-radius:50%}.info{flex-wrap:wrap}.info small{font-size:.7rem}@media(max-width:420px){.date:has(.date__thumb){grid-template-columns:48px 56px minmax(0,1fr) 14px;gap:8px}}
 </style>
