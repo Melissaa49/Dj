@@ -82,7 +82,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
   position: relative;
   padding: 0;
   background: #191714;
-  border: 1px solid #dbb87e;
+  border: 1px solid rgba(219, 184, 126, 0.6);
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
   gap: 0;
