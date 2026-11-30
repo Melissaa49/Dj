@@ -129,14 +129,14 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 }
 
 .card__title {
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-size: clamp(1.15rem, 1.65vw, 1.45rem);
   margin-top: 12px;
 }
 
 .card p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.96rem;
+  font-size: 1.08rem;
 }
 
 .process {
@@ -191,6 +191,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 }
 
 .process__step p {
+  font-size: 1.08rem;
   margin: 0;
   color: var(--muted);
 }
@@ -214,7 +215,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 .card__body { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:clamp(18px,3vw,32px); min-width:0; }
 .card:nth-child(even) .card__media { order:1; }
 .card__num { display:none; }
-.card__body .card__heading { font-family:var(--font-display); font-weight:500; color:var(--cream); font-size:1.1rem; line-height:1.5; }
+.card__body .card__heading { font-family:var(--font-display); font-weight:500; color:var(--cream); font-size:1.12rem; line-height:1.5; }
 .card__cta { margin-top:8px; max-width:100%; text-align:center; white-space:normal; letter-spacing:.06em; padding-inline:18px; }
 @media(max-width:900px){.card:nth-child(even) .card__media{order:0}}
 </style>
