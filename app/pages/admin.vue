@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { LayoutDashboard, CalendarDays, CalendarCheck, Inbox, PanelsTopLeft, Image, Music, Languages, Search, Settings, ExternalLink, Plus, ChevronRight, Menu, X, Monitor, Tablet, Smartphone, ArrowLeft, Upload, Check } from 'lucide-vue-next'
 import { site, photos, events, mixes, faq } from '~/data/site'
-import { agendaEvents } from '~/data/agenda'
+import { agendaEvents, type AgendaEvent } from '~/data/agenda'
 useSeoMeta({title:'Administration — aperçu',robots:'noindex, nofollow'})
 const sections=[{id:'dashboard',label:'Vue d’ensemble',icon:LayoutDashboard},{id:'events',label:'Événements',icon:CalendarDays},{id:'availability',label:'Disponibilités',icon:CalendarCheck},{id:'requests',label:'Réservations',icon:Inbox},{id:'pages',label:'Pages du site',icon:PanelsTopLeft},{id:'media',label:'Médiathèque',icon:Image},{id:'mixes',label:'Discographie',icon:Music},{id:'languages',label:'Traductions',icon:Languages},{id:'seo',label:'Référencement',icon:Search},{id:'settings',label:'Paramètres',icon:Settings}]
 const active=ref('dashboard'), mobileMenu=ref(false), device=ref('desktop'), feedback=ref('')
@@ -11,7 +11,7 @@ const pageList=[{name:'Accueil',path:'/'},{name:'Présentation',path:'/presentat
 const page=ref(pageList[0]!)
 const fields=reactive({title:site.name,description:site.tagline,image:photos.hero.src,alt:photos.hero.alt,button:'Réserver un DJ set'})
 const media=ref(Object.entries(photos).map(([id,p])=>({id,src:p.src,alt:p.alt})))
-const localEvents=ref(agendaEvents.map(e=>({...e})))
+const localEvents=ref<AgendaEvent[]>(agendaEvents.filter(e=>e.visibility==='public').map(e=>({...e})))
 const editing=ref<number|null>(null)
 const eventDraft=reactive({title:'',city:'',start:'',end:'',visibility:'public' as 'public'|'private',description:'',image:''})
 function editEvent(i:number|null){editing.value=i??-1;const e=i===null?undefined:localEvents.value[i];Object.assign(eventDraft,{title:e?.title||'',city:e?.city||'',start:e?.start.slice(0,16)||'',end:e?.end.slice(0,16)||'',visibility:e?.visibility||'public',description:e?.description||'',image:e?.image||''})}
@@ -33,7 +33,7 @@ function upload(e:Event){const file=(e.target as HTMLInputElement).files?.[0];if
   </aside>
   <div class="workspace">
     <header class="topbar"><button class="mobile-toggle" aria-label="Menu" @click="mobileMenu=!mobileMenu"><Menu :size="20"/></button><span>Studio <ChevronRight :size="14"/> {{title}}</span><span class="mode">Mode aperçu</span></header>
-    <main class="work">
+    <div class="work">
       <div class="heading"><div><p class="overline">GESTION DU SITE</p><h1>{{title}}</h1></div><button v-if="active==='events'" class="primary" @click="editEvent(null)"><Plus :size="16"/> Nouvel événement</button><button v-else-if="active==='pages'||active==='seo'||active==='settings'||active==='mixes'||active==='languages'" class="primary" @click="demoSave"><Check :size="16"/> Enregistrer l’aperçu</button></div>
       <p class="hint">Interface de démonstration. Les modifications ne sont ni publiées ni enregistrées sur le serveur.</p>
       <p v-if="feedback" role="status" class="feedback">{{feedback}}</p>
@@ -51,12 +51,12 @@ function upload(e:Event){const file=(e.target as HTMLInputElement).files?.[0];if
         <div class="editor"><section class="panel editor-controls"><h2>Pages et sections</h2><button v-for="p in pageList" :key="p.path" class="quick" :class="{chosen:page.path===p.path}" @click="page=p">{{p.name}}<ChevronRight :size="15"/></button><template v-if="page.path==='/'"><h2>Bannière principale</h2><label>Titre<input v-model="fields.title"/></label><label>Description<textarea v-model="fields.description"/></label><label>Image<input v-model="fields.image"/></label><label>Texte alternatif<input v-model="fields.alt"/></label><label>Bouton<input v-model="fields.button"/></label><h2>Autres sections</h2><details v-for="e in events" :key="e.title"><summary>{{e.title}}</summary><p>{{e.text}}</p></details><details><summary>FAQ</summary><p v-for="q in faq" :key="q.q">{{q.q}}</p></details></template><p v-else class="hint">Aperçu de la page actuelle. Les champs d’édition dédiés restent à connecter.</p></section>
         <section class="panel preview"><div class="preview-bar"><span>{{page.name}}</span><div class="actions"><button v-for="d in [{id:'desktop',icon:Monitor},{id:'tablet',icon:Tablet},{id:'mobile',icon:Smartphone}]" :key="d.id" :aria-label="d.id" :class="{chosen:device===d.id}" @click="device=d.id"><component :is="d.icon" :size="17"/></button></div></div><div class="preview-frame" :class="device"><div v-if="page.path==='/'" class="hero-preview"><img :src="fields.image" :alt="fields.alt"/><div><h2>{{fields.title}}</h2><p>{{fields.description}}</p><span>{{fields.button}}</span></div></div><iframe v-else :src="page.path" :title="'Aperçu '+page.name" loading="lazy"/></div></section></div>
       </template>
-      <template v-else-if="active==='media'"><section class="panel"><label class="upload"><Upload :size="18"/> Ajouter une image<input type="file" accept="image/*" @change="upload"/></label><div class="media-grid"><article v-for="m in media" :key="m.id"><img :src="m.src" :alt="m.alt" loading="lazy"/><label>Texte alternatif<input v-model="m.alt"/></label><button class="quiet" @click="fields.image=m.src;navigate('pages');page=pageList[0]!">Utiliser en couverture</button></article></div></section></template>
+      <template v-else-if="active==='media'"><section class="panel"><label class="upload"><Upload :size="18"/> Ajouter une image<input type="file" accept="image/*" @change="upload"/></label><div class="media-grid"><article v-for="m in media" :key="m.id"><img :src="m.src" :alt="m.alt" loading="lazy"/><label>Texte alternatif<input v-model="m.alt"/></label><button class="quiet" @click="fields.image=m.src;navigate('pages');page=pageList[0] || page">Utiliser en couverture</button></article></div></section></template>
       <template v-else-if="active==='mixes'"><section class="panel form"><div v-for="m in editMixes" :key="m.src" class="mix"><label>Titre<input v-model="m.title"/></label><label>Style<input v-model="m.subtitle"/></label><label>Lien<input v-model="m.url"/></label></div></section></template>
       <template v-else-if="active==='languages'"><section class="panel form"><label>Langue<select v-model="locale"><option value="fr">Français</option><option value="it">Italiano</option><option value="en">English</option></select></label><p class="hint">Éditeur multilingue à connecter aux dictionnaires de traduction.</p></section></template>
       <template v-else-if="active==='seo'"><section class="panel form"><label>Titre SEO<input v-model="seo.title"/></label><label>Méta-description<textarea v-model="seo.description"/></label><div class="search-preview"><small>{{site.url}}</small><strong>{{seo.title}}</strong><p>{{seo.description}}</p></div></section></template>
       <template v-else><section class="panel form"><label>Nom<input v-model="settings.name"/></label><label>Email<input v-model="settings.email" type="email"/></label><label>Téléphone<input v-model="settings.phone"/></label><label>Instagram<input v-model="settings.instagram"/></label></section></template>
-    </main>
+    </div>
   </div>
 </div>
 </template>
