@@ -1,6 +1,7 @@
+import nodemailer from 'nodemailer'
 import { bookingStatus } from '../../app/data/agenda'
-// Formulaire de réservation → e-mail via l'API Resend.
-// Variables : NUXT_RESEND_API_KEY, NUXT_CONTACT_TO, NUXT_CONTACT_FROM (voir .env.example)
+// Formulaire de réservation → e-mail via SMTP (Hostinger par défaut), comme NeoVan.
+// Variables : NUXT_SMTP_USER, NUXT_SMTP_PASS, NUXT_SMTP_HOST, NUXT_SMTP_PORT, NUXT_CONTACT_TO (voir .env.example)
 
 interface ContactBody {
   name?: string
@@ -64,8 +65,8 @@ export default defineEventHandler(async (event) => {
   }
   const config = useRuntimeConfig(event)
 
-  if (!config.resendApiKey || !config.contactTo || !config.contactFrom) {
-    console.error('[contact] Variables NUXT_RESEND_API_KEY / NUXT_CONTACT_TO / NUXT_CONTACT_FROM manquantes')
+  if (!config.smtpUser || !config.smtpPass || !config.contactTo) {
+    console.error('[contact] Variables NUXT_SMTP_USER / NUXT_SMTP_PASS / NUXT_CONTACT_TO manquantes')
     throw createError({
       statusCode: 503,
       message: 'Le formulaire est momentanément indisponible. Écrivez-moi directement par e-mail.'
@@ -96,19 +97,26 @@ export default defineEventHandler(async (event) => {
     </div>`
 
   try {
-    await $fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${config.resendApiKey}` },
-      body: {
-        from: config.contactFrom,
-        to: [config.contactTo],
-        reply_to: data.email,
-        subject: `Réservation — ${data.eventType} le ${dateFr} (${data.name})`,
-        html
-      }
+    const port = Number(config.smtpPort) || 465
+    const transporter = nodemailer.createTransport({
+      host: config.smtpHost || 'smtp.hostinger.com',
+      port,
+      secure: port === 465,
+      requireTLS: port !== 465,
+      auth: { user: config.smtpUser, pass: config.smtpPass },
+      connectionTimeout: 15000,
+      greetingTimeout: 15000,
+      socketTimeout: 30000
+    })
+    await transporter.sendMail({
+      from: `"${config.contactFromName || 'Site Nino Arangio'}" <${config.smtpUser}>`,
+      to: config.contactTo,
+      replyTo: data.email,
+      subject: `Réservation — ${data.eventType} le ${dateFr} (${data.name})`,
+      html
     })
   } catch (error) {
-    console.error('[contact] Échec de l’envoi Resend', error)
+    console.error('[contact] Échec de l’envoi SMTP', error)
     throw createError({
       statusCode: 502,
       message: 'L’envoi a échoué. Réessayez dans un instant ou écrivez-moi directement par e-mail.'

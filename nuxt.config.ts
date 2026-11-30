@@ -47,11 +47,14 @@ export default defineNuxtConfig({
   },
 
   // Variables d'environnement (voir .env.example) :
-  // NUXT_RESEND_API_KEY, NUXT_CONTACT_TO, NUXT_CONTACT_FROM
+  // NUXT_SMTP_USER, NUXT_SMTP_PASS, NUXT_CONTACT_TO (+ NUXT_SMTP_HOST, NUXT_SMTP_PORT)
   runtimeConfig: {
-    resendApiKey: '',
+    smtpHost: 'smtp.hostinger.com',
+    smtpPort: '465',
+    smtpUser: '',
+    smtpPass: '',
     contactTo: '',
-    contactFrom: '',
+    contactFromName: 'Site Nino Arangio',
     // Éditeur visuel (/admin/editeur) — voir .env.example
     adminPassword: '',
     githubToken: '',
