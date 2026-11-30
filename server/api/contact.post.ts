@@ -1,3 +1,4 @@
+import { bookingStatus } from '../../app/data/agenda'
 // Formulaire de réservation → e-mail via l'API Resend.
 // Variables : NUXT_RESEND_API_KEY, NUXT_CONTACT_TO, NUXT_CONTACT_FROM (voir .env.example)
 
@@ -53,6 +54,14 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: 'Merci d’accepter l’utilisation de vos informations.' })
   }
 
+  const parsedDate = new Date(data.date+'T12:00:00Z')
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date) || !Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== data.date) {
+    throw createError({statusCode:400,message:'Date invalide.'})
+  }
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+  if (['past','booked','unavailable','pending'].includes(bookingStatus(data.date,today))) {
+    throw createError({statusCode:409,message:'Cette date n’est pas réservable. Veuillez choisir une autre date.'})
+  }
   const config = useRuntimeConfig(event)
 
   if (!config.resendApiKey || !config.contactTo || !config.contactFrom) {
