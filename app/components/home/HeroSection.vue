@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
-const services = ['Bar · Restaurant · Club', 'Événements professionnels', 'Événements privés']
+
 
 // Vidéo de fond : jog de la CDJ qui tourne, foule coupée, étalonnée N&B chaud et assombrie
 const media = {
@@ -78,17 +78,11 @@ onBeforeUnmount(() => {
       <p class="hero__tagline">
         <span>DJ &amp; Producteur</span>
         <span class="hero__dot" aria-hidden="true" />
-        <span>House · Afro · Techno</span>
+        <span>House, Afro &amp; Techno</span>
       </p>
 
       <div class="hero__services">
-        <span class="eyebrow">Pour vos</span>
-        <ul>
-          <li v-for="(s, i) in services" :key="s" :style="{ '--i': i }">
-            <span class="hero__services-line" aria-hidden="true" />
-            {{ s }}
-          </li>
-        </ul>
+        <p>Des DJ sets sur mesure pour les établissements, les événements professionnels et les soirées privées.</p>
       </div>
 
       <div class="hero__ctas">
@@ -245,39 +239,19 @@ onBeforeUnmount(() => {
 }
 
 .hero__services {
-  margin-top: 40px;
+  margin-top: 25px;
   opacity: 0;
   animation: line-in 1.2s var(--ease) 0.5s forwards;
 }
 
-.hero__services ul {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.hero__services li {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
+.hero__services p {
+  max-width: 46ch;
+  margin: 0;
+  font-size: clamp(.95rem, 1.2vw, 1.08rem);
+  line-height: 1.75;
+  color: #e5e0d8;
   font-weight: 400;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  color: var(--cream);
-  opacity: 0;
-  animation: line-in 1.2s var(--ease) forwards;
-  animation-delay: calc(0.6s + var(--i) * 0.12s);
-}
-
-.hero__services-line {
-  width: 28px;
-  height: 1px;
-  flex-shrink: 0;
-  background: var(--gold);
+  text-wrap: pretty;
 }
 
 .hero__ctas {
@@ -285,7 +259,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 28px;
-  margin-top: 44px;
+  margin-top: 30px;
   opacity: 0;
   animation: line-in 1.2s var(--ease) 1s forwards;
 }
@@ -352,72 +326,52 @@ onBeforeUnmount(() => {
 
 /* ── Mobile ───────────────────────────── */
 
+@media (min-width: 721px) and (max-width: 1100px) {
+  .hero { min-height: min(840px, 100svh); }
+  .hero__content { padding-top: 112px; padding-bottom: 90px; }
+  .hero__title { font-size: clamp(2.6rem, 5.5vw, 4.2rem); letter-spacing: .025em; }
+  .hero__tagline { margin-top: 18px; font-size: .73rem; letter-spacing: .1em; }
+  .hero__services p { max-width: 39ch; }
+  .hero__video { object-position: 64% 50%; }
+  .hero__veil { background: linear-gradient(90deg,#000e 0%,#000b 42%,#0003 100%),linear-gradient(0deg,#000 0%,transparent 26%); }
+  .hero__ring { opacity: .55; width: 80vw; left: -35vw; }
+  .hero__scroll { bottom: 14px; height: 42px; }
+}
 @media (max-width: 720px) {
-  .hero {
-    align-items: flex-start;
-  }
-
-  /* La platine occupe le bas de l'écran, le texte reste sur fond quasi noir */
-  .hero__media {
-    top: 36%;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 30%);
-  }
-
-  .hero__video {
-    object-position: 50% 30%;
-    transform-origin: 50% 40%;
-  }
-
-  .hero__veil {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 28%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.85) 100%);
-  }
-
-  .hero__ring {
-    left: -55vw;
-    top: 30%;
-    width: 120vw;
-  }
-
-  .hero__title {
-    font-size: clamp(1.65rem, 7.1vw, 3rem);
-  }
-
-  .hero__tagline {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    letter-spacing: 0.12em;
-  }
-
-  .hero__dot {
-    display: none;
-  }
-
-  .hero__services {
-    margin-top: 32px;
-  }
-
-  .hero__ctas {
-    flex-direction: column;
-    align-items: stretch;
-    margin-top: 36px;
-  }
-
-  .hero__ctas .btn {
-    justify-content: space-between;
-  }
-
-  .hero__content {
-    padding-bottom: 130px;
-  }
+  .hero { align-items: flex-start; min-height: max(540px, 92svh); }
+  .hero__media { top: 0; mask-image: none; -webkit-mask-image: none; }
+  .hero__video { object-position: 50% 65%; transform-origin: 50% 65%; animation: none; }
+  .hero__veil { background: linear-gradient(180deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.86) 28%,rgba(0,0,0,.55) 54%,rgba(0,0,0,.10) 76%,#000 100%); }
+  .hero__sheen { display:none; }
+  .hero__ring { left:-60vw; top:36%; width:115vw; opacity:.28; }
+  .hero__content { padding-top: clamp(110px, 17svh, 150px); padding-bottom: 190px; text-align:center; }
+  .hero__title { font-size: clamp(1.65rem, 7.3vw, 3rem); letter-spacing: .025em; line-height:1.13; }
+  .hero__tagline { justify-content:center; flex-wrap:wrap; gap:5px 10px; margin-top:12px; font-size:.65rem; letter-spacing:.09em; }
+  .hero__dot { width:3px; height:3px; }
+  .hero__services { margin-top:20px; }
+  .hero__services p { max-width:35ch; margin-inline:auto; font-size:.92rem; line-height:1.65; }
+  .hero__ctas { justify-content:center; gap:12px 18px; margin-top:24px; }
+  .hero__ctas .btn { min-height:44px; padding:10px 15px; font-size:.66rem; letter-spacing:.08em; }
+  .hero__listen { font-size:.66rem; letter-spacing:.08em; gap:8px; min-height:44px; }
+  .hero__play { width:32px; height:32px; }
+  .hero__scroll { bottom:12px; height:36px; }
+}
+@media (max-width: 370px) {
+  .hero__tagline { flex-direction:column; }
+  .hero__dot { display:none; }
+  .hero__ctas { flex-direction:column; align-items:center; gap:8px; }
+  .hero__content { padding-bottom:145px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 520px; }
+  .hero__content { padding-top:100px; padding-bottom:70px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__video,
   .hero__sheen,
-  .hero__ring {
-    animation: none;
-  }
+  .hero__ring { animation: none; }
+  .hero__line,.hero__tagline,.hero__services,.hero__ctas { animation:none; opacity:1; transform:none; }
+  .hero__scroll span { animation:none; }
 }
 </style>
