@@ -76,9 +76,9 @@ const submit = async () => {
 <template>
   <div>
     <UiPageHero
-      eyebrow="Disponibilités & réservations"
+      eyebrow=""
       title="Réserver un DJ set"
-      intro="Votre date, votre lieu, vos envies : dites-m'en un peu plus et je reviens vers vous rapidement avec mes disponibilités et une proposition sur mesure."
+      intro="Choisissez une date et présentez votre événement."
     />
 
     <section class="section contact">
@@ -355,4 +355,12 @@ a.contact__line:hover {
 .calendar__back{color:var(--gold);font-size:.85rem}
 .form__error{color:#f0b5a5}
 @media(max-width:420px){.calendar{padding:12px}.calendar__grid button{min-height:36px}.calendar__grid{gap:3px}}
+
+:deep(.page-hero){padding:clamp(104px,10vw,132px) 0 28px;}
+:deep(.page-hero .container){gap:9px;}
+:deep(.page-hero .eyebrow:empty){display:none;}
+:deep(.page-hero h1){font-size:clamp(1.65rem,3vw,2.25rem);font-weight:400;letter-spacing:-.025em;}
+:deep(.page-hero .lead){font-size:.95rem;line-height:1.5;}
+:deep(.page-hero__glow){opacity:.35;}
+.contact{padding-block:clamp(24px,4vw,48px)}.contact__inner{gap:clamp(20px,3vw,40px)}.calendar,.contact__form-wrap{background:#0b0b0b;padding:clamp(16px,2.5vw,28px)}.calendar{gap:12px}.calendar h2,.form__intro h2{font-size:1.35rem;font-weight:500}.calendar__grid button{aspect-ratio:auto;min-height:40px}.form{gap:22px}.form__grid{gap:20px 24px}.field label{letter-spacing:.08em}.form__submit{min-height:44px;padding:10px 16px}.calendar__note{font-size:.75rem}@media(max-width:420px){.calendar{padding:12px}.calendar__grid button{min-height:36px}}
 </style>
