@@ -26,7 +26,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
             <UiPhoto
               :src="photos[event.photo as keyof typeof photos].src"
               :alt="photos[event.photo as keyof typeof photos].alt"
-              sizes="(max-width: 760px) 90vw, 45vw"
+              sizes="(max-width: 760px) 90vw, (max-width: 1023px) 45vw, 30vw"
               :widths="[480, 800, 1200]"
             />
           </div>
@@ -218,4 +218,16 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 .card__body .card__heading { font-family:var(--font-display); font-weight:500; color:var(--cream); font-size:1.12rem; line-height:1.5; }
 .card__cta { margin-top:8px; max-width:100%; text-align:center; white-space:normal; letter-spacing:.06em; padding-inline:18px; }
 @media(max-width:900px){.card:nth-child(even) .card__media{order:0}}
+
+@media (min-width: 761px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .card { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; }
+  .card:nth-child(even) .card__media { order: 0; }
+  .card__media { min-height: 0; aspect-ratio: 16 / 10; }
+  .card__body { padding: clamp(18px, 2vw, 26px); }
+  .card__cta { margin-top: auto; }
+}
+@media (min-width: 1024px) {
+  .cards { grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(18px,2vw,28px); }
+}
 </style>
