@@ -68,14 +68,14 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 .experience__head {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin-bottom: clamp(48px, 6vw, 80px);
+  gap: 10px;
+  margin-bottom: clamp(22px, 3vw, 38px);
 }
 
 .cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(24px, 5vw, 64px);
+  gap: clamp(18px, 3vw, 32px);
 }
 
 .card {
@@ -142,8 +142,8 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 .process {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
-  gap: clamp(40px, 6vw, 96px);
-  margin-top: clamp(80px, 10vw, 130px);
+  gap: clamp(24px, 4vw, 48px);
+  margin-top: clamp(36px, 5vw, 64px);
 }
 
 .process__intro {
@@ -165,7 +165,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
   display: grid;
   grid-template-columns: 64px 1fr;
   gap: 20px;
-  padding: 28px 0;
+  padding: 18px 0;
   border-top: 1px solid var(--line-soft);
 }
 
@@ -200,7 +200,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
     grid-template-columns: 1fr;
   }
   .card:nth-child(even) .card__media { order: 0; }
-  .card__media { min-height: 0; aspect-ratio: 4 / 3; }
+  .card__media { min-height: 0; aspect-ratio: 16 / 9; }
 
   .process {
     grid-template-columns: 1fr;
@@ -211,7 +211,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
   }
 }
 
-.card__body { display:flex; flex-direction:column; align-items:flex-start; gap:16px; padding:clamp(24px,4vw,52px); min-width:0; }
+.card__body { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:clamp(18px,3vw,32px); min-width:0; }
 .card:nth-child(even) .card__media { order:1; }
 .card__num { display:none; }
 .card__body .card__heading { font-family:var(--font-display); font-weight:500; color:var(--cream); font-size:1.1rem; line-height:1.5; }
