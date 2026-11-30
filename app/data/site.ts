@@ -11,6 +11,7 @@ export const site = {
     'NINO ARANGIO, DJ et producteur de musique house, afro et techno. Mariages, événements professionnels, clubs et soirées en France et en Sicile.',
   tagline: 'DJ & producteur · House, afro & techno',
   signature: 'NINO ARANGIO',
+  legal: { name: 'Antonino Arangio', status: 'Entrepreneur individuel (EI)', siren: '984 850 610', siret: '984 850 610 00010', ape: '9329Z — Autres activités récréatives et de loisirs', address: '5 impasse Sainte-Marguerite, 44800 Saint-Herblain', startDate: '21 février 2024' },
   // À COMPLÉTER
   email: 'contact@djnino.fr',
   phone: '06 00 00 00 00',
