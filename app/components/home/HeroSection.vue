@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { Volume2, VolumeX } from 'lucide-vue-next'
 
 
 
@@ -10,6 +11,44 @@ const media = {
 }
 
 const videoEl = ref<HTMLVideoElement | null>(null)
+const heroAudio = ref<HTMLAudioElement | null>(null)
+const soundOn = ref(false)
+let audioRequest = 0
+let idleTimer: ReturnType<typeof setTimeout> | undefined
+function stopSound(remember = false) {
+  ++audioRequest
+  heroAudio.value?.pause()
+  soundOn.value = false
+  if (remember) { try { sessionStorage.setItem('nino-hero-sound','off') } catch {} }
+}
+async function startSound(explicit = false) {
+  const player = heroAudio.value
+  if (!player) return
+  const request = ++audioRequest
+  player.volume = 0.22
+  if (!player.getAttribute('src')) player.src = '/audio/renaissance.mp3'
+  try {
+    await player.play()
+    if (request !== audioRequest) return
+    soundOn.value = !player.paused
+    if (explicit) { try { sessionStorage.removeItem('nino-hero-sound') } catch {} }
+  } catch { if (request === audioRequest) soundOn.value = false }
+}
+function toggleSound() {
+  if (idleTimer !== undefined) clearTimeout(idleTimer)
+  if (soundOn.value || (heroAudio.value && !heroAudio.value.paused)) stopSound(true)
+  else void startSound(true)
+}
+function otherAudioPlaying(event: Event) {
+  if (event.target instanceof HTMLAudioElement && event.target !== heroAudio.value) {
+    if (idleTimer !== undefined) clearTimeout(idleTimer)
+    stopSound()
+  }
+}
+function onHeroAudioPlay() {
+  document.querySelectorAll('audio').forEach(player => { if (player !== heroAudio.value) player.pause() })
+  soundOn.value = true
+}
 let mqMobile: MediaQueryList | null = null
 let mqMotion: MediaQueryList | null = null
 
@@ -32,9 +71,17 @@ onMounted(() => {
   mqMobile.addEventListener('change', applyMedia)
   mqMotion.addEventListener('change', applyMedia)
   applyMedia()
+  document.addEventListener('play', otherAudioPlaying, true)
+  // Defer optional audio so it does not compete with the hero poster.
+  let disabled = false
+  try { disabled = sessionStorage.getItem('nino-hero-sound') === 'off' } catch {}
+  if (!disabled && !mqMotion.matches) idleTimer = setTimeout(() => { if (!Array.from(document.querySelectorAll('audio')).some(a => a !== heroAudio.value && !a.paused)) void startSound() }, 1200)
 })
 
 onBeforeUnmount(() => {
+  if (idleTimer !== undefined) clearTimeout(idleTimer)
+  stopSound()
+  document.removeEventListener('play', otherAudioPlaying, true)
   mqMobile?.removeEventListener('change', applyMedia)
   mqMotion?.removeEventListener('change', applyMedia)
 })
@@ -90,7 +137,7 @@ onBeforeUnmount(() => {
           Réserver votre date
           <UiArrowIcon />
         </NuxtLink>
-        <a href="#mixes" class="hero__listen">
+        <a href="#mixes" class="hero__listen" @click="stopSound()">
           <span class="hero__play" aria-hidden="true">
             <svg width="8" height="10" viewBox="0 0 8 10"><path d="M0 0l8 5-8 5z" fill="currentColor" /></svg>
           </span>
@@ -99,6 +146,11 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <audio ref="heroAudio" preload="none" loop @play="onHeroAudioPlay" @pause="soundOn = false" @error="soundOn = false" />
+    <button type="button" class="hero__sound" :aria-label="soundOn ? 'Couper la musique de fond' : 'Activer la musique de fond'" :title="soundOn ? 'Couper le son' : 'Activer le son'" @click="toggleSound">
+      <Volume2 v-if="soundOn" :size="19" :stroke-width="1.5" aria-hidden="true" />
+      <VolumeX v-else :size="19" :stroke-width="1.5" aria-hidden="true" />
+    </button>
     <a href="#presentation" class="hero__scroll" aria-label="Découvrir la suite">
       <span />
     </a>
@@ -374,4 +426,9 @@ onBeforeUnmount(() => {
   .hero__line,.hero__tagline,.hero__services,.hero__ctas { animation:none; opacity:1; transform:none; }
   .hero__scroll span { animation:none; }
 }
+
+.hero__sound { position:absolute; z-index:3; right:clamp(16px,4vw,56px); bottom:max(22px,env(safe-area-inset-bottom)); width:44px; height:44px; display:grid; place-items:center; background:rgba(0,0,0,.62); border:1px solid rgba(219,184,126,.65); color:#dbb87e; border-radius:50%; cursor:pointer; transition:background .2s,color .2s; }
+.hero__sound:hover { background:#dbb87e; color:#000; }
+.hero__sound:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@media(max-width:720px){.hero__sound{right:16px;bottom:max(16px,env(safe-area-inset-bottom));}}
 </style>
