@@ -1,5 +1,5 @@
 <script setup lang="ts">
-useSeoMeta({ title: 'Expérience & références', description: 'Découvrez les programmations et collaborations de Nino Arangio, DJ et producteur house en Loire-Atlantique.' })
+useSeoMeta({ title: 'Expérience & références', description: 'Découvrez les programmations et collaborations de NINO ARANGIO, DJ et producteur house en Loire-Atlantique.' })
 const references = [
   { title: 'Les Krapados', place: 'Saint-Lyphard', date: '2026-10-30', dateLabel: '30 octobre 2026', type: 'Programmation · Halloween Party', text: 'DJ set annoncé pour la soirée Halloween du restaurant, entre cocktails, buffet et ambiance festive.', image: 'photo-1470225620780-dba8ba36b745', source: 'https://www.jds.fr/saint-nazaire/manifestations/halloween/halloween-party-1825474_A', sourceLabel: 'Voir la programmation' },
   { title: 'Les Nantais – La Carrière', place: 'Saint-Herblain', date: '2026-09-27', dateLabel: '27 septembre 2026', type: 'Programmation · Guinguette', text: 'DJ set programmé de 16 h à 20 h pour la clôture de saison de la guinguette.', image: 'photo-1602212356541-b9b31ea96a42', source: 'https://www.bigcitynantes.fr/que-faire-a-nantes/week-end-de-cloture-de-la-guinguette-les-nantais/', sourceLabel: 'Voir la programmation' },
@@ -15,7 +15,7 @@ const references = [
         <header class="references__head">
           <span class="eyebrow">Parcours & collaborations</span>
           <h2 id="references-title" class="display title-lg">Des lieux, des rencontres,<br>des histoires musicales.</h2>
-          <p class="lead">Une sélection de programmations publiques et de collaborations artistiques de Nino Arangio en Loire-Atlantique.</p>
+          <p class="lead">Une sélection de programmations publiques et de collaborations artistiques de NINO ARANGIO en Loire-Atlantique.</p>
         </header>
         <div class="references__grid">
           <article v-for="item in references" :key="item.title" class="reference">
