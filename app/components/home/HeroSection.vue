@@ -13,6 +13,17 @@ const media = {
 const videoEl = ref<HTMLVideoElement | null>(null)
 const heroAudio = ref<HTMLAudioElement | null>(null)
 const soundOn = ref(false)
+const soundtrackStart = 180
+function seekSoundtrackStart() {
+  const player = heroAudio.value
+  if (player && Number.isFinite(player.duration) && player.duration > soundtrackStart && player.currentTime < soundtrackStart) player.currentTime = soundtrackStart
+}
+function repeatSoundtrack() {
+  const player = heroAudio.value
+  if (!player) return
+  player.currentTime = soundtrackStart
+  void startSound()
+}
 let audioRequest = 0
 let idleTimer: ReturnType<typeof setTimeout> | undefined
 function stopSound(remember = false) {
@@ -26,7 +37,8 @@ async function startSound(explicit = false) {
   if (!player) return
   const request = ++audioRequest
   player.volume = 0.22
-  if (!player.getAttribute('src')) player.src = '/audio/renaissance.mp3'
+  if (!player.getAttribute('src')) player.src = '/audio/remedy-extended-instrumental.mp3'
+  seekSoundtrackStart()
   try {
     await player.play()
     if (request !== audioRequest) return
@@ -146,7 +158,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <audio ref="heroAudio" preload="none" loop @play="onHeroAudioPlay" @pause="soundOn = false" @error="soundOn = false" />
+    <audio ref="heroAudio" preload="none" @loadedmetadata="seekSoundtrackStart" @ended="repeatSoundtrack" @play="onHeroAudioPlay" @pause="soundOn = false" @error="soundOn = false" />
     <button type="button" class="hero__sound" :aria-label="soundOn ? 'Couper la musique de fond' : 'Activer la musique de fond'" :title="soundOn ? 'Couper le son' : 'Activer le son'" @click="toggleSound">
       <Volume2 v-if="soundOn" :size="19" :stroke-width="1.5" aria-hidden="true" />
       <VolumeX v-else :size="19" :stroke-width="1.5" aria-hidden="true" />
