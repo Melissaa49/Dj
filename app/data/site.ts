@@ -48,7 +48,7 @@ export const navLinks = [
   { key: 'presentation', to: '/presentation' },
   { key: 'experience', to: '/experience' },
   { key: 'mixes', to: '/mixes' },
-  { key: 'contact', to: '/contact' }
+  { key: 'agenda', to: '/agenda' }
 ] as const
 
 // Déposer les fichiers audio dans public/audio/ (mp3).

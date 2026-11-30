@@ -17,7 +17,7 @@ const localePath = useLocalePath()
       <h2 id="cta-title" v-reveal="100" class="display title-lg">
         {{ $t('cta.title1') }}<br>{{ $t('cta.title2') }}
       </h2>
-      <NuxtLink v-reveal="200" :to="localePath('/contact')" class="btn btn--solid">
+      <NuxtLink v-reveal="200" :to="localePath('/reserver')" class="btn btn--solid">
         {{ $t('cta.button') }}
         <UiArrowIcon />
       </NuxtLink>

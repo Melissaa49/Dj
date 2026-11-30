@@ -62,7 +62,7 @@ const isActive = (to: string) => {
 
       <LayoutLangSwitcher class="header__lang" />
 
-      <NuxtLink :to="localePath('/contact')" class="btn header__cta">{{ $t('header.book') }}</NuxtLink>
+      <NuxtLink :to="localePath('/reserver')" class="btn header__cta">{{ $t('header.book') }}</NuxtLink>
 
       <button
         class="burger"
@@ -92,7 +92,7 @@ const isActive = (to: string) => {
           </NuxtLink>
         </nav>
         <LayoutLangSwitcher large />
-        <NuxtLink :to="localePath('/contact')" class="btn btn--solid menu__cta" @click="closeMenu">
+        <NuxtLink :to="localePath('/reserver')" class="btn btn--solid menu__cta" @click="closeMenu">
           {{ $t('header.bookDate') }}
           <UiArrowIcon />
         </NuxtLink>

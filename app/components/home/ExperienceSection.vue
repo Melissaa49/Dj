@@ -39,7 +39,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
           <h3 class="display card__title">{{ event.title }}</h3>
           <p class="card__heading">{{ event.heading }}</p>
           <p>{{ event.text }}</p>
-          <NuxtLink :to="localePath({ path: '/contact', query: { prestation: event.category }, hash: '#reservation' })" class="btn card__cta">{{ event.cta }}<UiArrowIcon /></NuxtLink>
+          <NuxtLink :to="localePath({ path: '/reserver', query: { prestation: event.category }, hash: '#reservation' })" class="btn card__cta">{{ event.cta }}<UiArrowIcon /></NuxtLink>
           </div>
         </article>
       </div>

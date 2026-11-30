@@ -25,7 +25,7 @@ const localePath = useLocalePath()
         <span class="hero__line">NINO ARANGIO</span>
       </h1>
       <p class="hero__tagline">{{ content.tagline }}</p>
-      <NuxtLink :to="localePath('/contact')" class="btn hero__cta">
+      <NuxtLink :to="localePath('/reserver')" class="btn hero__cta">
         {{ $t('hero.cta') }}
         <UiArrowIcon />
       </NuxtLink>
