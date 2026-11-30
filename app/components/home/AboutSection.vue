@@ -18,14 +18,11 @@ import { photos, promises, site } from '~/data/site'
       <div class="about__text">
         <span v-reveal class="eyebrow">À propos</span>
         <h2 id="about-title" v-reveal="100" class="display title-lg">
-          Des racines italiennes,<br>une passion pour la house
+          Des racines italiennes,<br>une passion pour la musique
         </h2>
-        <p v-reveal="200" class="lead">
-          DJ et producteur de house music, NINO ARANGIO évolue entre l’Italie et la France depuis 1997. Son parcours musical se poursuit aujourd’hui notamment dans la région de Nantes, La Baule et Saint-Nazaire.
-        </p>
-        <p v-reveal="250" class="lead">
-          En 2025, il signe plusieurs productions house, dont Renaissance, Again, Your Love et Read Your Mind. Ses sets et ses sorties musicales permettent de découvrir les différentes facettes de son univers.
-        </p>
+        <p v-reveal="200" class="lead">Né en Italie, NINO ARANGIO débute ses premiers mix dans les années 90 à travers des soirées privées avant de se faire rapidement remarquer pour son énergie et sa capacité à créer des moments uniques.</p>
+        <p v-reveal="250" class="lead">Entre house, afro et techno, son univers musical mélange rythmes chaleureux, émotion et ambiance festive, avec une seule mission : réunir les gens autour d’une vibe positive et inoubliable. Inspiré par la culture club européenne et les sonorités internationales, il se produit au fil des années dans des discothèques, bars d’ambiance, festivals, beach bars et événements privés à travers l’Europe.</p>
+        <p v-reveal="280" class="lead">Reconnu aujourd’hui pour son style authentique, sa proximité avec le public et ses propres productions, NINO ARANGIO transforme chaque set en un véritable moment de partage, de retrouvailles et de célébration.</p>
         <div v-reveal="300" class="about__sign">
           <hr class="rule">
           <span class="signature">{{ site.signature }}</span>
@@ -48,7 +45,7 @@ import { photos, promises, site } from '~/data/site'
 <style scoped>
 .about__inner {
   display: grid;
-  grid-template-columns: minmax(260px, 420px) 1fr minmax(220px, 300px);
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
@@ -97,13 +94,14 @@ import { photos, promises, site } from '~/data/site'
 }
 
 .about__promise {
+  grid-column: 1 / -1;
   align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 28px;
-  padding-left: clamp(24px, 3vw, 44px);
-  border-left: 1px solid var(--line);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 
 .about__promise ul {
@@ -134,7 +132,7 @@ import { photos, promises, site } from '~/data/site'
 
 @media (max-width: 1080px) {
   .about__inner {
-    grid-template-columns: minmax(240px, 380px) 1fr;
+    grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
   }
 
   .about__promise {
