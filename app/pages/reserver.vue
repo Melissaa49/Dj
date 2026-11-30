@@ -30,13 +30,13 @@ const days = computed(()=>{
 })
 function dateStatus(date:string) {
   if(date<today)return 'past'
-  if(agendaEvents.some(e=>date>=e.start.slice(0,10)&&date<=e.end.slice(0,10)))return 'unavailable'
+  if(agendaEvents.some(e=>date>=e.start.slice(0,10)&&(date===e.start.slice(0,10)||date<e.end.slice(0,10)||(date===e.end.slice(0,10)&&e.end.slice(11,16)>='06:00'))))return 'booked'
   return availability[date] || 'unknown'
 }
 function changeMonth(delta:number){month.value=new Date(month.value.getFullYear(),month.value.getMonth()+delta,1)}
 const canPrevious=computed(()=>dateKey(month.value).slice(0,7)>today.slice(0,7))
 const dayLabel=(d:string)=>new Intl.DateTimeFormat('fr-FR',{dateStyle:'full'}).format(new Date(d+'T12:00:00'))
-const statusLabel=(d:string)=>({past:'Passé',available:'Disponible',unavailable:'Non disponible',pending:'En attente',unknown:'À confirmer'}[dateStatus(d)])
+const statusLabel=(d:string)=>({past:'Passé',booked:'Événement programmé',available:'Disponible',unavailable:'Non disponible',pending:'En attente',unknown:'À confirmer'}[dateStatus(d)])
 
 
 const form = reactive({
@@ -44,7 +44,7 @@ const form = reactive({
   email: '',
   phone: '',
   eventType: initialType.value,
-  date: typeof route.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(route.query.date) && !['past','unavailable','pending'].includes(dateStatus(route.query.date)) ? route.query.date : '',
+  date: typeof route.query.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(route.query.date) && !['past','unavailable','pending','booked'].includes(dateStatus(route.query.date)) ? route.query.date : '',
   place: '',
   guests: '',
   message: '',
@@ -59,7 +59,7 @@ const errorMessage = ref('')
 
 const submit = async () => {
   if (status.value === 'sending') return
-  if (!form.date || ['past','unavailable','pending'].includes(dateStatus(form.date))) { status.value='error'; errorMessage.value='Veuillez choisir une autre date.'; return }
+  if (!form.date || ['past','unavailable','pending','booked'].includes(dateStatus(form.date))) { status.value='error'; errorMessage.value='Veuillez choisir une autre date.'; return }
   status.value = 'sending'
   errorMessage.value = ''
   try {
@@ -85,17 +85,17 @@ const submit = async () => {
       <div class="contact__inner container">
         <aside class="contact__info">
           <div class="calendar">
-            <span class="eyebrow">France &amp; Sicile</span>
+            <span class="eyebrow">Votre événement</span>
             <h2 class="display title-md">Choisir votre date</h2>
             <div class="calendar__header"><button type="button" aria-label="Mois précédent" :disabled="!canPrevious" @click="changeMonth(-1)"><ChevronLeft :size="20"/></button><strong aria-live="polite">{{ monthTitle }}</strong><button type="button" aria-label="Mois suivant" @click="changeMonth(1)"><ChevronRight :size="20"/></button></div>
             <div class="calendar__grid">
               <span v-for="d in ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']" :key="d" class="weekday">{{ d }}</span>
               <template v-for="(d,i) in days" :key="d || 'blank'+i">
                 <span v-if="!d" aria-hidden="true"/>
-                <button v-else type="button" :class="[dateStatus(d),{selected:form.date===d}]" :disabled="['past','unavailable','pending'].includes(dateStatus(d))" :aria-label="dayLabel(d)+' — '+statusLabel(d)" :aria-pressed="form.date===d" @click="form.date=d">{{ Number(d.slice(-2)) }}</button>
+                <button v-else type="button" :class="[dateStatus(d),{selected:form.date===d}]" :disabled="['past','unavailable','pending','booked'].includes(dateStatus(d))" :aria-label="dayLabel(d)+' — '+statusLabel(d)" :aria-pressed="form.date===d" @click="form.date=d">{{ Number(d.slice(-2)) }}<span v-if="dateStatus(d)==='booked'" class="booked-dot" aria-hidden="true"/></button>
               </template>
             </div>
-            <div class="calendar__legend"><span><i class="available"/>Disponible</span><span><i class="unavailable"/>Non disponible</span><span><i class="pending"/>En attente</span><span><i class="unknown"/>À confirmer</span></div>
+            <div class="calendar__legend"><span><i class="available"/>Disponible</span><span><i class="booked"/>Événement programmé</span><span><i class="unavailable"/>Non disponible</span><span><i class="pending"/>En attente</span><span><i class="unknown"/>À confirmer</span></div>
             <p class="calendar__note"><CalendarDays :size="17"/> Les dates non renseignées sont à confirmer. Une demande ne constitue pas une réservation définitive.</p>
             <NuxtLink to="/agenda" class="calendar__back">Voir les prochaines dates →</NuxtLink>
           </div>
@@ -363,4 +363,10 @@ a.contact__line:hover {
 :deep(.page-hero .lead){font-size:.95rem;line-height:1.5;}
 :deep(.page-hero__glow){opacity:.35;}
 .contact{padding-block:clamp(24px,4vw,48px)}.contact__inner{gap:clamp(20px,3vw,40px)}.calendar,.contact__form-wrap{background:#0b0b0b;padding:clamp(16px,2.5vw,28px)}.calendar{gap:12px}.calendar h2,.form__intro h2{font-size:1.35rem;font-weight:500}.calendar__grid button{aspect-ratio:auto;min-height:40px}.form{gap:22px}.form__grid{gap:20px 24px}.field label{letter-spacing:.08em}.form__submit{min-height:44px;padding:10px 16px}.calendar__note{font-size:.75rem}@media(max-width:420px){.calendar{padding:12px}.calendar__grid button{min-height:36px}}
+
+.calendar__grid button.booked,.calendar__legend i.booked{background:#dbb87e;color:#000;border:1px solid #dbb87e}
+.calendar__grid button.booked:disabled{opacity:1;position:relative;font-weight:600}
+.booked-dot{display:block;width:4px;height:4px;border-radius:50%;background:#000;position:absolute;bottom:4px;left:calc(50% - 2px)}
+.calendar__grid button.available,.calendar__legend i.available{background:#20392e;border:1px solid #739a83;color:#fff}
+.calendar__grid button.selected{outline:2px solid #dbb87e;outline-offset:1px;background:#dbb87e;color:#000}
 </style>
