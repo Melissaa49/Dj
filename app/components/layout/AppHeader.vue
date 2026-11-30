@@ -128,7 +128,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 
 .nav {
   display: flex;
-  gap: clamp(20px, 3vw, 44px);
+  gap: clamp(12px, 1.7vw, 26px);
   margin-left: auto;
 }
 
@@ -274,7 +274,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
   opacity: 0;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .logo__image { width: 125px; }
   .nav,
   .header__cta {
