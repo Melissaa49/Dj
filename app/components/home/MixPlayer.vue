@@ -157,7 +157,7 @@ const seekKey = (event: KeyboardEvent) => {
   width: 110px;
   height: 80px;
   object-fit: cover;
-  filter: sepia(0.5) saturate(0.8);
+  filter: var(--photo-filter);
 }
 
 .player__btn {

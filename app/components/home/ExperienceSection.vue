@@ -100,14 +100,14 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: sepia(0.45) saturate(0.75) brightness(0.9);
+  filter: var(--photo-filter);
   transform: scale(1.02);
   transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
 }
 
 .card:hover .card__media img {
   transform: scale(1.07);
-  filter: sepia(0.25) saturate(0.9) brightness(1);
+  filter: var(--photo-filter-hover);
 }
 
 .card__icon {

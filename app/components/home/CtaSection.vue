@@ -38,7 +38,7 @@ import { photos } from '~/data/site'
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: sepia(0.6) saturate(0.7);
+  filter: var(--photo-filter);
   z-index: -2;
 }
 

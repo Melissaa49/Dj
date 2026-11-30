@@ -53,7 +53,7 @@ import { photos, site } from '~/data/site'
   height: 100%;
   object-fit: cover;
   object-position: 60% center;
-  filter: sepia(0.55) saturate(0.75) brightness(0.85);
+  filter: var(--photo-filter);
   z-index: -2;
   animation: hero-zoom 14s var(--ease) forwards;
 }

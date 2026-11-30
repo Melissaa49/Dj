@@ -72,13 +72,13 @@ import { photos, promises, site } from '~/data/site'
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
+  filter: var(--photo-filter);
   clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
   transition: filter 1s var(--ease);
 }
 
 .about__media:hover .about__img {
-  filter: grayscale(0.3) sepia(0.25) contrast(1.05);
+  filter: var(--photo-filter-hover);
 }
 
 .about__text {
