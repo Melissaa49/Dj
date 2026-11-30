@@ -70,7 +70,7 @@ useHead({
   padding: 16px 0;
   cursor: pointer;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-style: italic;
   color: var(--cream);
   transition: color 0.3s;
@@ -112,6 +112,7 @@ useHead({
 }
 
 .faq__item p {
+  font-size: 1.08rem;
   margin: 0;
   padding: 0 24px 16px 0;
   color: var(--muted);
