@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { navLinks, site } from '~/data/site'
+import { navLinks } from '~/data/site'
 
 const route = useRoute()
 const scrolled = ref(false)
@@ -35,9 +35,8 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 <template>
   <header @keydown.esc="closeMenu" class="header" :class="{ 'is-scrolled': scrolled || open, 'is-open': open }">
     <div class="header__inner container">
-      <NuxtLink to="/" class="logo" aria-label="Accueil" @click="closeMenu">
-        <span class="logo__text">{{ site.name }}</span>
-        <span class="logo__slash" aria-hidden="true" />
+      <NuxtLink to="/" class="logo" aria-label="Accueil NINO ARANGIO" @click="closeMenu">
+        <img src="/images/logo-nino-navigation.svg" alt="NINO ARANGIO – DJ &amp; producteur" width="220" height="75" class="logo__image" fetchpriority="low" decoding="async">
       </NuxtLink>
 
       <nav class="nav" aria-label="Navigation principale">
@@ -100,7 +99,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 }
 
 .header.is-scrolled {
-  background: rgba(13, 11, 9, 0.86);
+  background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--line-soft);
@@ -110,32 +109,21 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
   height: 88px;
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: clamp(16px, 2.5vw, 32px);
 }
 
 .logo {
-  position: relative;
   display: inline-flex;
   align-items: center;
-  height: 56px;
-  padding-right: 22px;
+  flex: 0 0 auto;
+  min-height: 44px;
 }
-
-.logo__text {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
-  letter-spacing: 0.04em;
-  color: var(--cream);
-}
-
-.logo__slash {
-  position: absolute;
-  right: 0;
-  top: 4px;
-  width: 1px;
-  height: 48px;
-  background: var(--gold);
-  transform: rotate(28deg);
+.logo__image {
+  display: block;
+  width: 150px;
+  height: auto;
+  aspect-ratio: 220 / 75;
+  object-fit: contain;
 }
 
 .nav {
@@ -148,7 +136,8 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
   position: relative;
   font-size: 0.7rem;
   font-weight: 400;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.12em;
+  font-family: var(--font-ui);
   text-transform: uppercase;
   color: var(--text);
   padding-block: 8px;
@@ -215,7 +204,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 }
 
 .header.is-open {
-  background: #0d0b09;
+  background: #000000;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -223,7 +212,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 .menu {
   position: fixed;
   inset: 88px 0 0;
-  background: #0d0b09;
+  background: #000000;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -286,6 +275,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 }
 
 @media (max-width: 960px) {
+  .logo__image { width: 125px; }
   .nav,
   .header__cta {
     display: none;
