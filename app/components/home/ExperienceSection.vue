@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { Disc3, Sun, Wine } from 'lucide-vue-next'
+import { Disc3, Sun, Wine, ChevronDown } from 'lucide-vue-next'
 import { events, photos, steps } from '~/data/site'
 
 const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
+const expanded = ref<Record<string, boolean>>({})
 </script>
 
 <template>
@@ -35,7 +36,13 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
           <span class="card__num">0{{ i + 1 }}</span>
           <h3 class="display card__title">{{ event.title }}</h3>
           <p class="card__heading">{{ event.heading }}</p>
-          <p>{{ event.text }}</p>
+          <div class="card__description">
+            <p :id="'service-description-' + event.category" :class="{ 'card__excerpt': !expanded[event.category] }">{{ event.text }}</p>
+            <button type="button" class="card__expand" :aria-expanded="!!expanded[event.category]" :aria-controls="'service-description-' + event.category" @click="expanded[event.category] = !expanded[event.category]">
+              {{ expanded[event.category] ? 'Lire moins' : 'Lire la suite' }}
+              <ChevronDown :size="16" :class="{ 'is-expanded': expanded[event.category] }" aria-hidden="true" />
+            </button>
+          </div>
           <NuxtLink :to="{ path: '/reserver', query: { prestation: event.category }, hash: '#reservation' }" class="btn card__cta">{{ event.cta }}<UiArrowIcon /></NuxtLink>
           </div>
         </article>
@@ -262,4 +269,11 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
   .card__body { padding-inline: 14px; }
   .card__cta { font-size: .62rem; gap: 5px; }
 }
+
+.card__description { min-width:0; align-self:start; }
+.card__excerpt { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.card__expand { display:inline-flex; align-items:center; gap:7px; color:#dbb87e; background:none; border:0; padding:4px 0; min-height:44px; font-family:var(--font-ui); font-size:.75rem; font-weight:500; text-align:left; }
+.card__expand svg { transition:transform .2s ease; }
+.card__expand svg.is-expanded { transform:rotate(180deg); }
+@media(prefers-reduced-motion:reduce){.card__expand svg{transition:none}}
 </style>
