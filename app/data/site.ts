@@ -42,7 +42,7 @@ export const navLinks = [
   { label: 'Présentation', to: '/presentation' },
   { label: 'Expérience', to: '/experience' },
   { label: 'Mixes', to: '/mixes' },
-  { label: 'Contact', to: '/contact' }
+  { label: 'Agenda', to: '/agenda' }
 ]
 
 export const promises = [
