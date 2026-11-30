@@ -15,14 +15,16 @@ useSeoMeta({
       <div class="container legal">
         <h2>Éditeur du site</h2>
         <p>
-          [À COMPLÉTER : nom et prénom ou raison sociale]<br>
-          Statut : [À COMPLÉTER : micro-entreprise, société…]<br>
-          SIRET : [À COMPLÉTER]<br>
-          Adresse : [À COMPLÉTER]<br>
+          {{ site.legal.name }} — {{ site.legal.status }}<br>
+          SIREN : {{ site.legal.siren }}<br>
+          SIRET : {{ site.legal.siret }}<br>
+          Code APE : {{ site.legal.ape }}<br>
+          Adresse professionnelle : {{ site.legal.address }}<br>
+          Début d'activité : {{ site.legal.startDate }}<br>
           E-mail : <a :href="`mailto:${site.email}`">{{ site.email }}</a><br>
-          Téléphone : {{ site.phone }}
+          <template v-if="site.phoneHref !== '+33600000000'">Téléphone : {{ site.phone }}</template>
         </p>
-        <p>Directeur de la publication : [À COMPLÉTER]</p>
+        <p>Directeur de la publication : {{ site.legal.name }}</p>
 
         <h2>Conception & développement</h2>
         <p>Site créé par <a href="https://www.alerya.fr" target="_blank" rel="noopener">Alerya</a>.</p>
@@ -54,11 +56,11 @@ useSeoMeta({
 }
 
 .legal h2 {
-  margin: 48px 0 14px;
+  margin: 28px 0 10px;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.8rem;
+  font-size: 1.3rem;
   color: var(--cream);
 }
 
