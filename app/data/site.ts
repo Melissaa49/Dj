@@ -52,10 +52,33 @@ export const promises = [
 ]
 
 export const events = [
-  { icon: 'disc', photo: 'club', title: 'Clubs & discothèques', text: 'Des sets house, afro et techno adaptés à l’énergie du dancefloor.' },
-  { icon: 'wine', photo: 'private', title: 'Mariages', text: 'Une ambiance musicale pensée pour les mariés, leurs invités et les moments forts de la réception.' },
-  { icon: 'sun', photo: 'stage', title: 'Événements professionnels', text: 'Soirées d’entreprise, réceptions et événements professionnels en France et en Sicile.' },
-  { icon: 'disc', photo: 'ibiza', title: 'Bars & beach bars', text: 'Des sélections musicales chaleureuses, du début de soirée aux moments les plus festifs.' }
+  {
+    "icon": "disc",
+    "photo": "club",
+    "title": "Établissements",
+    "heading": "Du premier verre aux derniers morceaux sur la piste.",
+    "text": "Bars, restaurants, discothèques et beach clubs, chaque lieu a son public et son rythme. NINO ARANGIO adapte ses DJ sets à l’identité de l’établissement et au moment de la journée. Un mix en terrasse à l’heure de l’apéritif, une ambiance musicale qui accompagne le dîner ou un set club qui fait monter l’énergie sur la piste. Pour une date ponctuelle ou une programmation régulière, le set se construit avec vous, selon l’ambiance que vous souhaitez donner au lieu.",
+    "cta": "Programmer un DJ set",
+    "category": "etablissement"
+  },
+  {
+    "icon": "sun",
+    "photo": "stage",
+    "title": "Événements professionnels",
+    "heading": "Une ambiance musicale à l’image de votre événement.",
+    "text": "Lancement de collection, inauguration, cocktail, afterwork ou soirée d’entreprise, NINO ARANGIO construit son set autour de votre univers et du déroulé de l’événement. La musique peut accompagner l’accueil et les échanges, marquer un moment fort comme la présentation d’une collection, puis prendre davantage de place au fil de la soirée. En amont, vous définissez ensemble les temps forts et l’énergie que vous voulez donner à chacun.",
+    "cta": "Parler de votre événement",
+    "category": "professionnel"
+  },
+  {
+    "icon": "wine",
+    "photo": "private",
+    "title": "Événements privés",
+    "heading": "Une soirée qui vous ressemble, jusque dans les morceaux.",
+    "text": "Pour un mariage, un anniversaire ou une fête entre proches, NINO ARANGIO prépare son set avec vous. Vous échangez sur les styles que vous aimez, les morceaux qui comptent pour vous et les moments que vous souhaitez marquer. Du cocktail à l’ouverture de bal, jusqu’aux derniers titres sur la piste, NINO suit le rythme de la soirée et adapte sa sélection à l’énergie de vos invités.",
+    "cta": "Vérifier la disponibilité de Nino",
+    "category": "prive"
+  }
 ]
 
 export const steps = [
@@ -90,7 +113,7 @@ export const mixes = [
 export const faq = [
   {
     q: 'Quels types de soirées faites-vous ?',
-    a: 'Mariages, événements professionnels, clubs, bars, discothèques et soirées privées. Chaque set est construit pour le lieu et le public.'
+    a: 'Établissements (bars, restaurants, discothèques et beach clubs), événements professionnels, mariages, anniversaires et fêtes privées. Chaque set est construit pour le lieu et le public.'
   },
   {
     q: 'Vous déplacez-vous en dehors de la France ?',
@@ -113,6 +136,7 @@ export const faq = [
 export const eventTypes = [
   'Club / discothèque',
   'Bar',
+  'Restaurant',
   'Beach club / rooftop',
   'Soirée privée',
   'Anniversaire',
