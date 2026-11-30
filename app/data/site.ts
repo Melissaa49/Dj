@@ -41,7 +41,8 @@ export const photos = {
 export const navLinks = [
   { label: 'Accueil', to: '/' },
   { label: 'Présentation', to: '/presentation' },
-  { label: 'Expérience', to: '/experience' },
+  { label: 'Prestations', to: '/prestations' },
+  { label: 'Expériences', to: '/experience' },
   { label: 'Mixes', to: '/mixes' },
   { label: 'Agenda', to: '/agenda' }
 ]
