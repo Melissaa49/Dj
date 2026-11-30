@@ -3,6 +3,7 @@ import { Disc3, Sun, Wine } from 'lucide-vue-next'
 import { photos } from '~/data/site'
 
 const content = useContent()
+const localePath = useLocalePath()
 
 const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 </script>
@@ -28,14 +29,18 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
             <UiPhoto
               :src="photos[event.photo]"
               :alt="content.photoAlts[event.photo]"
-              sizes="(max-width: 900px) 90vw, 400px"
+              sizes="(max-width: 760px) 90vw, 45vw"
               :widths="[480, 800, 1200]"
             />
           </div>
+          <div class="card__body">
           <component :is="icons[event.icon]" class="card__icon" :size="26" :stroke-width="1" aria-hidden="true" />
           <span class="card__num">0{{ i + 1 }}</span>
           <h3 class="display card__title">{{ event.title }}</h3>
+          <p class="card__heading">{{ event.heading }}</p>
           <p>{{ event.text }}</p>
+          <NuxtLink :to="localePath({ path: '/contact', query: { prestation: event.category }, hash: '#reservation' })" class="btn card__cta">{{ event.cta }}<UiArrowIcon /></NuxtLink>
+          </div>
         </article>
       </div>
 
@@ -72,19 +77,17 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line-soft);
-  border: 1px solid var(--line-soft);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
 }
 
 .card {
   position: relative;
-  padding: 0 clamp(26px, 3vw, 40px) clamp(32px, 4vw, 52px);
+  padding: 0;
   background: var(--bg-2);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: 0;
   transition: background 0.6s var(--ease);
 }
 
@@ -93,12 +96,12 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 }
 
 .card__media {
-  margin: 0 calc(-1 * clamp(26px, 3vw, 40px)) 12px;
-  aspect-ratio: 4 / 3;
+  margin: 0;
+  min-height: 280px;
   overflow: hidden;
 }
 
-.card__media img {
+.card__media :deep(img) {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -107,7 +110,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
   transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
 }
 
-.card:hover .card__media img {
+.card:hover .card__media :deep(img) {
   transform: scale(1.07);
   filter: var(--photo-filter-hover);
 }
@@ -196,9 +199,11 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 }
 
 @media (max-width: 900px) {
-  .cards {
+  .cards, .card {
     grid-template-columns: 1fr;
   }
+  .card:nth-child(even) .card__media { order: 0; }
+  .card__media { min-height: 0; aspect-ratio: 4 / 3; }
 
   .process {
     grid-template-columns: 1fr;
@@ -208,4 +213,11 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
     position: static;
   }
 }
+
+.card__body { display:flex; flex-direction:column; align-items:flex-start; gap:16px; padding:clamp(24px,4vw,52px); min-width:0; }
+.card:nth-child(even) .card__media { order:1; }
+.card__num { display:none; }
+.card__body .card__heading { font-family:var(--font-display); font-weight:500; color:var(--cream); font-size:1.1rem; line-height:1.5; }
+.card__cta { margin-top:8px; max-width:100%; text-align:center; white-space:normal; letter-spacing:.06em; padding-inline:18px; }
+@media(max-width:900px){.card:nth-child(even) .card__media{order:0}}
 </style>

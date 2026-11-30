@@ -25,10 +25,33 @@ const en: SiteContent = {
   ],
 
   events: [
-    { icon: 'disc', photo: 'club', title: 'Clubs & nightclubs', text: 'House, afro and techno sets tuned to the energy of the dancefloor.' },
-    { icon: 'wine', photo: 'private', title: 'Weddings', text: 'A musical atmosphere designed for the couple, their guests and the highlights of the reception.' },
-    { icon: 'sun', photo: 'stage', title: 'Corporate events', text: 'Company parties, receptions and corporate events in France and Sicily.' },
-    { icon: 'disc', photo: 'ibiza', title: 'Bars & beach bars', text: 'Warm musical selections, from the early evening to the most festive moments.' }
+    {
+      icon: 'disc',
+      photo: 'club',
+      title: 'Venues',
+      heading: 'From the first drink to the last tracks on the dancefloor.',
+      text: 'Bars, restaurants, nightclubs and beach clubs: every venue has its own crowd and its own rhythm. NINO ARANGIO tailors his DJ sets to the identity of the venue and the time of day. A terrace mix at aperitivo hour, a musical atmosphere that accompanies dinner, or a club set that builds the energy on the dancefloor. For a one-off date or a regular residency, the set is built with you, around the atmosphere you want to give your venue.',
+      cta: 'Book a DJ set',
+      category: 'etablissement'
+    },
+    {
+      icon: 'sun',
+      photo: 'stage',
+      title: 'Corporate events',
+      heading: 'A musical atmosphere that reflects your event.',
+      text: 'Collection launch, opening, cocktail party, afterwork or company party: NINO ARANGIO builds his set around your world and the flow of your event. The music can accompany the welcome and conversations, highlight a key moment such as a collection reveal, then take centre stage as the evening goes on. Beforehand, you define together the key moments and the energy you want to give each one.',
+      cta: 'Tell me about your event',
+      category: 'professionnel'
+    },
+    {
+      icon: 'wine',
+      photo: 'private',
+      title: 'Private events',
+      heading: 'A party that feels like you, right down to the tracks.',
+      text: 'For a wedding, a birthday or a party with loved ones, NINO ARANGIO prepares his set with you. You talk about the styles you love, the songs that matter to you and the moments you want to highlight. From the cocktail hour to the first dance and the very last tracks on the dancefloor, NINO follows the rhythm of the night and adapts his selection to your guests’ energy.',
+      cta: 'Check Nino’s availability',
+      category: 'prive'
+    }
   ],
 
   steps: [
@@ -39,7 +62,7 @@ const en: SiteContent = {
   ],
 
   faq: [
-    { q: 'What kind of events do you play?', a: 'Weddings, corporate events, clubs, bars, nightclubs and private parties. Every set is built for the venue and the crowd.' },
+    { q: 'What kind of events do you play?', a: 'Venues (bars, restaurants, nightclubs and beach clubs), corporate events, weddings, birthdays and private parties. Every set is built for the venue and the crowd.' },
     { q: 'Do you travel outside France?', a: 'Yes, I perform in France and in Sicily, depending on the date and location of your event.' },
     { q: 'How far in advance should I book?', a: 'As early as possible for weekends and the summer season. If your date is close, write to me anyway: I’ll get back to you with my availability.' },
     { q: 'Can we choose the music?', a: 'Of course. You tell me the mood you want, your must-plays and what you don’t want to hear; I build the set around it.' },
@@ -49,6 +72,7 @@ const en: SiteContent = {
   eventTypes: [
     'Club / nightclub',
     'Bar',
+    'Restaurant',
     'Beach club / rooftop',
     'Private party',
     'Birthday',

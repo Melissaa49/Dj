@@ -13,6 +13,10 @@ useSeoMeta({
 
 const today = new Date().toISOString().slice(0, 10)
 
+// Bouton d'une prestation → type d'événement présélectionné (?prestation=…)
+const route = useRoute()
+const initialType = computed(() => eventTypeForPrestation(route.query.prestation))
+
 // Le libellé affiché suit la langue ; la valeur envoyée reste en français (e-mail reçu par le DJ).
 const eventTypeOptions = computed(() =>
   content.value.eventTypes.map((label, i) => ({ label, value: eventTypeValues[i] ?? label }))
@@ -22,7 +26,7 @@ const form = reactive({
   name: '',
   email: '',
   phone: '',
-  eventType: eventTypeValues[0],
+  eventType: initialType.value,
   date: '',
   place: '',
   guests: '',
@@ -30,6 +34,8 @@ const form = reactive({
   consent: false,
   website: '' // anti-spam (champ caché)
 })
+
+watch(initialType, value => { if (value) form.eventType = value })
 
 const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
 const errorMessage = ref('')
@@ -74,7 +80,7 @@ const submit = async () => {
           </div>
         </aside>
 
-        <div class="contact__form-wrap">
+        <div id="reservation" class="contact__form-wrap">
           <div v-if="status === 'sent'" class="contact__success" role="status">
             <span class="eyebrow">{{ t('pages.contact.successEyebrow') }}</span>
             <h2 class="display title-md">{{ t('pages.contact.successTitle') }}</h2>

@@ -12,3 +12,9 @@ export const useContent = () => {
 
 /** Libellés FR des types d'événement : valeur envoyée dans l'e-mail de réservation. */
 export const eventTypeValues = fr.eventTypes
+
+/** Type d'événement présélectionné selon la prestation (?prestation=etablissement|professionnel|prive). */
+export const eventTypeForPrestation = (prestation: unknown): string => {
+  const index = { etablissement: 0, professionnel: 6, prive: 4 }[String(prestation)] ?? 0
+  return eventTypeValues[index] ?? eventTypeValues[0]!
+}
