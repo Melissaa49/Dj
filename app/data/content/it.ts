@@ -3,7 +3,7 @@
 import type { SiteContent } from './fr'
 
 const it: SiteContent = {
-  tagline: 'DJ & producer · House, afro & techno',
+  tagline: 'DJ & produttore · House, afro & techno',
   description:
     'NINO ARANGIO, DJ e producer di musica house, afro e techno. Matrimoni, eventi aziendali, club e feste in Francia e in Sicilia.',
   zone: 'Francia & Sicilia',

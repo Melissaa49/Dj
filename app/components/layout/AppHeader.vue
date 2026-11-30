@@ -2,6 +2,10 @@
 import { navLinks, site } from '~/data/site'
 
 const localePath = useLocalePath()
+const { locale } = useI18n()
+
+// Un logo par langue : public/images/logo-nino-{fr,en,it}.svg (sous-titre « DJ & producteur » traduit)
+const logoSrc = computed(() => `/images/logo-nino-${['fr', 'en', 'it'].includes(locale.value) ? locale.value : 'fr'}.svg`)
 
 const route = useRoute()
 const scrolled = ref(false)
@@ -41,7 +45,7 @@ const isActive = (to: string) => {
   <header @keydown.esc="closeMenu" class="header" :class="{ 'is-scrolled': scrolled || open, 'is-open': open }">
     <div class="header__inner container">
       <NuxtLink :to="localePath('/')" class="logo" :aria-label="$t('header.homeAria', { name: site.name })" @click="closeMenu">
-        <img src="/images/logo-nino-navigation.svg" :alt="$t('header.logoAlt', { name: site.name })" width="220" height="75" class="logo__image" fetchpriority="low" decoding="async">
+        <img :src="logoSrc" :alt="$t('header.logoAlt', { name: site.name })" width="220" height="75" class="logo__image" fetchpriority="low" decoding="async">
       </NuxtLink>
 
       <nav class="nav" :aria-label="$t('header.mainNav')">
