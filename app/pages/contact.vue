@@ -34,7 +34,7 @@ const submit = async () => {
     status.value = 'sent'
   } catch (err: unknown) {
     const e = err as { data?: { statusMessage?: string, message?: string } }
-    errorMessage.value = e.data?.message || e.data?.statusMessage ||'Une erreur est survenue. Réessayez ou écrivez-moi directement par e-mail.'
+    errorMessage.value = e.data?.message || e.data?.statusMessage ||'Une erreur est survenue. Réessayez ou contactez-moi sur Instagram.'
     status.value = 'error'
   }
 }
@@ -53,8 +53,8 @@ const submit = async () => {
         <aside class="contact__info">
           <div class="contact__block">
             <span class="eyebrow">Me joindre</span>
-            <a :href="`mailto:${site.email}`" class="contact__line"><Mail :size="18" :stroke-width="1" aria-hidden="true" />{{ site.email }}</a>
-            <a :href="`tel:${site.phoneHref}`" class="contact__line"><Phone :size="18" :stroke-width="1" aria-hidden="true" />{{ site.phone }}</a>
+            <a v-if="site.email && site.email !== 'contact@djnino.fr'" :href="`mailto:${site.email}`" class="contact__line"><Mail :size="18" :stroke-width="1" aria-hidden="true" />{{ site.email }}</a>
+            <a v-if="site.phoneHref && site.phoneHref !== '+33600000000'" :href="`tel:${site.phoneHref}`" class="contact__line"><Phone :size="18" :stroke-width="1" aria-hidden="true" />{{ site.phone }}</a>
             <span class="contact__line"><MapPin :size="18" :stroke-width="1" aria-hidden="true" />{{ site.zone }}</span>
             <a :href="site.instagram" target="_blank" rel="noopener" class="contact__line"><Instagram :size="18" :stroke-width="1" aria-hidden="true" />Instagram</a>
           </div>
