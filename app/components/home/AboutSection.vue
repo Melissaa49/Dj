@@ -144,7 +144,7 @@ import { photos, promises, site } from '~/data/site'
   }
 }
 @media(min-width:761px){.about__promise ul{flex-direction:row;flex-wrap:wrap;gap:12px 24px}}
-@media(max-width:760px){.about__media{max-width:280px;margin-inline:auto;width:100%}.about__text .lead{font-size:.96rem}}
+@media(max-width:760px){.about__media{max-width:280px;margin-inline:auto;width:100%}.about__text .lead{font-size:1.06rem}}
 .about__img { filter: grayscale(1) sepia(.17) contrast(1.09) brightness(.87); }
 .about__media { isolation: isolate; }
 .about__media::after {
