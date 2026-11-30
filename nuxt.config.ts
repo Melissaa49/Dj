@@ -46,7 +46,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     resendApiKey: '',
     contactTo: '',
-    contactFrom: ''
+    contactFrom: '',
+    public: { artistAudioFiles: '' }
   },
 
   routeRules: {
