@@ -27,9 +27,10 @@
   --text: #ffffff;
   --muted: #c7c1b8;
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-script: 'Mrs Saint Delafield', 'Brush Script MT', cursive;
+  --font-display: 'Red Hat Display', system-ui, sans-serif;
+  --font-body: 'Arimo', Arial, sans-serif;
+  --font-ui: 'Montserrat', system-ui, sans-serif;
+  --font-script: var(--font-display);
 
   --container: 1200px;
   --gutter: clamp(20px, 5vw, 48px);
@@ -88,7 +89,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -154,7 +155,7 @@ button {
 
 .eyebrow {
   display: inline-block;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 400;
   letter-spacing: 0.42em;
@@ -164,8 +165,8 @@ button {
 
 .display {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.01em;
   color: var(--cream);
@@ -206,7 +207,7 @@ button {
   gap: 18px;
   min-height: 52px;
   padding: 14px 32px;
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.32em;
@@ -374,3 +375,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
 /* Accent de marque sur fond blanc, réservé aux éléments décoratifs. */
 .theme-light .rule { background: #dbb87e; }
+
+.field label { font-family: var(--font-ui); }
+.signature { font-weight: 500; letter-spacing: -.04em; }
