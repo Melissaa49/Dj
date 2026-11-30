@@ -93,6 +93,8 @@ import { photos, promises, site } from '~/data/site'
   margin-top: 6px;
 }
 
+.about__sign .signature { font-size: .95rem; font-weight: 500; letter-spacing: .06em; }
+
 .about__promise {
   grid-column: 1 / -1;
   align-self: stretch;
