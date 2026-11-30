@@ -30,7 +30,7 @@ const u = (id: string) => `https://images.unsplash.com/${id}`
 
 export const photos = {
   hero: { src: u('photo-1470225620780-dba8ba36b745'), alt: 'DJ aux platines dans la lumière d’une soirée' },
-  portrait: { src: u('photo-1541126274323-dbac58d14741'), alt: 'Photographie illustrative de DJ' },
+  portrait: { src: '/images/86b8e32a-f1f7-4f79-870a-205a33049219.png', alt: 'Portrait de NINO ARANGIO' },
   stage: { src: u('photo-1581417478175-a9ef18f210c2'), alt: 'Scène illuminée pendant une soirée' },
   club: { src: u('photo-1788344646661-faa200508f17'), alt: 'Foule qui danse en club sous les lumières' },
   ibiza: { src: u('photo-1602212356541-b9b31ea96a42'), alt: 'Silhouettes sur la plage au coucher du soleil' },
