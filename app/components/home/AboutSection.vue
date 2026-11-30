@@ -21,7 +21,7 @@ import { photos, promises, site } from '~/data/site'
           Des racines italiennes,<br>une passion pour la house
         </h2>
         <p v-reveal="200" class="lead">
-          DJ et producteur de house music, Nino Arangio évolue entre l’Italie et la France depuis 1997. Son parcours musical se poursuit aujourd’hui notamment dans la région de Nantes, La Baule et Saint-Nazaire.
+          DJ et producteur de house music, NINO ARANGIO évolue entre l’Italie et la France depuis 1997. Son parcours musical se poursuit aujourd’hui notamment dans la région de Nantes, La Baule et Saint-Nazaire.
         </p>
         <p v-reveal="250" class="lead">
           En 2025, il signe plusieurs productions house, dont Renaissance, Again, Your Love et Read Your Mind. Ses sets et ses sorties musicales permettent de découvrir les différentes facettes de son univers.
@@ -120,7 +120,7 @@ import { photos, promises, site } from '~/data/site'
   gap: 16px;
   font-size: 0.72rem;
   font-weight: 400;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--cream);
 }
