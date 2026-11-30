@@ -50,7 +50,7 @@ const expanded = ref<Record<string, boolean>>({})
 
       <div class="process">
         <div class="process__intro">
-          <span v-reveal class="eyebrow">Déroulé</span>
+          <span v-reveal class="eyebrow">Votre expérience</span>
           <h3 v-reveal="100" class="display title-md">De notre premier échange<br>au dernier morceau</h3>
         </div>
         <ol class="process__list">
