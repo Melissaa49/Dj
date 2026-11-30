@@ -4,20 +4,23 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: 'DJ Nino',
+  name: 'Nino Arangio',
   // À COMPLÉTER : nom de domaine définitif
   url: 'https://www.djnino.fr',
   description:
-    'DJ pour clubs, soirées et événements privés, en France comme à Ibiza : des sets sur mesure qui font vibrer la piste du premier au dernier morceau.',
-  tagline: 'Des clubs à Ibiza, chaque soirée a sa signature',
+    'Nino Arangio, DJ et producteur de house music, actif depuis 1997 entre l’Italie et la France. Découvrez ses productions, ses mixes et son univers musical.',
+  tagline: 'DJ & producteur de house music — depuis 1997',
   signature: 'Nino',
   // À COMPLÉTER
   email: 'contact@djnino.fr',
   phone: '06 00 00 00 00',
   phoneHref: '+33600000000',
-  zone: 'France, Ibiza & international',
-  instagram: 'https://www.instagram.com/',
-  soundcloud: 'https://soundcloud.com/'
+  zone: 'Nantes, La Baule, Saint-Nazaire et région',
+  instagram: 'https://www.instagram.com/ninoarangiodj/',
+  soundcloud: 'https://www.mixcloud.com/ninoarangiodj/', // compatibilité avec les composants existants
+  mixcloud: 'https://www.mixcloud.com/ninoarangiodj/',
+  youtube: 'https://www.youtube.com/channel/UCqk5V1Y7k4E2_K4wbETOt3Q',
+  appleMusic: 'https://music.apple.com/us/album/renaissance-extended-single/1807298509'
 }
 
 // Photos libres de droits (licence Unsplash : usage commercial autorisé, attribution non obligatoire).
@@ -26,7 +29,7 @@ const u = (id: string) => `https://images.unsplash.com/${id}`
 
 export const photos = {
   hero: { src: u('photo-1470225620780-dba8ba36b745'), alt: 'DJ aux platines dans la lumière d’une soirée' },
-  portrait: { src: u('photo-1541126274323-dbac58d14741'), alt: 'DJ Nino à ses platines' },
+  portrait: { src: u('photo-1541126274323-dbac58d14741'), alt: 'Photographie illustrative de DJ' },
   stage: { src: u('photo-1581417478175-a9ef18f210c2'), alt: 'Scène illuminée pendant une soirée' },
   club: { src: u('photo-1788344646661-faa200508f17'), alt: 'Foule qui danse en club sous les lumières' },
   ibiza: { src: u('photo-1602212356541-b9b31ea96a42'), alt: 'Silhouettes sur la plage au coucher du soleil' },
@@ -44,7 +47,7 @@ export const navLinks = [
 export const promises = [
   'Sets sur-mesure, lus en direct',
   'Clubs, rooftops & soirées privées',
-  'De la France à Ibiza'
+  'Italie & France depuis 1997'
 ]
 
 export const events = [
@@ -57,8 +60,8 @@ export const events = [
   {
     icon: 'sun',
     photo: 'ibiza',
-    title: 'Ibiza & international',
-    text: 'Sunsets, pool parties, beach clubs : le son des Baléares et des nuits qui durent, en Espagne comme partout où la fête l’appelle.'
+    title: 'House & sessions sunset',
+    text: 'Une sélection house pour accompagner les fins de journée, les lieux de réception et les soirées en plein air.'
   },
   {
     icon: 'wine',
@@ -90,27 +93,10 @@ export const steps = [
 // Déposer les fichiers audio dans public/audio/ (mp3).
 // Si un fichier est absent, le lecteur affiche « Extrait bientôt disponible ».
 export const mixes = [
-  {
-    title: 'Sunset Vibes',
-    subtitle: 'Signature mix',
-    duration: '58:24',
-    src: '/audio/sunset-vibes.mp3',
-    cover: u('photo-1571266028243-d220c6a7edbf')
-  },
-  {
-    title: 'Golden Hour',
-    subtitle: 'Sunset session',
-    duration: '45:10',
-    src: '/audio/golden-hour.mp3',
-    cover: u('photo-1544785349-c4a5301826fd')
-  },
-  {
-    title: 'After Midnight',
-    subtitle: 'Club set',
-    duration: '62:05',
-    src: '/audio/after-midnight.mp3',
-    cover: u('photo-1526979118433-63c7344f06f1')
-  }
+  { title: 'Renaissance (Extended)', subtitle: 'House · 2025', duration: '', src: '', cover: '', url: site.appleMusic },
+  { title: 'Again (Extended Mix)', subtitle: 'House · 2025', duration: '', src: '', cover: '', url: site.youtube },
+  { title: 'Your Love (Extended)', subtitle: 'House · 2025', duration: '', src: '', cover: '', url: site.youtube },
+  { title: 'Read Your Mind', subtitle: 'House · 2025', duration: '', src: '', cover: '', url: site.youtube }
 ]
 
 export const faq = [
@@ -120,7 +106,7 @@ export const faq = [
   },
   {
     q: 'Vous déplacez-vous en dehors de la France ?',
-    a: 'Oui : Ibiza et l’international font partie de l’aventure. Les frais de déplacement sont précisés dans le devis, en toute transparence.'
+    a: 'Les déplacements sont à convenir selon le lieu et la date de votre événement.'
   },
   {
     q: 'Combien de temps à l’avance faut-il réserver ?',

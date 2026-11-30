@@ -2,9 +2,9 @@
 import { site } from '~/data/site'
 
 useSeoMeta({
-  title: 'DJ club, soirées & événements privés',
+  title: 'DJ & producteur house à Nantes',
   description: site.description,
-  ogTitle: `${site.name} | DJ club, soirées & événements privés`,
+  ogTitle: `${site.name} | DJ & producteur house à Nantes`,
   ogDescription: site.description
 })
 
@@ -14,15 +14,12 @@ useHead({
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'EntertainmentBusiness',
+        '@type': 'Person',
         name: site.name,
         description: site.description,
         url: site.url,
-        email: site.email,
-        telephone: site.phoneHref,
-        image: `${site.url}/og-image.jpg`,
-        areaServed: ['FR', 'ES'],
-        sameAs: [site.instagram, site.soundcloud]
+        jobTitle: 'DJ et producteur de musique',
+        sameAs: [site.instagram, site.mixcloud, site.youtube, site.appleMusic]
       })
     }
   ]

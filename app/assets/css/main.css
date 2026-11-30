@@ -5,15 +5,15 @@
 
 :root {
   /* Palette premium : noir, marron, beige */
-  --black: #0e0b09;
-  --espresso: #1a120d;
-  --chocolate: #2a1d15;
-  --brown: #4a3426;
-  --mocha: #7a5a43;
-  --caramel: #b8916b;
-  --beige: #d9c6ad;
-  --sand: #ebe1d3;
-  --ivory: #f5efe6;
+  --black: #151515;
+  --espresso: #1e1e1e;
+  --chocolate: #252525;
+  --brown: #444444;
+  --mocha: #665c50;
+  --caramel: #b9a78f;
+  --beige: #d8c7af;
+  --sand: #f5f0e8;
+  --ivory: #ffffff;
 
   /* Rôles (les sections claires les redéfinissent, voir .theme-light) */
   --bg: var(--black);
@@ -21,11 +21,11 @@
   --surface: var(--chocolate);
   --line: rgba(217, 198, 173, 0.26);
   --line-soft: rgba(217, 198, 173, 0.1);
-  --gold: #c9a884;
-  --gold-light: #e2cdb2;
-  --cream: #f1e8dc;
-  --text: #e8ded2;
-  --muted: #b5a491;
+  --gold: #d8c7af;
+  --gold-light: #ffffff;
+  --cream: #ffffff;
+  --text: #f5f0e8;
+  --muted: #c7c1b8;
 
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -37,23 +37,23 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Toutes les photos passent dans les tons chocolat / beige */
-  --photo-filter: grayscale(1) sepia(0.55) contrast(1.05) brightness(0.88);
-  --photo-filter-hover: grayscale(0.7) sepia(0.45) contrast(1.05) brightness(0.98);
+  --photo-filter: grayscale(1) sepia(0) contrast(1.05) brightness(0.88);
+  --photo-filter-hover: grayscale(1) sepia(0) contrast(1.05) brightness(0.98);
 }
 
 /* Section claire : sable / beige avec textes marron */
 .theme-light {
   --bg: var(--ivory);
   --bg-2: var(--sand);
-  --surface: #e2d5c3;
+  --surface: #ffffff;
   --line: rgba(74, 52, 38, 0.3);
   --line-soft: rgba(74, 52, 38, 0.14);
   --gold: var(--mocha);
   --gold-light: var(--brown);
   --cream: var(--chocolate);
-  --text: #3a2a1f;
-  --muted: #6f5a49;
-  background: var(--sand);
+  --text: #151515;
+  --muted: #595959;
+  background: var(--ivory);
   color: var(--text);
 }
 
@@ -64,7 +64,7 @@
 /* Section chocolat */
 .theme-brown {
   --bg-2: var(--chocolate);
-  --surface: #33241a;
+  --surface: #292929;
   background:
     radial-gradient(ellipse 60% 50% at 85% 0%, rgba(217, 198, 173, 0.07), transparent 70%),
     var(--chocolate);

@@ -18,15 +18,13 @@ import { photos, promises, site } from '~/data/site'
       <div class="about__text">
         <span v-reveal class="eyebrow">À propos</span>
         <h2 id="about-title" v-reveal="100" class="display title-lg">
-          Un DJ sur-mesure<br>pour des soirées uniques
+          Des racines italiennes,<br>une passion pour la house
         </h2>
         <p v-reveal="200" class="lead">
-          Des clubs aux sunsets d'Ibiza, j'imagine des sets élégants et profondément personnalisés,
-          où chaque transition fait monter l'énergie au bon moment.
+          DJ et producteur de house music, Nino Arangio évolue entre l’Italie et la France depuis 1997. Son parcours musical se poursuit aujourd’hui notamment dans la région de Nantes, La Baule et Saint-Nazaire.
         </p>
         <p v-reveal="250" class="lead">
-          Lire une salle, sentir le bon moment, enchaîner sans jamais casser l'élan : c'est là que tout se joue.
-          Mon rôle est simple : que la piste ne se vide jamais, et que chacun reparte avec le souvenir de la soirée.
+          En 2025, il signe plusieurs productions house, dont Renaissance, Again, Your Love et Read Your Mind. Ses sets et ses sorties musicales permettent de découvrir les différentes facettes de son univers.
         </p>
         <div v-reveal="300" class="about__sign">
           <hr class="rule">
