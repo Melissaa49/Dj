@@ -1,11 +1,16 @@
+<script setup lang="ts">
+const route = useRoute()
+const isAdmin = computed(() => route.path === "/admin" || route.path.startsWith("/admin/"))
+</script>
+
 <template>
   <div class="app">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <LayoutAppHeader />
+    <LayoutAppHeader v-if="!isAdmin" />
     <main id="contenu">
       <NuxtPage />
     </main>
-    <LayoutAppFooter />
+    <LayoutAppFooter v-if="!isAdmin" />
   </div>
 </template>
 
