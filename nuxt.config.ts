@@ -18,13 +18,32 @@ export default defineNuxtConfig({
   // @nuxtjs/seo regroupe : sitemap, robots, schema-org, og-image et seo-utils.
   // -> canonical + og:url générés automatiquement sur chaque page (site.url + route),
   //    robots.txt généré à partir de public/_robots.txt avec la ligne Sitemap.
-  modules: ['@nuxt/image', '@nuxtjs/seo'],
+  modules: ['@nuxtjs/i18n', '@nuxt/image', '@nuxtjs/seo'],
+
+  // Traduction FR (par défaut, sans préfixe) / EN (/en/...) / IT (/it/...).
+  // Textes d'interface : i18n/locales/*.json — contenus (prestations, FAQ…) : app/data/content/*.ts
+  i18n: {
+    baseUrl: site.url,
+    defaultLocale: 'fr',
+    strategy: 'prefix_except_default',
+    locales: [
+      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
+      { code: 'en', language: 'en-GB', name: 'English', file: 'en.json' },
+      { code: 'it', language: 'it-IT', name: 'Italiano', file: 'it.json' }
+    ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'nino_lang',
+      redirectOn: 'root',
+      alwaysRedirect: false,
+      fallbackLocale: 'fr'
+    }
+  },
 
   site: {
     url: site.url,
     name: site.name,
-    description: site.description,
-    defaultLocale: 'fr'
+    description: site.description
   },
 
   sitemap: {
@@ -57,7 +76,6 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
-      htmlAttrs: { lang: 'fr' },
       titleTemplate: `%s | ${site.name}`,
       meta: [
         { name: 'theme-color', content: '#0d0b09' },

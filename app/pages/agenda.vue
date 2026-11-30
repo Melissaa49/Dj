@@ -1,23 +1,26 @@
 <script setup lang="ts">
 import { CalendarDays, ChevronRight, X, MapPin, Clock, Navigation, Share2, Headphones } from 'lucide-vue-next'
 import { agendaEvents, type AgendaEvent } from '~/data/agenda'
-useSeoMeta({ title: 'Agenda & Booking', description: 'Retrouvez les prochaines dates de NINO ARANGIO et réservez un DJ set en France ou en Sicile.' })
+const { t, locale, locales } = useI18n()
+const localePath = useLocalePath()
+const intlLang = computed(() => locales.value.find(l => l.code === locale.value)?.language ?? 'fr-FR')
+useSeoMeta({ title: () => t('pages.agenda.title'), description: () => t('pages.agenda.description') })
 const route = useRoute()
 const upcoming = computed(() => agendaEvents.filter(e => Date.parse(e.end) >= Date.now()).sort((a,b) => Date.parse(a.start)-Date.parse(b.start)))
 const selected = ref<AgendaEvent | null>(null)
 const panel = ref<HTMLElement | null>(null)
 const lastButton = ref<HTMLElement | null>(null)
 const notice = ref('')
-const safeDate = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', ...options }).format(new Date(date))
+const safeDate = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLang.value, { timeZone:'Europe/Paris', ...options }).format(new Date(date))
 const compact = (date:string) => new Date(date).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/, 'Z')
 const location = (e:AgendaEvent) => [e.venue,e.address,e.city].filter(Boolean).join(', ')
 const maps = (e:AgendaEvent) => 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(location(e))
 const waze = (e:AgendaEvent) => 'https://www.waze.com/ul?q='+encodeURIComponent(location(e))+'&navigate=yes'
 const apple = (e:AgendaEvent) => 'https://maps.apple.com/?daddr='+encodeURIComponent(location(e))
-const googleCalendar = (e:AgendaEvent) => 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.title,dates:compact(e.start)+'/'+compact(e.end),location:location(e),details:e.description||'DJ set — NINO ARANGIO'}).toString()
+const googleCalendar = (e:AgendaEvent) => 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.title,dates:compact(e.start)+'/'+compact(e.end),location:location(e),details:e.description||t('pages.agenda.defaultDescription')}).toString()
 const escapeIcs = (s:string) => s.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')
 function downloadCalendar(e:AgendaEvent) {
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NINO ARANGIO//Agenda//FR','BEGIN:VEVENT','UID:'+escapeIcs(e.id)+'@nino-arangio','DTSTAMP:'+compact(new Date().toISOString()),'DTSTART:'+compact(e.start),'DTEND:'+compact(e.end),'SUMMARY:'+escapeIcs(e.title),'LOCATION:'+escapeIcs(location(e)),'DESCRIPTION:'+escapeIcs(e.description||'DJ set — NINO ARANGIO'),'END:VEVENT','END:VCALENDAR']
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//NINO ARANGIO//Agenda//FR','BEGIN:VEVENT','UID:'+escapeIcs(e.id)+'@nino-arangio','DTSTAMP:'+compact(new Date().toISOString()),'DTSTART:'+compact(e.start),'DTEND:'+compact(e.end),'SUMMARY:'+escapeIcs(e.title),'LOCATION:'+escapeIcs(location(e)),'DESCRIPTION:'+escapeIcs(e.description||t('pages.agenda.defaultDescription')),'END:VEVENT','END:VCALENDAR']
   const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}))
   const a=document.createElement('a'); a.href=url; a.download='nino-arangio.ics'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
@@ -31,52 +34,52 @@ async function closeEvent() { selected.value=null; notice.value=''; await nextTi
 async function share(e:AgendaEvent) {
   const url=new URL(window.location.href); url.searchParams.set('event',e.id)
   const text=[e.title,safeDate(e.start,{dateStyle:'full',timeStyle:'short'}),location(e)].join(' — ')
-  try { if(navigator.share) await navigator.share({title:e.title,text,url:url.href}); else { await navigator.clipboard.writeText(text+'\n'+url.href); notice.value='Informations copiées.' } } catch(err) { if((err as Error).name!=='AbortError') notice.value='Partage indisponible. Copiez le lien de la page.' }
+  try { if(navigator.share) await navigator.share({title:e.title,text,url:url.href}); else { await navigator.clipboard.writeText(text+'\n'+url.href); notice.value=t('pages.agenda.copied') } } catch(err) { if((err as Error).name!=='AbortError') notice.value=t('pages.agenda.shareUnavailable') }
 }
 onMounted(()=>{const e=upcoming.value.find(e=>e.id===route.query.event && e.visibility==='public'); if(e) void openEvent(e)})
 </script>
 <template>
   <div>
-    <UiPageHero eyebrow="Live & booking" title="Agenda & Booking" intro="Retrouvez mes prochaines dates et imaginons ensemble votre prochain événement." />
+    <UiPageHero :eyebrow="t('pages.agenda.eyebrow')" :title="t('pages.agenda.title')" :intro="t('pages.agenda.intro')" />
     <section class="section agenda">
       <div class="container agenda__grid">
         <div>
-          <span class="eyebrow">Live dates</span>
-          <h2 class="display title-lg">Prochaines dates</h2>
-          <div v-if="!upcoming.length" class="empty"><CalendarDays :size="25" aria-hidden="true"/><p>Les prochaines dates seront annoncées ici. Suivez mes actualités ou demandez une réservation.</p></div>
+          <span class="eyebrow">{{ t('pages.agenda.liveDates') }}</span>
+          <h2 class="display title-lg">{{ t('pages.agenda.upcoming') }}</h2>
+          <div v-if="!upcoming.length" class="empty"><CalendarDays :size="25" aria-hidden="true"/><p>{{ t('pages.agenda.empty') }}</p></div>
           <div v-else class="dates">
             <button v-for="e in upcoming" :key="e.id" type="button" class="date" :aria-pressed="selected?.id===e.id" @click="openEvent(e,$event)">
               <span class="date__day"><strong>{{ safeDate(e.start,{day:'numeric'}) }}</strong><span>{{ safeDate(e.start,{month:'short',year:'numeric'}) }}</span></span>
-              <span class="date__text"><strong>{{ e.visibility==='private'?'Événement privé':e.title }}</strong><small>{{ e.city }} · {{ e.visibility==='public'?'Public':'Privé' }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
+              <span class="date__text"><strong>{{ e.visibility==='private'?t('pages.agenda.privateEvent'):e.title }}</strong><small>{{ e.city }} · {{ e.visibility==='public'?t('pages.agenda.public'):t('pages.agenda.private') }}</small></span><ChevronRight :size="20" aria-hidden="true"/>
             </button>
           </div>
         </div>
         <div ref="panel" tabindex="-1" class="agenda__panel" @keydown.esc="closeEvent">
           <template v-if="selected">
-            <button class="close" type="button" aria-label="Fermer les détails" @click="closeEvent"><X :size="20"/></button>
-            <span class="eyebrow">{{ selected.visibility==='public'?'Événement public':'Événement privé' }}</span>
-            <h2 class="display title-md">{{ selected.visibility==='private'?'Événement privé':selected.title }}</h2>
+            <button class="close" type="button" :aria-label="t('pages.agenda.closeDetails')" @click="closeEvent"><X :size="20"/></button>
+            <span class="eyebrow">{{ selected.visibility==='public'?t('pages.agenda.publicEvent'):t('pages.agenda.privateEvent') }}</span>
+            <h2 class="display title-md">{{ selected.visibility==='private'?t('pages.agenda.privateEvent'):selected.title }}</h2>
             <p class="info"><CalendarDays :size="18"/> {{ safeDate(selected.start,{dateStyle:'full'}) }}</p>
             <template v-if="selected.visibility==='public'">
               <p class="info"><Clock :size="18"/> {{ safeDate(selected.start,{timeStyle:'short'}) }} – {{ safeDate(selected.end,{timeStyle:'short'}) }}</p>
               <p class="info"><MapPin :size="18"/> {{ location(selected) }}</p>
               <p v-if="selected.description">{{ selected.description }}</p>
-              <h3><Navigation :size="18"/> Y aller</h3>
-              <div class="actions"><a :href="maps(selected)" target="_blank" rel="noopener noreferrer">Google Maps</a><a :href="apple(selected)" target="_blank" rel="noopener noreferrer">Apple Plans</a><a :href="waze(selected)" target="_blank" rel="noopener noreferrer">Waze</a></div>
-              <h3><CalendarDays :size="18"/> Ajouter à mon agenda</h3>
+              <h3><Navigation :size="18"/> {{ t('pages.agenda.getThere') }}</h3>
+              <div class="actions"><a :href="maps(selected)" target="_blank" rel="noopener noreferrer">Google Maps</a><a :href="apple(selected)" target="_blank" rel="noopener noreferrer">{{ t('pages.agenda.applePlans') }}</a><a :href="waze(selected)" target="_blank" rel="noopener noreferrer">Waze</a></div>
+              <h3><CalendarDays :size="18"/> {{ t('pages.agenda.addToCalendar') }}</h3>
               <div class="actions"><a :href="googleCalendar(selected)" target="_blank" rel="noopener noreferrer">Google Calendar</a><button type="button" @click="downloadCalendar(selected)">Apple Calendar (.ics)</button></div>
-              <button type="button" class="btn share" @click="share(selected)"><Share2 :size="18"/> Partager l’événement</button>
+              <button type="button" class="btn share" @click="share(selected)"><Share2 :size="18"/> {{ t('pages.agenda.share') }}</button>
               <p role="status">{{ notice }}</p>
             </template>
-            <p v-else>Cette prestation est réservée aux invités. Les informations privées ne sont pas diffusées.</p>
+            <p v-else>{{ t('pages.agenda.privateText') }}</p>
           </template>
           <template v-else>
             <Headphones :size="32" :stroke-width="1.3" class="accent" aria-hidden="true"/>
-            <span class="eyebrow">France & Sicile</span>
-            <h2 class="display title-lg">Réserver un DJ set</h2>
-            <p class="lead">Pour votre établissement, votre événement professionnel ou votre soirée privée, choisissez votre date et parlons de votre projet.</p>
-            <NuxtLink to="/reserver" class="btn booking">Consulter les disponibilités<UiArrowIcon/></NuxtLink>
-            <small>Chaque demande est confirmée après échange avec NINO ARANGIO.</small>
+            <span class="eyebrow">{{ t('pages.agenda.zone') }}</span>
+            <h2 class="display title-lg">{{ t('pages.agenda.bookTitle') }}</h2>
+            <p class="lead">{{ t('pages.agenda.bookLead') }}</p>
+            <NuxtLink :to="localePath('/reserver')" class="btn booking">{{ t('pages.agenda.bookCta') }}<UiArrowIcon/></NuxtLink>
+            <small>{{ t('pages.agenda.bookNote') }}</small>
           </template>
         </div>
       </div>

@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { photos, site } from '~/data/site'
+import { photos } from '~/data/site'
+
+const content = useContent()
+const localePath = useLocalePath()
 </script>
 
 <template>
   <section class="hero" aria-labelledby="hero-title">
     <UiPhoto
-      :src="photos.hero.src"
-      :alt="photos.hero.alt"
+      :src="photos.hero"
+      :alt="content.photoAlts.hero"
       class="hero__bg"
       loading="eager"
       fetchpriority="high"
@@ -21,14 +24,14 @@ import { photos, site } from '~/data/site'
       <h1 id="hero-title" class="display title-xl hero__title">
         <span class="hero__line">NINO ARANGIO</span>
       </h1>
-      <p class="hero__tagline">{{ site.tagline }}</p>
-      <NuxtLink to="/reserver" class="btn hero__cta">
-        Réserver votre date
+      <p class="hero__tagline">{{ content.tagline }}</p>
+      <NuxtLink :to="localePath('/reserver')" class="btn hero__cta">
+        {{ $t('hero.cta') }}
         <UiArrowIcon />
       </NuxtLink>
     </div>
 
-    <a href="#presentation" class="hero__scroll" aria-label="Découvrir la suite">
+    <a href="#presentation" class="hero__scroll" :aria-label="$t('hero.scroll')">
       <span />
     </a>
   </section>

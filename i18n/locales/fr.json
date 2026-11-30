@@ -1,0 +1,208 @@
+{
+  "a11y": {
+    "skip": "Aller au contenu",
+    "newTab": "nouvel onglet"
+  },
+  "nav": {
+    "home": "Accueil",
+    "presentation": "Présentation",
+    "experience": "Expérience",
+    "mixes": "Mixes",
+    "contact": "Contact",
+    "agenda": "Agenda"
+  },
+  "lang": {
+    "label": "Choisir la langue",
+    "switchTo": "Voir le site en {language}"
+  },
+  "header": {
+    "homeAria": "Accueil {name}",
+    "logoAlt": "{name} – DJ & producteur",
+    "book": "Réserver",
+    "bookDate": "Réserver votre date",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile"
+  },
+  "hero": {
+    "cta": "Réserver votre date",
+    "scroll": "Découvrir la suite"
+  },
+  "about": {
+    "eyebrow": "À propos",
+    "title1": "Des racines italiennes,",
+    "title2": "une passion pour la musique",
+    "p1": "Né en Italie, NINO ARANGIO débute ses premiers mix dans les années 90 à travers des soirées privées avant de se faire rapidement remarquer pour son énergie et sa capacité à créer des moments uniques.",
+    "p2": "Entre house, afro et techno, son univers musical mélange rythmes chaleureux, émotion et ambiance festive, avec une seule mission : réunir les gens autour d’une vibe positive et inoubliable. Inspiré par la culture club européenne et les sonorités internationales, il se produit au fil des années dans des discothèques, bars d’ambiance, festivals, beach bars et événements privés à travers l’Europe.",
+    "p3": "Reconnu aujourd’hui pour son style authentique, sa proximité avec le public et ses propres productions, NINO ARANGIO transforme chaque set en un véritable moment de partage, de retrouvailles et de célébration.",
+    "promiseAria": "L’expérience",
+    "promiseTitle": "L’expérience {name}"
+  },
+  "experience": {
+    "eyebrow": "Prestations",
+    "title1": "Chaque soirée",
+    "title2": "mérite sa propre bande-son",
+    "processEyebrow": "Déroulé",
+    "processTitle1": "De notre premier échange",
+    "processTitle2": "au dernier morceau"
+  },
+  "mixes": {
+    "eyebrow": "Discographie",
+    "title": "Productions & DJ sets",
+    "lead": "Découvrez les productions de NINO ARANGIO et plongez dans son univers house, afro et techno. Écoutez ses morceaux directement ici.",
+    "listenOn": "Écouter sur",
+    "listenOnAria": "Écouter sur {platform} (nouvel onglet)",
+    "play": "Écouter {title}",
+    "pause": "Mettre en pause {title}",
+    "progress": "Progression de {title}",
+    "mute": "Couper le son",
+    "unmute": "Rétablir le son",
+    "error": "Lecture indisponible. Veuillez réessayer.",
+    "soon": "Extrait bientôt disponible",
+    "cover": "Pochette du mix {title}"
+  },
+  "faq": {
+    "eyebrow": "Questions fréquentes",
+    "title1": "Tout ce que",
+    "title2": "vous vous demandez"
+  },
+  "cta": {
+    "eyebrow": "Disponibilités & réservations",
+    "title1": "Créons ensemble une soirée",
+    "title2": "à votre image",
+    "button": "Me contacter / Réserver"
+  },
+  "footer": {
+    "aria": "Pied de page",
+    "navigation": "Navigation",
+    "contact": "Contact",
+    "rights": "Tous droits réservés",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité",
+    "madeBy": "Site créé par Alerya"
+  },
+  "pages": {
+    "home": {
+      "title": "DJ & producteur en France et en Sicile"
+    },
+    "presentation": {
+      "title": "Présentation",
+      "description": "Des années 90 à aujourd’hui, découvrez le parcours de NINO ARANGIO, DJ et producteur house, afro et techno, en France et en Sicile.",
+      "eyebrow": "Présentation",
+      "heroTitle": "Une vie au rythme de la musique"
+    },
+    "experience": {
+      "title": "Expérience & références",
+      "description": "Découvrez les programmations et collaborations de NINO ARANGIO, DJ et producteur house en Loire-Atlantique.",
+      "eyebrow": "Expérience",
+      "heroTitle": "Des soirées à votre image",
+      "intro": "Mariages, événements professionnels, clubs, bars et discothèques en France et en Sicile.",
+      "refsEyebrow": "Parcours & collaborations",
+      "refsTitle1": "Des lieux, des rencontres,",
+      "refsTitle2": "des histoires musicales.",
+      "refsLead": "Une sélection de programmations publiques et de collaborations artistiques de NINO ARANGIO en Loire-Atlantique.",
+      "credit": "Visuel d’illustration · Unsplash"
+    },
+    "mixes": {
+      "title": "Univers musical",
+      "description": "Écoutez les productions de NINO ARANGIO directement sur son site et retrouvez son univers musical sur les plateformes de streaming.",
+      "eyebrow": "Univers musical",
+      "heroTitle": "Productions & DJ sets"
+    },
+    "contact": {
+      "title": "Contact & réservation",
+      "description": "Réservez {name} pour votre club, votre soirée ou votre événement privé : indiquez votre date, votre lieu et vos envies, je vous réponds rapidement.",
+      "eyebrow": "Disponibilités & réservations",
+      "heroTitle": "Parlons de votre soirée",
+      "intro": "Votre date, votre lieu, vos envies : dites-m’en un peu plus et je reviens vers vous rapidement avec mes disponibilités et une proposition sur mesure.",
+      "reach": "Me joindre",
+      "quote": "« Chaque soirée est unique. La musique aussi. »",
+      "successEyebrow": "Demande envoyée",
+      "successTitle": "Merci, votre message est bien arrivé.",
+      "successText": "Je reviens vers vous très vite avec mes disponibilités pour votre date.",
+      "backHome": "Retour à l’accueil",
+      "formEyebrow": "Votre événement",
+      "formTitle": "Imaginons votre soirée.",
+      "required": "Les champs marqués d’un astérisque sont obligatoires.",
+      "name": "Nom & prénom *",
+      "email": "E-mail *",
+      "phone": "Téléphone",
+      "eventType": "Type d’événement *",
+      "date": "Date de l’événement *",
+      "guests": "Nombre d’invités",
+      "guestsPlaceholder": "Ex. 120",
+      "place": "Lieu de réception",
+      "placePlaceholder": "Club, ville, lieu privé…",
+      "message": "Vos envies *",
+      "messagePlaceholder": "Ambiance souhaitée, styles musicaux, moments clés…",
+      "honeypot": "Ne pas remplir",
+      "consent": "J’accepte que mes informations soient utilisées pour répondre à ma demande.",
+      "learnMore": "En savoir plus",
+      "sending": "Envoi en cours…",
+      "submit": "Envoyer ma demande",
+      "errorDefault": "Une erreur est survenue. Réessayez ou contactez-moi sur Instagram."
+    },
+    "legal": {
+      "title": "Mentions légales",
+      "description": "Mentions légales du site {name}.",
+      "eyebrow": "Informations"
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "description": "Comment {name} traite les données personnelles transmises via le site.",
+      "eyebrow": "Informations"
+    },
+    "agenda": {
+      "title": "Agenda & Booking",
+      "description": "Retrouvez les prochaines dates de NINO ARANGIO et réservez un DJ set en France ou en Sicile.",
+      "eyebrow": "Live & booking",
+      "intro": "Retrouvez mes prochaines dates et imaginons ensemble votre prochain événement.",
+      "liveDates": "Live dates",
+      "upcoming": "Prochaines dates",
+      "empty": "Les prochaines dates seront annoncées ici. Suivez mes actualités ou demandez une réservation.",
+      "privateEvent": "Événement privé",
+      "publicEvent": "Événement public",
+      "public": "Public",
+      "private": "Privé",
+      "closeDetails": "Fermer les détails",
+      "getThere": "Y aller",
+      "addToCalendar": "Ajouter à mon agenda",
+      "share": "Partager l’événement",
+      "copied": "Informations copiées.",
+      "shareUnavailable": "Partage indisponible. Copiez le lien de la page.",
+      "privateText": "Cette prestation est réservée aux invités. Les informations privées ne sont pas diffusées.",
+      "zone": "France & Sicile",
+      "bookTitle": "Réserver un DJ set",
+      "bookLead": "Pour votre établissement, votre événement professionnel ou votre soirée privée, choisissez votre date et parlons de votre projet.",
+      "bookCta": "Consulter les disponibilités",
+      "bookNote": "Chaque demande est confirmée après échange avec NINO ARANGIO.",
+      "defaultDescription": "DJ set — NINO ARANGIO",
+      "applePlans": "Apple Plans"
+    },
+    "booking": {
+      "title": "Réserver un DJ set",
+      "description": "Réservez {name} pour votre club, votre soirée ou votre événement privé : choisissez votre date, indiquez votre lieu et vos envies, je vous réponds rapidement.",
+      "chooseDate": "Choisir votre date",
+      "prevMonth": "Mois précédent",
+      "nextMonth": "Mois suivant",
+      "available": "Disponible",
+      "unavailable": "Non disponible",
+      "pending": "En attente",
+      "unknown": "À confirmer",
+      "past": "Passé",
+      "note": "Les dates non renseignées sont à confirmer. Une demande ne constitue pas une réservation définitive.",
+      "seeDates": "Voir les prochaines dates →",
+      "otherDate": "Veuillez choisir une autre date."
+    }
+  },
+  "error": {
+    "notFoundTitle": "Page introuvable",
+    "errorTitle": "Erreur",
+    "notFoundHeading": "Cette page a quitté la piste.",
+    "errorHeading": "Un petit souci technique.",
+    "notFoundText": "La page demandée n’existe pas ou a été déplacée.",
+    "errorText": "Réessayez dans un instant.",
+    "back": "Retour à l’accueil"
+  }
+}

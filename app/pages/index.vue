@@ -1,29 +1,33 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
 
+const { t } = useI18n()
+const content = useContent()
+
 useSeoMeta({
-  title: 'DJ & producteur en France et en Sicile',
-  description: site.description,
-  ogTitle: `${site.name} | DJ & producteur en France et en Sicile`,
-  ogDescription: site.description
+  title: () => t('pages.home.title'),
+  description: () => content.value.description,
+  ogTitle: () => `${site.name} | ${t('pages.home.title')}`,
+  ogDescription: () => content.value.description
 })
 
-useHead({
+useHead(() => ({
   script: [
     {
+      key: 'person-schema',
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: site.name,
-        description: site.description,
+        description: content.value.description,
         url: site.url,
-        jobTitle: 'DJ et producteur de musique',
+        jobTitle: content.value.jobTitle,
         sameAs: [site.instagram, site.mixcloud, site.youtube, site.appleMusic, site.soundcloud]
       })
     }
   ]
-})
+}))
 </script>
 
 <template>

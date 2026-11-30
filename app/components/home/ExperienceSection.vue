@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { Disc3, Sun, Wine } from 'lucide-vue-next'
-import { events, photos, steps } from '~/data/site'
+import { photos } from '~/data/site'
+
+const content = useContent()
+const localePath = useLocalePath()
 
 const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 </script>
@@ -9,45 +12,45 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
   <section id="experience" class="experience section theme-brown" aria-labelledby="experience-title">
     <div class="container">
       <header class="experience__head">
-        <span v-reveal class="eyebrow">Prestations</span>
+        <span v-reveal class="eyebrow">{{ $t('experience.eyebrow') }}</span>
         <h2 id="experience-title" v-reveal="100" class="display title-lg">
-          Chaque soirée<br>mérite sa propre bande-son
+          {{ $t('experience.title1') }}<br>{{ $t('experience.title2') }}
         </h2>
       </header>
 
       <div class="cards">
         <article
-          v-for="(event, i) in events"
+          v-for="(event, i) in content.events"
           :key="event.title"
           v-reveal="i * 120"
           class="card"
         >
           <div class="card__media">
             <UiPhoto
-              :src="photos[event.photo as keyof typeof photos].src"
-              :alt="photos[event.photo as keyof typeof photos].alt"
+              :src="photos[event.photo]"
+              :alt="content.photoAlts[event.photo]"
               sizes="(max-width: 760px) 90vw, 45vw"
               :widths="[480, 800, 1200]"
             />
           </div>
           <div class="card__body">
-          <component :is="icons[event.icon as keyof typeof icons]" class="card__icon" :size="26" :stroke-width="1" aria-hidden="true" />
+          <component :is="icons[event.icon]" class="card__icon" :size="26" :stroke-width="1" aria-hidden="true" />
           <span class="card__num">0{{ i + 1 }}</span>
           <h3 class="display card__title">{{ event.title }}</h3>
           <p class="card__heading">{{ event.heading }}</p>
           <p>{{ event.text }}</p>
-          <NuxtLink :to="{ path: '/reserver', query: { prestation: event.category }, hash: '#reservation' }" class="btn card__cta">{{ event.cta }}<UiArrowIcon /></NuxtLink>
+          <NuxtLink :to="localePath({ path: '/reserver', query: { prestation: event.category }, hash: '#reservation' })" class="btn card__cta">{{ event.cta }}<UiArrowIcon /></NuxtLink>
           </div>
         </article>
       </div>
 
       <div class="process">
         <div class="process__intro">
-          <span v-reveal class="eyebrow">Déroulé</span>
-          <h3 v-reveal="100" class="display title-md">De notre premier échange<br>au dernier morceau</h3>
+          <span v-reveal class="eyebrow">{{ $t('experience.processEyebrow') }}</span>
+          <h3 v-reveal="100" class="display title-md">{{ $t('experience.processTitle1') }}<br>{{ $t('experience.processTitle2') }}</h3>
         </div>
         <ol class="process__list">
-          <li v-for="(step, i) in steps" :key="step.title" v-reveal="i * 100" class="process__step">
+          <li v-for="(step, i) in content.steps" :key="step.title" v-reveal="i * 100" class="process__step">
             <span class="process__index">{{ String(i + 1).padStart(2, '0') }}</span>
             <div>
               <h4>{{ step.title }}</h4>

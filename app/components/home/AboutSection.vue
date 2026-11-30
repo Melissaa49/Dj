@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { photos, promises, site } from '~/data/site'
+import { photos, site } from '~/data/site'
+
+const content = useContent()
 </script>
 
 <template>
@@ -7,8 +9,8 @@ import { photos, promises, site } from '~/data/site'
     <div class="about__inner container">
       <div v-reveal class="about__media">
         <UiPhoto
-          :src="photos.portrait.src"
-          :alt="photos.portrait.alt"
+          :src="photos.portrait"
+          :alt="content.photoAlts.portrait"
           sizes="(max-width: 760px) 90vw, 420px"
           :widths="[480, 840, 1200]"
           class="about__img"
@@ -16,23 +18,23 @@ import { photos, promises, site } from '~/data/site'
       </div>
 
       <div class="about__text">
-        <span v-reveal class="eyebrow">À propos</span>
+        <span v-reveal class="eyebrow">{{ $t('about.eyebrow') }}</span>
         <h2 id="about-title" v-reveal="100" class="display title-lg">
-          Des racines italiennes,<br>une passion pour la musique
+          {{ $t('about.title1') }}<br>{{ $t('about.title2') }}
         </h2>
-        <p v-reveal="200" class="lead">Né en Italie, NINO ARANGIO débute ses premiers mix dans les années 90 à travers des soirées privées avant de se faire rapidement remarquer pour son énergie et sa capacité à créer des moments uniques.</p>
-        <p v-reveal="250" class="lead">Entre house, afro et techno, son univers musical mélange rythmes chaleureux, émotion et ambiance festive, avec une seule mission : réunir les gens autour d’une vibe positive et inoubliable. Inspiré par la culture club européenne et les sonorités internationales, il se produit au fil des années dans des discothèques, bars d’ambiance, festivals, beach bars et événements privés à travers l’Europe.</p>
-        <p v-reveal="280" class="lead">Reconnu aujourd’hui pour son style authentique, sa proximité avec le public et ses propres productions, NINO ARANGIO transforme chaque set en un véritable moment de partage, de retrouvailles et de célébration.</p>
+        <p v-reveal="200" class="lead">{{ $t('about.p1') }}</p>
+        <p v-reveal="250" class="lead">{{ $t('about.p2') }}</p>
+        <p v-reveal="280" class="lead">{{ $t('about.p3') }}</p>
         <div v-reveal="300" class="about__sign">
           <hr class="rule">
           <span class="signature">{{ site.signature }}</span>
         </div>
       </div>
 
-      <aside v-reveal="200" class="about__promise" aria-label="L'expérience">
-        <span class="eyebrow">L'expérience {{ site.name }}</span>
+      <aside v-reveal="200" class="about__promise" :aria-label="$t('about.promiseAria')">
+        <span class="eyebrow">{{ $t('about.promiseTitle', { name: site.name }) }}</span>
         <ul>
-          <li v-for="item in promises" :key="item">
+          <li v-for="item in content.promises" :key="item">
             <span class="about__mark" aria-hidden="true">//</span>
             {{ item }}
           </li>

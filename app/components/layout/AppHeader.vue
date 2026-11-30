@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { navLinks } from '~/data/site'
+import { navLinks, site } from '~/data/site'
+
+const localePath = useLocalePath()
+const { locale } = useI18n()
+
+// Un logo par langue : public/images/logo-nino-{fr,en,it}.svg (sous-titre « DJ & producteur » traduit)
+const logoSrc = computed(() => `/images/logo-nino-${['fr', 'en', 'it'].includes(locale.value) ? locale.value : 'fr'}.svg`)
 
 const route = useRoute()
 const scrolled = ref(false)
@@ -29,36 +35,41 @@ watch(open, (value) => {
 
 const closeMenu = () => { open.value = false }
 
-const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash : route.path === to
+const isActive = (to: string) => {
+  const path = localePath(to)
+  return to === '/' ? route.path === path && !route.hash : route.path === path
+}
 </script>
 
 <template>
   <header @keydown.esc="closeMenu" class="header" :class="{ 'is-scrolled': scrolled || open, 'is-open': open }">
     <div class="header__inner container">
-      <NuxtLink to="/" class="logo" aria-label="Accueil NINO ARANGIO" @click="closeMenu">
-        <img src="/images/logo-nino-navigation.svg" alt="NINO ARANGIO – DJ &amp; producteur" width="220" height="75" class="logo__image" fetchpriority="low" decoding="async">
+      <NuxtLink :to="localePath('/')" class="logo" :aria-label="$t('header.homeAria', { name: site.name })" @click="closeMenu">
+        <img :src="logoSrc" :alt="$t('header.logoAlt', { name: site.name })" width="220" height="75" class="logo__image" fetchpriority="low" decoding="async">
       </NuxtLink>
 
-      <nav class="nav" aria-label="Navigation principale">
+      <nav class="nav" :aria-label="$t('header.mainNav')">
         <NuxtLink
           v-for="link in navLinks"
           :key="link.to"
-          :to="link.to"
+          :to="localePath(link.to)"
           class="nav__link"
           :class="{ 'is-active': isActive(link.to) }"
         >
-          {{ link.label }}
+          {{ $t(`nav.${link.key}`) }}
         </NuxtLink>
       </nav>
 
-      <NuxtLink to="/reserver" class="btn header__cta">Réserver</NuxtLink>
+      <LayoutLangSwitcher class="header__lang" />
+
+      <NuxtLink :to="localePath('/reserver')" class="btn header__cta">{{ $t('header.book') }}</NuxtLink>
 
       <button
         class="burger"
         type="button"
         :aria-expanded="open"
         aria-controls="menu-mobile"
-        :aria-label="open ? 'Fermer le menu' : 'Ouvrir le menu'"
+        :aria-label="open ? $t('header.closeMenu') : $t('header.openMenu')"
         @click="open = !open"
       >
         <span /><span /><span />
@@ -67,21 +78,22 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 
     <Transition name="menu">
       <div v-if="open" id="menu-mobile" class="menu">
-        <nav class="menu__nav" aria-label="Navigation mobile">
+        <nav class="menu__nav" :aria-label="$t('header.mobileNav')">
           <NuxtLink
             v-for="(link, i) in navLinks"
             :key="link.to"
-            :to="link.to"
+            :to="localePath(link.to)"
             class="menu__link display"
             :aria-current="isActive(link.to) ? 'page' : undefined"
             @click="closeMenu"
             :style="{ '--i': i }"
           >
-            {{ link.label }}
+            {{ $t(`nav.${link.key}`) }}
           </NuxtLink>
         </nav>
-        <NuxtLink to="/reserver" class="btn btn--solid menu__cta" @click="closeMenu">
-          Réserver votre date
+        <LayoutLangSwitcher large />
+        <NuxtLink :to="localePath('/reserver')" class="btn btn--solid menu__cta" @click="closeMenu">
+          {{ $t('header.bookDate') }}
           <UiArrowIcon />
         </NuxtLink>
       </div>
@@ -277,6 +289,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 @media (max-width: 960px) {
   .logo__image { width: 125px; }
   .nav,
+  .header__lang,
   .header__cta {
     display: none;
   }
