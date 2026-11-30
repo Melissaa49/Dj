@@ -81,7 +81,8 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 .card {
   position: relative;
   padding: 0;
-  background: var(--bg-2);
+  background: #191714;
+  border: 1px solid #dbb87e;
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
   gap: 0;
@@ -89,7 +90,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 }
 
 .card:hover {
-  background: var(--surface);
+  background: #242019;
 }
 
 .card__media {
