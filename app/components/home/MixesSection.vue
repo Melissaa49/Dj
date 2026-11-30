@@ -81,13 +81,18 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
           <div class="track__info">
             <h3>{{ mix.title }}</h3>
             <span class="track__genre">{{ mix.subtitle }}</span>
-            <div v-if="selected === i" class="track__progress">
+          </div>
+          <span class="track__duration">{{ selected === i && duration ? format(duration) : mix.duration }}</span>
+          <div v-if="selected === i" class="track__player">
+            <div class="track__visual" :class="{ 'is-playing': playing && !muted }" aria-hidden="true">
+              <span v-for="bar in 32" :key="bar" :style="{ '--level': (0.25 + ((bar * 17) % 23) / 32), '--delay': `-${(bar * 113) % 900}ms`, '--speed': `${420 + (bar * 79) % 580}ms` }" />
+            </div>
+            <div class="track__progress">
               <input type="range" min="0" :max="duration || 1" step="0.1" :value="elapsed" :disabled="!duration" :aria-label="'Progression de ' + mix.title" @input="seek">
-              <span>{{ format(elapsed) }}</span>
+              <span class="track__time">{{ format(elapsed) }}</span>
               <button type="button" class="track__mute" :aria-label="muted ? 'Rétablir le son' : 'Couper le son'" @click="toggleMute"><VolumeX v-if="muted" :size="18" aria-hidden="true" /><Volume2 v-else :size="18" aria-hidden="true" /></button>
             </div>
           </div>
-          <span class="track__duration">{{ selected === i && duration ? format(duration) : mix.duration }}</span>
         </article>
         <p v-if="error" role="alert" class="track__error">{{ error }}</p>
       </div>
@@ -118,4 +123,27 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause() })
 .track__error { color:#fff; font-size:.85rem; }
 @media(max-width:900px){.mixes__inner{grid-template-columns:1fr}}
 @media(max-width:480px){.track{gap:10px;padding:16px 0}.platforms__links{gap:8px 14px}}
+
+.track { border:1px solid rgba(219,184,126,.19); border-radius:3px; padding:12px; gap:10px; background:#0b0a09; }
+.mixes__list { display:grid; gap:7px; }
+.track--active { border-color:rgba(219,184,126,.65); background:#19150f; }
+.track__info h3 { font-size:clamp(.94rem,1.3vw,1.12rem); }
+.track__player { grid-column:1/-1; min-width:0; border-top:1px solid rgba(219,184,126,.15); padding:10px 0 0; }
+.track__visual { display:flex; align-items:center; justify-content:space-between; height:40px; gap:3px; padding-inline:4px; overflow:hidden; }
+.track__visual span { display:block; flex:1; min-width:0; height:100%; background:#dbb87e; border-radius:1px; opacity:.72; transform:scaleY(var(--level)); animation:mix-wave var(--speed) ease-in-out var(--delay) infinite alternate; animation-play-state:paused; }
+.track__visual.is-playing span { animation-play-state:running; }
+@keyframes mix-wave { from { transform:scaleY(.13); opacity:.45; } to { transform:scaleY(var(--level)); opacity:1; } }
+.track__progress { margin-top:3px; }
+.track__time { min-width:34px; font-variant-numeric:tabular-nums; }
+@media(max-width:900px){
+  .mixes__inner { gap:22px; }
+  .mixes__head .lead { font-size:1rem; line-height:1.55; }
+  .platforms { gap:7px; margin-top:3px; }
+  .platforms__links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .platforms__links a { border:1px solid rgba(219,184,126,.28); padding:7px 10px; min-height:44px; font-size:.72rem; }
+  .platforms__links a svg { flex-shrink:0; }
+  .track { padding:9px 10px; gap:9px; }
+  .track__visual { height:32px; }
+}
+@media(prefers-reduced-motion:reduce){.track__visual span { animation:none; }}
 </style>
