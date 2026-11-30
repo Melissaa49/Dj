@@ -19,9 +19,8 @@ import { photos, site } from '~/data/site'
 
     <div class="hero__content container">
       <h1 id="hero-title" class="display title-xl hero__title">
-        <span class="hero__line">Clubs, Soirées</span>
-        <span class="hero__line">&amp; Événements</span>
-        <span class="hero__line">Privés</span>
+        <span class="hero__line">Nino</span>
+        <span class="hero__line">Arangio</span>
       </h1>
       <p class="hero__tagline">{{ site.tagline }}</p>
       <NuxtLink to="/contact" class="btn hero__cta">
@@ -72,7 +71,7 @@ import { photos, site } from '~/data/site'
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(14, 11, 9, 0.94) 0%, rgba(26, 18, 13, 0.66) 45%, rgba(42, 29, 21, 0.18) 100%),
+    linear-gradient(90deg, rgba(15, 15, 15, 0.94) 0%, rgba(26, 26, 26, 0.66) 45%, rgba(42, 42, 42, 0.18) 100%),
     linear-gradient(0deg, var(--bg) 0%, rgba(14, 11, 9, 0) 30%);
 }
 
@@ -179,7 +178,7 @@ import { photos, site } from '~/data/site'
 
   .hero__veil {
     background:
-      linear-gradient(0deg, var(--bg) 0%, rgba(13, 11, 9, 0.75) 45%, rgba(13, 11, 9, 0.25) 100%);
+      linear-gradient(0deg, var(--bg) 0%, rgba(15, 15, 15, 0.75) 45%, rgba(15, 15, 15, 0.25) 100%);
   }
 
   .hero__tagline {
