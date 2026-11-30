@@ -25,9 +25,29 @@ function repeatSoundtrack() {
   void startSound()
 }
 let audioRequest = 0
+let autoAllowed = true
+function removeGestureFallback() {
+  document.removeEventListener('click', firstInteraction)
+  document.removeEventListener('keydown', firstInteraction)
+}
+function firstInteraction(event: Event) {
+  if (!event.isTrusted || !autoAllowed) return
+  if (event instanceof KeyboardEvent && (event.repeat || !['Enter',' '].includes(event.key))) return
+  if (event.target instanceof Element && event.target.closest('a,button,input,textarea,select,[role=button],#mixes')) return
+  removeGestureFallback()
+  if (!soundOn.value) void startSound()
+}
+function enableGestureFallback() {
+  if (!autoAllowed) return
+  document.addEventListener('click', firstInteraction)
+  document.addEventListener('keydown', firstInteraction)
+}
 let idleTimer: ReturnType<typeof setTimeout> | undefined
 function stopSound(remember = false) {
   ++audioRequest
+  autoAllowed = false
+  removeGestureFallback()
+  if (idleTimer !== undefined) clearTimeout(idleTimer)
   heroAudio.value?.pause()
   soundOn.value = false
   if (remember) { try { sessionStorage.setItem('nino-hero-sound','off') } catch {} }
@@ -43,13 +63,14 @@ async function startSound(explicit = false) {
     await player.play()
     if (request !== audioRequest) return
     soundOn.value = !player.paused
+    removeGestureFallback()
     if (explicit) { try { sessionStorage.removeItem('nino-hero-sound') } catch {} }
-  } catch { if (request === audioRequest) soundOn.value = false }
+  } catch (error) { if (request === audioRequest) { soundOn.value = false; if (!explicit && error instanceof DOMException && error.name === 'NotAllowedError') enableGestureFallback() } }
 }
 function toggleSound() {
   if (idleTimer !== undefined) clearTimeout(idleTimer)
   if (soundOn.value || (heroAudio.value && !heroAudio.value.paused)) stopSound(true)
-  else void startSound(true)
+  else { autoAllowed = true; removeGestureFallback(); void startSound(true) }
 }
 function otherAudioPlaying(event: Event) {
   if (event.target instanceof HTMLAudioElement && event.target !== heroAudio.value) {
@@ -87,12 +108,14 @@ onMounted(() => {
   // Defer optional audio so it does not compete with the hero poster.
   let disabled = false
   try { disabled = sessionStorage.getItem('nino-hero-sound') === 'off' } catch {}
-  if (!disabled && !mqMotion.matches) idleTimer = setTimeout(() => { if (!Array.from(document.querySelectorAll('audio')).some(a => a !== heroAudio.value && !a.paused)) void startSound() }, 1200)
+  autoAllowed = !disabled && !mqMotion.matches
+  if (autoAllowed) { enableGestureFallback(); void startSound() }
 })
 
 onBeforeUnmount(() => {
   if (idleTimer !== undefined) clearTimeout(idleTimer)
   stopSound()
+  removeGestureFallback()
   document.removeEventListener('play', otherAudioPlaying, true)
   mqMobile?.removeEventListener('change', applyMedia)
   mqMotion?.removeEventListener('change', applyMedia)
