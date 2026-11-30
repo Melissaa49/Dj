@@ -67,6 +67,10 @@ async function startSound(explicit = false) {
     if (explicit) { try { sessionStorage.removeItem('nino-hero-sound') } catch {} }
   } catch (error) { if (request === audioRequest) { soundOn.value = false; if (!explicit && error instanceof DOMException && error.name === 'NotAllowedError') enableGestureFallback() } }
 }
+function goToMixes() {
+  stopSound()
+  document.getElementById('mixes')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+}
 function toggleSound() {
   if (idleTimer !== undefined) clearTimeout(idleTimer)
   if (soundOn.value || (heroAudio.value && !heroAudio.value.paused)) stopSound(true)
@@ -164,7 +168,7 @@ onBeforeUnmount(() => {
       </p>
 
       <div class="hero__services">
-        <p>Des DJ sets sur mesure pour les établissements, les événements professionnels et les soirées privées.</p>
+        <p><span class="hero__description-full">Des DJ sets sur mesure pour les établissements, les événements professionnels et les soirées privées.</span><span class="hero__description-short">DJ sets sur mesure, clubs et événements.</span></p>
       </div>
 
       <div class="hero__ctas">
@@ -172,12 +176,12 @@ onBeforeUnmount(() => {
           Réserver votre date
           <UiArrowIcon />
         </NuxtLink>
-        <a href="#mixes" class="hero__listen" @click="stopSound()">
+        <button type="button" class="hero__listen" @click="goToMixes">
           <span class="hero__play" aria-hidden="true">
             <svg width="8" height="10" viewBox="0 0 8 10"><path d="M0 0l8 5-8 5z" fill="currentColor" /></svg>
           </span>
           Écouter un mix
-        </a>
+        </button>
       </div>
     </div>
 
@@ -469,4 +473,24 @@ onBeforeUnmount(() => {
 .hero__sound:hover { background:#dbb87e; color:#000; }
 .hero__sound:focus-visible { outline:2px solid #fff; outline-offset:3px; }
 @media(max-width:720px){.hero__sound{right:16px;bottom:max(16px,env(safe-area-inset-bottom));}}
+
+.hero__description-short { display:none; }
+.hero__listen { background:none; border:0; padding:0; cursor:pointer; }
+@media(max-width:720px){
+  .hero { display:flex; flex-direction:column; align-items:stretch; min-height:0; padding-top:76px; }
+  .hero__media { position:relative; inset:auto; height:clamp(195px,58vw,310px); width:100%; z-index:0; order:0; overflow:hidden; background:#090909; }
+  .hero__video { object-fit:contain; object-position:center; width:100%; height:100%; }
+  .hero__veil { background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 25%,transparent 75%,#000 100%); }
+  .hero__content { order:1; position:relative; z-index:1; padding-top:12px; padding-bottom:30px; text-align:center; }
+  .hero__title { font-size:clamp(1.7rem,6.6vw,2.4rem); line-height:1.15; }
+  .hero__tagline { flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px; margin-top:8px; font-size:.62rem; letter-spacing:.06em; }
+  .hero__services { margin-top:10px; }
+  .hero__services p { font-size:.9rem; line-height:1.5; }
+  .hero__description-full { display:none; }
+  .hero__description-short { display:inline; }
+  .hero__ctas { margin-top:16px; gap:6px; }
+  .hero__ctas .btn { width:auto; min-width:210px; }
+  .hero__sound { bottom:auto; top:calc(76px + clamp(195px,58vw,310px) - 58px); right:14px; }
+  .hero__line,.hero__tagline,.hero__services,.hero__ctas { animation:none; opacity:1; transform:none; }
+}
 </style>
