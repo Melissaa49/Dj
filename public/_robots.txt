@@ -1,0 +1,3 @@
+# Lu par @nuxtjs/seo pour générer /robots.txt (la ligne Sitemap est ajoutée automatiquement)
+User-agent: *
+Allow: /

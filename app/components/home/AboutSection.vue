@@ -1,0 +1,159 @@
+<script setup lang="ts">
+import { promises, site } from '~/data/site'
+</script>
+
+<template>
+  <section id="presentation" class="about section" aria-labelledby="about-title">
+    <div class="about__inner container">
+      <div v-reveal class="about__media">
+        <NuxtImg
+          src="/images/portrait.webp"
+          alt="Portrait de DJ M."
+          sizes="xs:90vw sm:90vw md:420px"
+          loading="lazy"
+          class="about__img"
+        />
+      </div>
+
+      <div class="about__text">
+        <span v-reveal class="eyebrow">À propos</span>
+        <h2 id="about-title" v-reveal="100" class="display title-lg">
+          Un DJ sur-mesure<br>pour des événements uniques
+        </h2>
+        <p v-reveal="200" class="lead">
+          DJ passionné, j'imagine des expériences musicales élégantes, intelligentes et profondément
+          personnalisées, où chaque détail sonore sublime l'atmosphère et l'émotion de votre événement.
+        </p>
+        <p v-reveal="250" class="lead">
+          Lire une salle, sentir le bon moment, enchaîner sans jamais casser l'élan : c'est là que tout se joue.
+          Mon rôle est simple, que vos invités se souviennent de la soirée, et vous de chaque instant.
+        </p>
+        <div v-reveal="300" class="about__sign">
+          <hr class="rule">
+          <span class="signature">{{ site.signature }}</span>
+        </div>
+      </div>
+
+      <aside v-reveal="200" class="about__promise" aria-label="L'expérience">
+        <span class="eyebrow">L'expérience {{ site.name }}</span>
+        <ul>
+          <li v-for="item in promises" :key="item">
+            <span class="about__mark" aria-hidden="true">//</span>
+            {{ item }}
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.about__inner {
+  display: grid;
+  grid-template-columns: minmax(260px, 420px) 1fr minmax(220px, 300px);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.about__media {
+  position: relative;
+}
+
+.about__media::after {
+  content: '';
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 1px solid var(--line);
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  z-index: -1;
+}
+
+.about__img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  transition: filter 1s var(--ease);
+}
+
+.about__media:hover .about__img {
+  filter: grayscale(0.3) sepia(0.25) contrast(1.05);
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.about__text .lead {
+  margin: 0;
+}
+
+.about__sign {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.about__promise {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding-left: clamp(24px, 3vw, 44px);
+  border-left: 1px solid var(--line);
+}
+
+.about__promise ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.about__promise li {
+  display: flex;
+  gap: 16px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.about__mark {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: -0.08em;
+  color: var(--gold);
+}
+
+@media (max-width: 1080px) {
+  .about__inner {
+    grid-template-columns: minmax(240px, 380px) 1fr;
+  }
+
+  .about__promise {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 36px 0 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .about__media {
+    max-width: 380px;
+  }
+}
+</style>

@@ -1,0 +1,81 @@
+import { site } from './app/data/site'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-05-26',
+
+  devtools: {
+    enabled: false
+  },
+
+  features: { inlineStyles: true },
+
+  css: ['~/assets/css/main.css'],
+
+  // @nuxtjs/seo regroupe : sitemap, robots, schema-org, og-image et seo-utils.
+  // -> canonical + og:url générés automatiquement sur chaque page (site.url + route),
+  //    robots.txt généré à partir de public/_robots.txt avec la ligne Sitemap.
+  modules: ['@nuxt/image', '@nuxtjs/seo'],
+
+  site: {
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    defaultLocale: 'fr'
+  },
+
+  sitemap: {
+    autoLastmod: true
+  },
+
+  // On utilise notre propre image OG statique (public/og-image.jpg).
+  ogImage: {
+    enabled: false
+  },
+
+  image: {
+    quality: 82,
+    format: ['webp']
+  },
+
+  // Variables d'environnement (voir .env.example) :
+  // NUXT_RESEND_API_KEY, NUXT_CONTACT_TO, NUXT_CONTACT_FROM
+  runtimeConfig: {
+    resendApiKey: '',
+    contactTo: '',
+    contactFrom: ''
+  },
+
+  routeRules: {
+    '/images/**': { headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' } },
+    '/audio/**': { headers: { 'cache-control': 'public, max-age=604800' } }
+  },
+
+  app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      titleTemplate: `%s | ${site.name}`,
+      meta: [
+        { name: 'theme-color', content: '#0d0b09' },
+        { property: 'og:image', content: `${site.url}/og-image.jpg` },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: `${site.url}/og-image.jpg` }
+      ],
+      link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap'
+        },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' }
+      ]
+    }
+  }
+})
