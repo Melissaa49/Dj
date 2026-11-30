@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { site } from './app/data/site'
 
 export default defineNuxtConfig({
@@ -11,7 +12,11 @@ export default defineNuxtConfig({
 
   // Bundle Lucide with the SSR output to avoid CommonJS requiring Vue ESM.
   vite: { ssr: { noExternal: ['lucide-vue-next'] } },
-  nitro: { externals: { inline: ['lucide-vue-next'] } },
+  nitro: {
+    externals: { inline: ['lucide-vue-next'] },
+    // content/site-edits.json embarqué comme secours si GitHub est injoignable
+    serverAssets: [{ baseName: 'content', dir: fileURLToPath(new URL('./content', import.meta.url)) }]
+  },
 
   css: ['~/assets/css/main.css'],
 
@@ -46,12 +51,18 @@ export default defineNuxtConfig({
   runtimeConfig: {
     resendApiKey: '',
     contactTo: '',
-    contactFrom: ''
+    contactFrom: '',
+    // Éditeur visuel (/admin/editeur) — voir .env.example
+    adminPassword: '',
+    githubToken: '',
+    githubRepo: '',
+    githubBranch: 'main'
   },
 
   routeRules: {
     '/images/**': { headers: { 'cache-control': 'public, max-age=604800, stale-while-revalidate=86400' } },
-    '/audio/**': { headers: { 'cache-control': 'public, max-age=604800' } }
+    '/audio/**': { headers: { 'cache-control': 'public, max-age=604800' } },
+    '/admin/**': { robots: false }
   },
 
   app: {

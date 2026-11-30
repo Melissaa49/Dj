@@ -19,3 +19,10 @@ Anonymous requests cannot write or access private booking details; expired sessi
 
 ## Status
 Specification only. Dedicated database, credentials, admin account and CMS UI are not configured yet.
+
+## Éditeur visuel (sans base de données) — /admin/editeur
+- Les modifications (textes, images, liens, couleurs, espacements, ordre des sections, sections ajoutées, thème) sont stockées dans `content/site-edits.json` et appliquées par-dessus le site existant (`app/utils/editor-apply.ts`, plugin `app/plugins/site-edits.ts`).
+- « Publier » commit ce fichier dans le dépôt via l'API GitHub ; les images vont dans `public/uploads/`. Le site lit le fichier depuis GitHub (cache 15 s) : pas besoin d'attendre le redéploiement.
+- Variables Vercel : `NUXT_ADMIN_PASSWORD`, `NUXT_GITHUB_TOKEN` (fine-grained, Contents read/write sur ce dépôt), `NUXT_GITHUB_REPO=Melissaa49/dj`, `NUXT_GITHUB_BRANCH=main`.
+- Les éléments sont repérés par leur position (`p0.2.1`) : si une section est restructurée dans le code, ses modifications visuelles peuvent devoir être refaites.
+- Migration future vers Supabase : stocker le même JSON dans une table `site_content` et remplacer `readEdits`/`writeEdits`.
