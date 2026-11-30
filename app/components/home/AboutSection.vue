@@ -54,26 +54,15 @@ import { photos, promises, site } from '~/data/site'
   position: relative;
 }
 
-.about__media::after {
-  content: '';
-  position: absolute;
-  inset: 18px -18px -18px 18px;
-  border: 1px solid var(--line);
-  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
-  z-index: -1;
-}
-
 .about__img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  filter: var(--photo-filter);
-  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
-  transition: filter 1s var(--ease);
-}
-
-.about__media:hover .about__img {
-  filter: var(--photo-filter-hover);
+  height: auto;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
 }
 
 .about__text {
@@ -155,5 +144,5 @@ import { photos, promises, site } from '~/data/site'
   }
 }
 @media(min-width:761px){.about__promise ul{flex-direction:row;flex-wrap:wrap;gap:12px 24px}}
-@media(max-width:760px){.about__media{max-width:280px;margin-inline:auto;width:100%}.about__img{aspect-ratio:4/4}.about__text .lead{font-size:.96rem}}
+@media(max-width:760px){.about__media{max-width:280px;margin-inline:auto;width:100%}.about__text .lead{font-size:.96rem}}
 </style>
