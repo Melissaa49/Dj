@@ -9,7 +9,7 @@ const references = [
 
 <template>
   <div>
-    <UiPageHero eyebrow="Expérience" title="Des soirées à votre image" intro="Clubs, rooftops et événements privés : une sélection musicale pensée pour chaque public." />
+    <UiPageHero eyebrow="Expérience" title="Des soirées à votre image" intro="Mariages, événements professionnels, clubs, bars et discothèques en France et en Sicile." />
     <section class="section theme-light references" aria-labelledby="references-title">
       <div class="container">
         <header class="references__head">
