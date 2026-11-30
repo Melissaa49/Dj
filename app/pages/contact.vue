@@ -185,7 +185,7 @@ a.contact__line:hover {
 }
 
 .contact__quote .display {
-  font-size: 1.7rem;
+  font-size: 1.35rem;
   line-height: 1.25;
 }
 
