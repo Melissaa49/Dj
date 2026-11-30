@@ -9,6 +9,10 @@ export default defineNuxtConfig({
 
   features: { inlineStyles: true },
 
+  // Bundle Lucide with the SSR output to avoid CommonJS requiring Vue ESM.
+  vite: { ssr: { noExternal: ['lucide-vue-next'] } },
+  nitro: { externals: { inline: ['lucide-vue-next'] } },
+
   css: ['~/assets/css/main.css'],
 
   // @nuxtjs/seo regroupe : sitemap, robots, schema-org, og-image et seo-utils.
