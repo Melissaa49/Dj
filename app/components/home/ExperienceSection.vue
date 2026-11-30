@@ -129,14 +129,16 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 }
 
 .card__title {
-  font-size: clamp(1.15rem, 1.65vw, 1.45rem);
+  font-size: 1.15rem;
+  line-height: 1.35;
   margin-top: 12px;
 }
 
 .card p {
   margin: 0;
   color: var(--muted);
-  font-size: 1.08rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 
 .process {
@@ -215,7 +217,7 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 .card__body { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:clamp(18px,3vw,32px); min-width:0; }
 .card:nth-child(even) .card__media { order:1; }
 .card__num { display:none; }
-.card__body .card__heading { font-family:var(--font-display); font-weight:500; color:var(--cream); font-size:1.12rem; line-height:1.5; }
+.card__body .card__heading { font-family:var(--font-display); font-weight:500; color:var(--cream); font-size:1.05rem; line-height:1.5; }
 .card__cta { margin-top:8px; max-width:100%; text-align:center; white-space:normal; letter-spacing:.06em; padding-inline:18px; }
 @media(max-width:900px){.card:nth-child(even) .card__media{order:0}}
 
@@ -229,5 +231,34 @@ const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 }
 @media (min-width: 1024px) {
   .cards { grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(18px,2vw,28px); }
+}
+
+.card__cta {
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: .65rem;
+  letter-spacing: .015em;
+  gap: 7px;
+  padding-inline: 8px;
+  min-height: 44px;
+  text-transform: none;
+}
+.card__cta :deep(svg) { width: 16px; flex: 0 0 16px; }
+@media (min-width: 761px) {
+  .card { grid-template-rows: subgrid; }
+  .card__body { display: grid; grid-template-rows: subgrid; grid-row: span 5; }
+  .cards { grid-auto-rows: auto; }
+  .card { grid-row: span 6; }
+  .card__cta { margin-top: 8px; align-self: end; }
+}
+@media (min-width:1024px) and (max-width:1150px) {
+  .card__body { padding-inline: 14px; }
+  .card__cta { font-size: .62rem; gap: 5px; }
+}
+@media (max-width:360px) {
+  .card__body { padding-inline: 14px; }
+  .card__cta { font-size: .62rem; gap: 5px; }
 }
 </style>
