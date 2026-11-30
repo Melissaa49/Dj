@@ -31,6 +31,7 @@ useHead({
     <HomeHeroSection />
     <HomeAboutSection />
     <HomeExperienceSection />
+    <HomeJournalSection />
     <HomeMixesSection />
     <HomeFaqSection />
     <HomeCtaSection />
