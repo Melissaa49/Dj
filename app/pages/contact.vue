@@ -73,7 +73,8 @@ const submit = async () => {
             <NuxtLink to="/" class="btn">Retour à l'accueil<UiArrowIcon /></NuxtLink>
           </div>
 
-          <form v-else class="form" novalidate @submit.prevent="submit">
+          <form v-else class="form" @submit.prevent="submit">
+            <div class="form__intro"><span class="eyebrow">Votre événement</span><h2 class="display title-md">Imaginons votre soirée.</h2><p>Les champs marqués d’un astérisque sont obligatoires.</p></div>
             <div class="form__grid">
               <div class="field">
                 <label for="name">Nom & prénom *</label>
@@ -188,6 +189,15 @@ a.contact__line:hover {
   line-height: 1.25;
 }
 
+.contact__form-wrap {
+  min-width: 0;
+  padding: clamp(20px, 4vw, 48px);
+  background: var(--ivory);
+  border: 1px solid var(--line-soft);
+}
+.form__intro { display: grid; gap: 12px; }
+.form__intro p { margin: 0; color: var(--muted); font-size: .9rem; }
+.form__error { color: #963b2c; }
 .form {
   display: flex;
   flex-direction: column;
@@ -237,7 +247,7 @@ a.contact__line:hover {
 
 .form__error {
   margin: 0;
-  color: #e79a86;
+  color: #963b2c;
   font-size: 0.92rem;
 }
 
@@ -274,9 +284,15 @@ a.contact__line:hover {
 }
 
 @media (max-width: 560px) {
+  .contact__form-wrap { padding: 24px 18px; }
   .form__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
   }
+  .field { min-width: 0; }
+  .field input, .field select, .field textarea { min-width: 0; min-height: 44px; }
+  .form__submit { padding-inline: 14px; letter-spacing: .15em; }
+  .contact__info { gap: 32px; }
 
   .form__submit {
     align-self: stretch;
