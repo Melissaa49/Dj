@@ -30,7 +30,7 @@ useHead({
   <div>
     <HomeHeroSection />
     <HomeAboutSection />
-    <HomeExperienceSection />
+    <HomeExperienceSection :show-process="false" />
     <HomeJournalSection />
     <HomeMixesSection />
     <HomeFaqSection />
