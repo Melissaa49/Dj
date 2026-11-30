@@ -114,9 +114,10 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
       <header class="mixes__head">
         <span class="eyebrow">Discographie</span>
         <h2 id="mixes-title" class="display title-lg">Productions &amp; DJ sets</h2>
-        <p class="lead">Découvrez les productions de NINO ARANGIO et plongez dans son univers house, afro et techno. Écoutez ses morceaux directement ici.</p>
+        <p class="lead desktop-intro">Découvrez les productions de NINO ARANGIO et plongez dans son univers house, afro et techno. Écoutez ses morceaux directement ici.</p>
+        <p class="mobile-intro">Explorez mon univers musical.</p>
         <div class="platforms">
-          <span class="eyebrow">Écouter sur</span>
+          <span class="eyebrow platforms__label">Écouter sur</span>
           <div class="platforms__links">
             <a v-for="platform in platforms" :key="platform.name" :href="platform.url" target="_blank" rel="noopener noreferrer" :aria-label="'Écouter sur ' + platform.name + ' (nouvel onglet)'" :title="platform.name">
               <component :is="platform.icon" :size="20" :stroke-width="1.5" aria-hidden="true" />
@@ -186,5 +187,28 @@ onBeforeUnmount(() => { ++requestId; audio.value?.pause(); stopSpectrum(); void 
   .platforms__links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px; }
   .track { padding:10px 0; gap:9px; }
   .track__visual { height:46px; gap:2px; }
+}
+
+.mobile-intro { display:none; }
+@media(max-width:760px){
+  .mixes__inner { gap:8px; }
+  .mixes__head { gap:5px; }
+  .mixes__head h2 { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .mixes__head .desktop-intro,.platforms__label,.platforms__links a span,.track__genre { display:none; }
+  .mobile-intro { display:block; margin:0; color:var(--muted); font-size:.95rem; line-height:1.45; }
+  .platforms { margin:2px 0 0; }
+  .platforms__links { display:flex; flex-wrap:nowrap; gap:12px; }
+  .platforms__links a { justify-content:center; width:44px; min-height:44px; }
+  .platforms__links a svg { width:21px; height:21px; }
+  .track { padding:5px 0; gap:8px; grid-template-columns:44px minmax(0,1fr) auto; }
+  .track__play { width:36px; height:36px; margin:4px; position:relative; }
+  .track__play::after { content:''; position:absolute; inset:-4px; }
+  .track__play svg { width:16px; height:16px; }
+  .track__info h3 { margin:0; font-size:.9rem; }
+  .track__duration { font-size:.72rem; }
+  .track__visual:not(.is-playing) { display:none; }
+  .track__visual { height:32px; }
+  .track__progress { gap:6px; }
+  .track__player { padding:0; }
 }
 </style>
