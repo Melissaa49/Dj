@@ -15,7 +15,7 @@ import { photos } from '~/data/site'
       <h2 id="cta-title" v-reveal="100" class="display title-lg">
         Créons ensemble une soirée<br>à votre image
       </h2>
-      <NuxtLink v-reveal="200" to="/contact" class="btn btn--solid">
+      <NuxtLink v-reveal="200" to="/reserver" class="btn btn--solid">
         Me contacter / Réserver
         <UiArrowIcon />
       </NuxtLink>
