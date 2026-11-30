@@ -2,6 +2,7 @@
 import { Disc3, Sun, Wine, ChevronDown } from 'lucide-vue-next'
 import { events, photos, steps } from '~/data/site'
 
+withDefaults(defineProps<{ showProcess?: boolean }>(), { showProcess: true })
 const icons = { disc: Disc3, sun: Sun, wine: Wine } as const
 const expanded = ref<Record<string, boolean>>({})
 </script>
@@ -48,7 +49,7 @@ const expanded = ref<Record<string, boolean>>({})
         </article>
       </div>
 
-      <div class="process">
+      <div v-if="showProcess" class="process">
         <div class="process__intro">
           <span v-reveal class="eyebrow">Votre expérience</span>
           <h3 v-reveal="100" class="display title-md">De notre premier échange<br>au dernier morceau</h3>
