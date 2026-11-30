@@ -15,7 +15,7 @@ useSeoMeta({
       <div class="container legal">
         <h2>Responsable du traitement</h2>
         <p>
-          [À COMPLÉTER : nom ou raison sociale], joignable à l'adresse
+          {{ site.legal.name }}, entrepreneur individuel, {{ site.legal.address }}, joignable à l'adresse
           <a :href="`mailto:${site.email}`">{{ site.email }}</a>.
         </p>
 
@@ -67,11 +67,11 @@ useSeoMeta({
 }
 
 .legal h2 {
-  margin: 48px 0 14px;
+  margin: 28px 0 10px;
   font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.8rem;
+  font-size: 1.3rem;
   color: var(--cream);
 }
 
