@@ -28,7 +28,7 @@ import { photos } from '~/data/site'
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding-block: clamp(110px, 14vw, 190px);
+  padding-block: clamp(44px, 6vw, 84px);
   text-align: center;
 }
 
@@ -65,6 +65,6 @@ import { photos } from '~/data/site'
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 18px;
 }
 </style>
