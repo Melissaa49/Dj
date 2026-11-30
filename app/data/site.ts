@@ -8,16 +8,17 @@ export const site = {
   // À COMPLÉTER : nom de domaine définitif
   url: 'https://www.djnino.fr',
   description:
-    'NINO ARANGIO, DJ et producteur de house music, actif depuis 1997 entre l’Italie et la France. Découvrez ses productions, ses mixes et son univers musical.',
-  tagline: 'DJ & producteur de house music — depuis 1997',
+    'NINO ARANGIO, DJ et producteur de musique house, afro et techno. Mariages, événements professionnels, clubs et soirées en France et en Sicile.',
+  tagline: 'DJ & producteur · House, afro & techno',
   signature: 'NINO ARANGIO',
   // À COMPLÉTER
   email: 'contact@djnino.fr',
   phone: '06 00 00 00 00',
   phoneHref: '+33600000000',
-  zone: 'Nantes, La Baule, Saint-Nazaire et région',
+  zone: 'France & Sicile',
   instagram: 'https://www.instagram.com/ninoarangiodj/',
-  soundcloud: 'https://www.mixcloud.com/ninoarangiodj/', // compatibilité avec les composants existants
+  soundcloud: 'https://soundcloud.com/nino-arangio',
+  spotify: 'https://open.spotify.com/search/nino%20arangio',
   mixcloud: 'https://www.mixcloud.com/ninoarangiodj/',
   youtube: 'https://www.youtube.com/channel/UCqk5V1Y7k4E2_K4wbETOt3Q',
   appleMusic: 'https://music.apple.com/us/album/renaissance-extended-single/1807298509'
@@ -46,29 +47,15 @@ export const navLinks = [
 
 export const promises = [
   'Sets sur-mesure, lus en direct',
-  'Clubs, rooftops & soirées privées',
-  'Italie & France depuis 1997'
+  'Mariages, événements professionnels & clubs',
+  'France & Sicile'
 ]
 
 export const events = [
-  {
-    icon: 'disc',
-    photo: 'club',
-    title: 'Clubs & nightlife',
-    text: 'Résidences, guest sets, soirées à thème : une énergie maîtrisée qui monte au bon moment et une piste qui ne désemplit pas jusqu’à la fermeture.'
-  },
-  {
-    icon: 'sun',
-    photo: 'ibiza',
-    title: 'House & sessions sunset',
-    text: 'Une sélection house pour accompagner les fins de journée, les lieux de réception et les soirées en plein air.'
-  },
-  {
-    icon: 'wine',
-    photo: 'private',
-    title: 'Soirées privées & événements',
-    text: 'Anniversaires, soirées d’entreprise, lancements, réceptions : une ambiance de club pensée pour vos invités, dans le lieu de votre choix.'
-  }
+  { icon: 'disc', photo: 'club', title: 'Clubs & discothèques', text: 'Des sets house, afro et techno adaptés à l’énergie du dancefloor.' },
+  { icon: 'wine', photo: 'private', title: 'Mariages', text: 'Une ambiance musicale pensée pour les mariés, leurs invités et les moments forts de la réception.' },
+  { icon: 'sun', photo: 'stage', title: 'Événements professionnels', text: 'Soirées d’entreprise, réceptions et événements professionnels en France et en Sicile.' },
+  { icon: 'disc', photo: 'ibiza', title: 'Bars & beach bars', text: 'Des sélections musicales chaleureuses, du début de soirée aux moments les plus festifs.' }
 ]
 
 export const steps = [
@@ -93,20 +80,21 @@ export const steps = [
 // Déposer les fichiers audio dans public/audio/ (mp3).
 // Si un fichier est absent, le lecteur affiche « Extrait bientôt disponible ».
 export const mixes = [
-  { title: 'Renaissance (Extended)', subtitle: 'House · 2025', duration: '', src: '', cover: '', url: site.appleMusic },
-  { title: 'Again (Extended Mix)', subtitle: 'House · 2025', duration: '', src: '', cover: '', url: site.youtube },
-  { title: 'Your Love (Extended)', subtitle: 'House · 2025', duration: '', src: '', cover: '', url: site.youtube },
-  { title: 'Read Your Mind', subtitle: 'House · 2025', duration: '', src: '', cover: '', url: site.youtube }
+  { title: 'Renaissance', subtitle: 'House', duration: '4:03', src: '/audio/renaissance.mp3', cover: '', url: site.appleMusic },
+  { title: 'Again (Extended Version)', subtitle: 'House', duration: '5:16', src: '/audio/again-extended-mix.mp3', cover: '', url: site.youtube },
+  { title: 'Your Love (Original Mix)', subtitle: 'House', duration: '2:29', src: '/audio/your-love-original-mix.mp3', cover: '', url: site.youtube },
+  { title: 'Read Your Mind (Extended)', subtitle: 'House', duration: '3:39', src: '/audio/read-your-mind-extended.mp3', cover: '', url: site.youtube },
+  { title: 'Remedy (Extended Instrumental)', subtitle: 'House', duration: '5:17', src: '/audio/remedy-extended-instrumental.mp3', cover: '', url: site.youtube }
 ]
 
 export const faq = [
   {
     q: 'Quels types de soirées faites-vous ?',
-    a: 'Clubs, bars, rooftops, beach clubs, soirées privées et événements d’entreprise. Chaque set est construit pour le lieu et le public.'
+    a: 'Mariages, événements professionnels, clubs, bars, discothèques et soirées privées. Chaque set est construit pour le lieu et le public.'
   },
   {
     q: 'Vous déplacez-vous en dehors de la France ?',
-    a: 'Les déplacements sont à convenir selon le lieu et la date de votre événement.'
+    a: 'Oui, je me produis en France et en Sicile, selon la date et le lieu de votre événement.'
   },
   {
     q: 'Combien de temps à l’avance faut-il réserver ?',
@@ -123,7 +111,8 @@ export const faq = [
 ]
 
 export const eventTypes = [
-  'Club / bar',
+  'Club / discothèque',
+  'Bar',
   'Beach club / rooftop',
   'Soirée privée',
   'Anniversaire',
