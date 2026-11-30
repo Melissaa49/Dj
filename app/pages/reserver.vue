@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Instagram, Mail, MapPin, Phone } from 'lucide-vue-next'
 import { eventTypes, site } from '~/data/site'
-import { availability, agendaEvents } from '~/data/agenda'
+import { eventsOnDate, bookingStatus } from '~/data/agenda'
 import { ChevronLeft, ChevronRight, CalendarDays } from 'lucide-vue-next'
 
 useSeoMeta({
@@ -28,12 +28,7 @@ const days = computed(()=>{
   const offset=(new Date(y,m,1).getDay()+6)%7
   return [...Array.from({length:offset},()=>null),...Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>dateKey(new Date(y,m,i+1)))]
 })
-const eventsOnDate = (date:string) => agendaEvents.filter(e=>date>=e.start.slice(0,10)&&(date===e.start.slice(0,10)||date<e.end.slice(0,10)||(date===e.end.slice(0,10)&&e.end.slice(11,16)>='06:00')))
-function dateStatus(date:string) {
-  if(date<today)return 'past'
-  if(eventsOnDate(date).length)return 'booked'
-  return availability[date] || 'unknown'
-}
+const dateStatus = (date:string) => bookingStatus(date,today)
 function changeMonth(delta:number){month.value=new Date(month.value.getFullYear(),month.value.getMonth()+delta,1)}
 const canPrevious=computed(()=>dateKey(month.value).slice(0,7)>today.slice(0,7))
 const dayLabel=(d:string)=>new Intl.DateTimeFormat('fr-FR',{dateStyle:'full'}).format(new Date(d+'T12:00:00'))
