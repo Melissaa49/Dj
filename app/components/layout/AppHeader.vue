@@ -16,6 +16,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  document.body.style.overflow = ''
 })
 
 watch(() => route.fullPath, () => {
@@ -26,13 +27,15 @@ watch(open, (value) => {
   if (import.meta.client) document.body.style.overflow = value ? 'hidden' : ''
 })
 
+const closeMenu = () => { open.value = false }
+
 const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash : route.path === to
 </script>
 
 <template>
-  <header class="header" :class="{ 'is-scrolled': scrolled || open }">
+  <header @keydown.esc="closeMenu" class="header" :class="{ 'is-scrolled': scrolled || open, 'is-open': open }">
     <div class="header__inner container">
-      <NuxtLink to="/" class="logo" aria-label="Accueil">
+      <NuxtLink to="/" class="logo" aria-label="Accueil" @click="closeMenu">
         <span class="logo__text">{{ site.name }}</span>
         <span class="logo__slash" aria-hidden="true" />
       </NuxtLink>
@@ -71,12 +74,14 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
             :key="link.to"
             :to="link.to"
             class="menu__link display"
+            :aria-current="isActive(link.to) ? 'page' : undefined"
+            @click="closeMenu"
             :style="{ '--i': i }"
           >
             {{ link.label }}
           </NuxtLink>
         </nav>
-        <NuxtLink to="/contact" class="btn btn--solid">
+        <NuxtLink to="/contact" class="btn btn--solid menu__cta" @click="closeMenu">
           Réserver votre date
           <UiArrowIcon />
         </NuxtLink>
@@ -209,29 +214,58 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
   transform: translateY(-11px) rotate(-45deg);
 }
 
+.header.is-open {
+  background: #0d0b09;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
 .menu {
   position: fixed;
   inset: 88px 0 0;
-  background: var(--bg);
+  background: #0d0b09;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 48px;
-  padding: 40px var(--gutter) 60px;
+  justify-content: flex-start;
+  gap: 28px;
+  padding: 32px var(--gutter) max(32px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .menu__nav {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
 }
 
 .menu__link {
-  font-size: clamp(2.2rem, 9vw, 3rem);
+  font-size: clamp(1.65rem, 6vw, 2.1rem);
+  line-height: 1.25;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
   opacity: 0;
-  transform: translateY(16px);
-  animation: menu-in 0.7s var(--ease) forwards;
-  animation-delay: calc(var(--i) * 70ms + 100ms);
+  transform: translateY(8px);
+  animation: menu-in 0.45s var(--ease) forwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+.menu__link[aria-current='page'] {
+  color: var(--gold-light);
+}
+
+.menu__cta {
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__link { animation: none; opacity: 1; transform: none; }
+  .menu-enter-active, .menu-leave-active { transition: none; }
 }
 
 @keyframes menu-in {
@@ -267,6 +301,8 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 
   .menu {
     inset: 76px 0 0;
+    height: calc(100dvh - 76px);
+    box-sizing: border-box;
   }
 }
 </style>
