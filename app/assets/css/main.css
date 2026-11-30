@@ -1,30 +1,30 @@
 /* ─────────────────────────────────────────────
    DJ Nino — Design system
-   Noir profond, or champagne, crème.
+   Noir, blanc et doré #DBB87E.
    ───────────────────────────────────────────── */
 
 :root {
-  /* Palette premium : noir, marron, beige */
-  --black: #151515;
+  /* Palette premium : noir, blanc et doré */
+  --black: #000000;
   --espresso: #1e1e1e;
   --chocolate: #252525;
   --brown: #444444;
   --mocha: #665c50;
-  --caramel: #b9a78f;
-  --beige: #d8c7af;
-  --sand: #f5f0e8;
+  --caramel: #dbb87e;
+  --beige: #dbb87e;
+  --sand: #ffffff;
   --ivory: #ffffff;
 
   /* Rôles (les sections claires les redéfinissent, voir .theme-light) */
   --bg: var(--black);
   --bg-2: var(--espresso);
   --surface: var(--chocolate);
-  --line: rgba(217, 198, 173, 0.26);
-  --line-soft: rgba(217, 198, 173, 0.1);
-  --gold: #d8c7af;
+  --line: rgba(219, 184, 126, 0.26);
+  --line-soft: rgba(219, 184, 126, 0.1);
+  --gold: #dbb87e;
   --gold-light: #ffffff;
   --cream: #ffffff;
-  --text: #f5f0e8;
+  --text: #ffffff;
   --muted: #c7c1b8;
 
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -36,22 +36,22 @@
   --section: clamp(80px, 11vw, 150px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Toutes les photos passent dans les tons chocolat / beige */
+  /* Photographies en noir et blanc */
   --photo-filter: grayscale(1) sepia(0) contrast(1.05) brightness(0.88);
   --photo-filter-hover: grayscale(1) sepia(0) contrast(1.05) brightness(0.98);
 }
 
-/* Section claire : sable / beige avec textes marron */
+/* Section blanche : texte noir et accents accessibles */
 .theme-light {
   --bg: var(--ivory);
   --bg-2: var(--sand);
   --surface: #ffffff;
   --line: rgba(74, 52, 38, 0.3);
   --line-soft: rgba(74, 52, 38, 0.14);
-  --gold: var(--mocha);
+  --gold: #705322; /* Variante accessible pour le texte sur fond blanc */;
   --gold-light: var(--brown);
   --cream: var(--chocolate);
-  --text: #151515;
+  --text: #000000;
   --muted: #595959;
   background: var(--ivory);
   color: var(--text);
@@ -61,12 +61,12 @@
   filter: none;
 }
 
-/* Section chocolat */
+/* Section noire */
 .theme-brown {
   --bg-2: var(--chocolate);
   --surface: #292929;
   background:
-    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(217, 198, 173, 0.07), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 0%, rgba(219, 184, 126, 0.07), transparent 70%),
     var(--chocolate);
 }
 
@@ -371,3 +371,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Accent de marque sur fond blanc, réservé aux éléments décoratifs. */
+.theme-light .rule { background: #dbb87e; }
