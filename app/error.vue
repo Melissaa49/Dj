@@ -8,6 +8,9 @@ useSeoMeta({
   robots: 'noindex'
 })
 
+const isDev = import.meta.dev
+if (import.meta.client) console.error('[erreur]', props.error)
+
 const handleClear = () => clearError({ redirect: '/' })
 </script>
 
@@ -20,6 +23,7 @@ const handleClear = () => clearError({ redirect: '/' })
     <p class="lead">
       {{ error.statusCode === 404 ? 'La page demandée n’existe pas ou a été déplacée.' : 'Réessayez dans un instant.' }}
     </p>
+    <pre v-if="isDev && error.statusCode !== 404" class="error__debug">{{ error.message }}{{ error.stack ? '\n\n' + error.stack : '' }}</pre>
     <button class="btn" type="button" @click="handleClear">
       Retour à l'accueil
       <UiArrowIcon />
@@ -42,5 +46,20 @@ const handleClear = () => clearError({ redirect: '/' })
 
 .error .lead {
   margin: 0;
+}
+
+.error__debug {
+  max-width: min(900px, 100%);
+  max-height: 40vh;
+  overflow: auto;
+  margin: 0;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #f0c2b4;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(240, 194, 180, 0.3);
 }
 </style>

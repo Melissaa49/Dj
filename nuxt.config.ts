@@ -59,9 +59,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0d0b09' },
         { property: 'og:image', content: `${site.url}/og-image.jpg` },
         { property: 'og:image:width', content: '1200' },
-        { property: 'og:image:height', content: '630' },
-        { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:image', content: `${site.url}/og-image.jpg` }
+        { property: 'og:image:height', content: '630' }
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

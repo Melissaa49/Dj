@@ -23,7 +23,8 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   nuxtApp.vueApp.directive<HTMLElement, number | undefined>('reveal', {
     getSSRProps() {
-      return { class: 'reveal' }
+      // data-allow-mismatch : la classe est posée côté serveur puis gérée côté client, sans alerte d'hydratation
+      return { class: 'reveal', 'data-allow-mismatch': 'class' }
     },
     mounted(el, binding) {
       el.classList.add('reveal')
