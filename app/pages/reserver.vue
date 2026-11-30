@@ -28,9 +28,10 @@ const days = computed(()=>{
   const offset=(new Date(y,m,1).getDay()+6)%7
   return [...Array.from({length:offset},()=>null),...Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>dateKey(new Date(y,m,i+1)))]
 })
+const eventsOnDate = (date:string) => agendaEvents.filter(e=>date>=e.start.slice(0,10)&&(date===e.start.slice(0,10)||date<e.end.slice(0,10)||(date===e.end.slice(0,10)&&e.end.slice(11,16)>='06:00')))
 function dateStatus(date:string) {
   if(date<today)return 'past'
-  if(agendaEvents.some(e=>date>=e.start.slice(0,10)&&(date===e.start.slice(0,10)||date<e.end.slice(0,10)||(date===e.end.slice(0,10)&&e.end.slice(11,16)>='06:00'))))return 'booked'
+  if(eventsOnDate(date).length)return 'booked'
   return availability[date] || 'unknown'
 }
 function changeMonth(delta:number){month.value=new Date(month.value.getFullYear(),month.value.getMonth()+delta,1)}
@@ -52,6 +53,14 @@ const form = reactive({
   website: '' // anti-spam (champ caché)
 })
 
+const eventDay = ref('')
+const dayEvents = computed(()=>eventsOnDate(eventDay.value))
+function selectDay(date:string){
+  const state=dateStatus(date)
+  if(state==='booked'){eventDay.value=date;return}
+  if(['past','unavailable','pending'].includes(state))return
+  eventDay.value='';form.date=date
+}
 watch(initialType, value => { if (value) form.eventType = value })
 
 const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -92,11 +101,18 @@ const submit = async () => {
               <span v-for="d in ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']" :key="d" class="weekday">{{ d }}</span>
               <template v-for="(d,i) in days" :key="d || 'blank'+i">
                 <span v-if="!d" aria-hidden="true"/>
-                <button v-else type="button" :class="[dateStatus(d),{selected:form.date===d}]" :disabled="['past','unavailable','pending','booked'].includes(dateStatus(d))" :aria-label="dayLabel(d)+' — '+statusLabel(d)" :aria-pressed="form.date===d" @click="form.date=d">{{ Number(d.slice(-2)) }}<span v-if="dateStatus(d)==='booked'" class="booked-dot" aria-hidden="true"/></button>
+                <button v-else type="button" :class="[dateStatus(d),{selected:form.date===d}]" :disabled="['past','unavailable','pending'].includes(dateStatus(d))" :aria-label="dayLabel(d)+' — '+statusLabel(d)+(dateStatus(d)==='booked'?' — Voir les événements':'')" :aria-pressed="form.date===d || eventDay===d" @click="selectDay(d)">{{ Number(d.slice(-2)) }}<span v-if="dateStatus(d)==='booked'" class="booked-dot" aria-hidden="true"/></button>
               </template>
             </div>
+            <section v-if="eventDay" class="calendar-events" aria-label="Événements de la date sélectionnée">
+              <div class="calendar-events__head"><strong>{{ dayLabel(eventDay) }}</strong><button type="button" aria-label="Fermer les événements" @click="eventDay=''">×</button></div>
+              <article v-for="e in dayEvents" :key="e.id" class="calendar-event">
+                <UiPhoto v-if="e.image && e.visibility==='public'" :src="e.image" alt="" :widths="[160,320]" sizes="72px" class="calendar-event__image"/>
+                <div><strong>{{ e.visibility==='private'?'Événement privé':e.title }}</strong><small>{{ e.visibility==='public'?e.city:'Date réservée' }}</small><NuxtLink v-if="e.visibility==='public'" :to="{path:'/agenda',query:{event:e.id}}">Voir les détails <ChevronRight :size="14" aria-hidden="true"/></NuxtLink></div>
+              </article>
+            </section>
             <div class="calendar__legend"><span><i class="available"/>Disponible</span><span><i class="booked"/>Événement programmé</span><span><i class="unavailable"/>Non disponible</span><span><i class="pending"/>En attente</span><span><i class="unknown"/>À confirmer</span></div>
-            <p class="calendar__note"><CalendarDays :size="17"/> Les dates non renseignées sont à confirmer. Une demande ne constitue pas une réservation définitive.</p>
+            <p class="calendar__note"><CalendarDays :size="17"/> Cliquez sur une date dorée pour découvrir ses événements. Les dates non renseignées sont à confirmer. Une demande ne constitue pas une réservation définitive.</p>
             <NuxtLink to="/agenda" class="calendar__back">Voir les prochaines dates →</NuxtLink>
           </div>
         </aside>
@@ -365,8 +381,18 @@ a.contact__line:hover {
 .contact{padding-block:clamp(24px,4vw,48px)}.contact__inner{gap:clamp(20px,3vw,40px)}.calendar,.contact__form-wrap{background:#0b0b0b;padding:clamp(16px,2.5vw,28px)}.calendar{gap:12px}.calendar h2,.form__intro h2{font-size:1.35rem;font-weight:500}.calendar__grid button{aspect-ratio:auto;min-height:40px}.form{gap:22px}.form__grid{gap:20px 24px}.field label{letter-spacing:.08em}.form__submit{min-height:44px;padding:10px 16px}.calendar__note{font-size:.75rem}@media(max-width:420px){.calendar{padding:12px}.calendar__grid button{min-height:36px}}
 
 .calendar__grid button.booked,.calendar__legend i.booked{background:#dbb87e;color:#000;border:1px solid #dbb87e}
-.calendar__grid button.booked:disabled{opacity:1;position:relative;font-weight:600}
+.calendar__grid button.booked{opacity:1;position:relative;font-weight:600}
 .booked-dot{display:block;width:4px;height:4px;border-radius:50%;background:#000;position:absolute;bottom:4px;left:calc(50% - 2px)}
 .calendar__grid button.available,.calendar__legend i.available{background:#20392e;border:1px solid #739a83;color:#fff}
 .calendar__grid button.selected{outline:2px solid #dbb87e;outline-offset:1px;background:#dbb87e;color:#000}
+
+.calendar__grid button.booked:hover,.calendar__grid button.booked[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
+.calendar-events{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.calendar-events__head{display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+.calendar-events__head button{min-width:44px;min-height:44px;border:0;background:none;color:var(--gold);font-size:1.3rem}
+.calendar-event{display:flex;align-items:center;gap:12px;padding:8px 0}
+.calendar-event__image{width:72px;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1)}
+.calendar-event>div{display:grid;gap:3px;min-width:0;font-size:.85rem}
+.calendar-event small{color:var(--muted)}
+.calendar-event a{display:inline-flex;align-items:center;gap:4px;color:var(--gold);min-height:32px}
 </style>
