@@ -7,13 +7,23 @@ useSeoMeta({
   description: `Réservez ${site.name} pour votre club, votre soirée ou votre événement privé : indiquez votre date, votre lieu et vos envies, je vous réponds rapidement.`
 })
 
+const route = useRoute()
+const initialType = computed(() => {
+  switch (route.query.prestation) {
+    case 'etablissement': return 'Club / discothèque'
+    case 'professionnel': return "Événement d'entreprise"
+    case 'prive': return 'Soirée privée'
+    default: return eventTypes[0]
+  }
+})
+
 const today = new Date().toISOString().slice(0, 10)
 
 const form = reactive({
   name: '',
   email: '',
   phone: '',
-  eventType: eventTypes[0],
+  eventType: initialType.value,
   date: '',
   place: '',
   guests: '',
@@ -21,6 +31,8 @@ const form = reactive({
   consent: false,
   website: '' // anti-spam (champ caché)
 })
+
+watch(initialType, value => { if (value) form.eventType = value })
 
 const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
 const errorMessage = ref('')
@@ -65,7 +77,7 @@ const submit = async () => {
           </div>
         </aside>
 
-        <div class="contact__form-wrap">
+        <div id="reservation" class="contact__form-wrap">
           <div v-if="status === 'sent'" class="contact__success" role="status">
             <span class="eyebrow">Demande envoyée</span>
             <h2 class="display title-md">Merci, votre message est bien arrivé.</h2>
