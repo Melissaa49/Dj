@@ -4,13 +4,13 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: 'Nino Arangio',
+  name: 'NINO ARANGIO',
   // À COMPLÉTER : nom de domaine définitif
   url: 'https://www.djnino.fr',
   description:
-    'Nino Arangio, DJ et producteur de house music, actif depuis 1997 entre l’Italie et la France. Découvrez ses productions, ses mixes et son univers musical.',
+    'NINO ARANGIO, DJ et producteur de house music, actif depuis 1997 entre l’Italie et la France. Découvrez ses productions, ses mixes et son univers musical.',
   tagline: 'DJ & producteur de house music — depuis 1997',
-  signature: 'Nino',
+  signature: 'NINO ARANGIO',
   // À COMPLÉTER
   email: 'contact@djnino.fr',
   phone: '06 00 00 00 00',
