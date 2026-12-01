@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { photos } from '~/data/site'
-import { publicExperiences, experienceCategories, type ExperienceCategory } from '~/data/experiences'
+import { experienceCategories, type ExperienceCategory } from '~/data/experiences'
 import { ArrowUpRight, ArrowDown } from 'lucide-vue-next'
 useSeoMeta({title:'Expériences — Journal événementiel',description:'Retrouvez les événements, collaborations et reportages musicaux de NINO ARANGIO.'})
+const {data:studio}=await useStudioContent()
+const publicExperiences=computed(()=>[...(studio.value?.stories||[])].sort((a,b)=>b.date.localeCompare(a.date)))
 const category=ref<ExperienceCategory|'all'>('all')
 const filters=[{id:'all' as const,label:'Tous'},...Object.entries(experienceCategories).map(([id,label])=>({id:id as ExperienceCategory,label}))]
-const featured=computed(()=>category.value==='all'?publicExperiences.find(e=>e.featured&&e.status==='reportage'):undefined)
-const visible=computed(()=>publicExperiences.filter(e=>(category.value==='all'||e.category===category.value)&&e.slug!==featured.value?.slug))
+const featured=computed(()=>category.value==='all'?publicExperiences.value.find(e=>e.featured&&e.status==='reportage'):undefined)
+const visible=computed(()=>publicExperiences.value.filter(e=>(category.value==='all'||e.category===category.value)&&e.slug!==featured.value?.slug))
 </script>
 <template>
 <div class="journal-page">

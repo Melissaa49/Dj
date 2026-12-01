@@ -9,6 +9,7 @@ useSeoMeta({
   description: `Réservez ${site.name} pour votre club, votre soirée ou votre événement privé : indiquez votre date, votre lieu et vos envies, je vous réponds rapidement.`
 })
 
+const {data:studio}=await useStudioContent()
 const route = useRoute()
 const initialType = computed(() => {
   switch (route.query.prestation) {
@@ -28,7 +29,7 @@ const days = computed(()=>{
   const offset=(new Date(y,m,1).getDay()+6)%7
   return [...Array.from({length:offset},()=>null),...Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>dateKey(new Date(y,m,i+1)))]
 })
-const dateStatus = (date:string) => bookingStatus(date,today)
+const dateStatus = (date:string) => bookingStatus(date,today,studio.value?.events,studio.value?.dates)
 function changeMonth(delta:number){month.value=new Date(month.value.getFullYear(),month.value.getMonth()+delta,1)}
 const canPrevious=computed(()=>dateKey(month.value).slice(0,7)>today.slice(0,7))
 const dayLabel=(d:string)=>new Intl.DateTimeFormat('fr-FR',{dateStyle:'full'}).format(new Date(d+'T12:00:00'))
@@ -49,7 +50,7 @@ const form = reactive({
 })
 
 const eventDay = ref('')
-const dayEvents = computed(()=>eventsOnDate(eventDay.value))
+const dayEvents = computed(()=>eventsOnDate(eventDay.value,studio.value?.events))
 function selectDay(date:string){
   const state=dateStatus(date)
   if(state==='booked'){eventDay.value=date;return}

@@ -1,0 +1,1 @@
+export default defineEventHandler(async event=>{requireAdmin(event);const data=validateStudio(await readBody(event));await saveStudio(data);return {ok:true}})

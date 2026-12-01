@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { CalendarDays, ChevronRight, X, MapPin, Clock, Navigation, Share2, Copy, MessageCircle, Mail, ExternalLink } from 'lucide-vue-next'
-import { agendaEvents, type AgendaEvent } from '~/data/agenda'
+import type { AgendaEvent } from '~/data/agenda'
+const {data:studio}=await useStudioContent()
+const agendaEvents=computed(()=>studio.value?.events||[])
 useSeoMeta({ title: 'Agenda & Booking', description: 'Retrouvez les prochaines dates de NINO ARANGIO et réservez un DJ set.' })
 const route = useRoute()
 const requestUrl = useRequestURL()
-const sharedEvent = computed(() => agendaEvents.find(e => e.id === route.query.event && e.visibility === 'public'))
+const sharedEvent = computed(() => agendaEvents.value.find(e => e.id === route.query.event && e.visibility === 'public'))
 const eventUrl = (e: AgendaEvent) => new URL('/agenda?event='+encodeURIComponent(e.id), requestUrl.origin).href
 const eventImage = (e: AgendaEvent) => e.image ? new URL(e.image, requestUrl.origin).href + (e.image.includes('?')?'&':'?') + 'w=1200&h=630&fit=crop&auto=format&q=85' : new URL('/og-image.jpg',requestUrl.origin).href
 const shareDialog = ref<HTMLDialogElement|null>(null)
 const shareTrigger = ref<HTMLButtonElement|null>(null)
 const shareItem = ref<AgendaEvent|null>(null)
 const shareFeedback = ref('')
-const upcoming = computed(() => agendaEvents.filter(e => Date.parse(e.end) >= Date.now()).sort((a,b) => Date.parse(a.start)-Date.parse(b.start)))
+const upcoming = computed(() => agendaEvents.value.filter(e => Date.parse(e.end) >= Date.now()).sort((a,b) => Date.parse(a.start)-Date.parse(b.start)))
 const selected = ref<AgendaEvent | null>(null)
 const panel = ref<HTMLElement | null>(null)
 const lastButton = ref<HTMLElement | null>(null)
