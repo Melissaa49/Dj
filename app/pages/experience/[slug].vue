@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ArrowLeft, ArrowUpRight } from 'lucide-vue-next'
-import { publicExperiences, experienceCategories } from '~/data/experiences'
+import { experienceCategories } from '~/data/experiences'
+const {data:studio}=await useStudioContent()
+const publicExperiences=computed(()=>[...(studio.value?.stories||[])].sort((a,b)=>b.date.localeCompare(a.date)))
 const route=useRoute()
-const item=computed(()=>publicExperiences.find(e=>e.slug===route.params.slug))
+const item=computed(()=>publicExperiences.value.find(e=>e.slug===route.params.slug))
 if(!item.value) throw createError({statusCode:404,statusMessage:'Expérience introuvable'})
-const related=computed(()=>publicExperiences.filter(e=>e.slug!==item.value?.slug).slice(0,2))
+const related=computed(()=>publicExperiences.value.filter(e=>e.slug!==item.value?.slug).slice(0,2))
 useSeoMeta({title:()=>item.value?.seoTitle||item.value?.title,description:()=>item.value?.seoDescription||item.value?.excerpt,ogTitle:()=>item.value?.title,ogDescription:()=>item.value?.excerpt,ogImage:()=>item.value?.cover,ogType:'article'})
 </script>
 <template>
