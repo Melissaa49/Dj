@@ -1,1 +1,1 @@
-export default defineEventHandler(async event=>{requireAdmin(event);setHeader(event,'cache-control','no-store');return await readStudio()})
+export default defineEventHandler(async event=>{requireAdmin(event);setHeader(event,'cache-control','no-store');const {data,revision}=await readStudioSnapshot();return {...data,revision}})

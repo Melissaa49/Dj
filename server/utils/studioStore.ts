@@ -3,11 +3,17 @@ import { experiences, type Experience } from '../../app/data/experiences'
 const FILE = 'content/studio.json'
 type Dates = Record<string, 'available'|'unavailable'|'pending'>
 export type StudioData = { events: AgendaEvent[]; stories: Experience[]; dates: Dates }
+export async function readStudioSnapshot(): Promise<{data:StudioData;revision:string}> {
+  const snapshot = await readVersionedRepoFile(FILE,true)
+  if (!snapshot.data) return {data:{events:agendaEvents,stories:experiences,dates:availability},revision:snapshot.revision}
+  try {
+    const data=JSON.parse(snapshot.data.toString('utf8'))
+    if (!data || !Array.isArray(data.events) || !Array.isArray(data.stories) || !data.dates || typeof data.dates!=='object' || Array.isArray(data.dates)) throw Error('Invalid content')
+    return {data,revision:snapshot.revision}
+  } catch { throw createError({statusCode:503,statusMessage:'Contenu enregistré illisible : publication bloquée.'}) }
+}
 export async function readStudio(): Promise<StudioData> {
-  const raw = await readRepoFile(FILE)
-  if (raw) return JSON.parse(raw.toString('utf8')) as StudioData
-  const bundled = await useStorage('assets:content').getItem<StudioData>('studio.json')
-  return bundled || { events: agendaEvents, stories: experiences, dates: availability }
+  return (await readStudioSnapshot()).data
 }
 const text = (v: unknown, max=2000) => typeof v === 'string' ? v.slice(0,max) : ''
 const url = (v: unknown) => { const s=text(v,2000); return /^https?:\/\//i.test(s)||/^\/(?!\/)/.test(s) ? s : '' }
@@ -28,10 +34,9 @@ export function validateStudio(input: any): StudioData {
   for(const [k,v] of Object.entries(input.dates)) {if(!dateKey(k)||!['available','unavailable','pending'].includes(String(v))) return bad();dates[k]=v as Dates[string]}
   return {events,stories,dates}
 }
-export async function saveStudio(data: StudioData) {
-  if (!githubEnabled() && !import.meta.dev) throw createError({statusCode:503,statusMessage:'Stockage GitHub non configuré'})
-  await writeRepoFile(FILE,Buffer.from(JSON.stringify(data,null,2)+'\n'),'studio : publication des événements et expériences')
+export async function saveStudio(data: StudioData, revision: unknown) {
+  return await writeVersionedRepoFile(FILE,Buffer.from(JSON.stringify(data,null,2)+'\n'),'studio : publication des événements et expériences',revision,true)
 }
 export function publicStudio(data: StudioData): StudioData {
-  return {events:data.events.filter(e=>!e.preview).map(e=>e.visibility==='private'?{id:e.id,title:'Événement privé',start:e.start,end:e.end,visibility:e.visibility,city:''}:e),stories:data.stories.filter(s=>s.status!=='draft'),dates:data.dates}
+  return {events:data.events.map(e=>e.visibility==='private'?{id:e.id,title:'Événement privé',start:e.start,end:e.end,visibility:e.visibility,city:''}:e),stories:data.stories.filter(s=>s.status!=='draft'),dates:data.dates}
 }
