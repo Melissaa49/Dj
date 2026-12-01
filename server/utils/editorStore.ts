@@ -1,7 +1,7 @@
 // Stockage de l'éditeur visuel, sans base de données :
 // - avec NUXT_GITHUB_TOKEN + NUXT_GITHUB_REPO : lecture/écriture dans le dépôt GitHub (commit)
 // - sinon (développement) : lecture/écriture des fichiers locaux
-import { createHmac, timingSafeEqual } from 'node:crypto'
+import { createHmac, timingSafeEqual, createHash } from 'node:crypto'
 import { promises as fs } from 'node:fs'
 import { dirname, join } from 'node:path'
 import type { H3Event } from 'h3'
@@ -23,7 +23,7 @@ const headers = (token: string, raw = false) => ({
 })
 const apiUrl = (repo: string, path: string) => `https://api.github.com/repos/${repo}/contents/${path}`
 
-async function ghMeta(path: string): Promise<{ sha: string; content?: string } | null> {
+async function ghMeta(path: string): Promise<{ sha: string; content?: string; encoding?: string } | null> {
   const g = gh()!
   try {
     return await $fetch(apiUrl(g.repo, path), { headers: headers(g.token), query: { ref: g.branch } })
@@ -44,6 +44,63 @@ export async function readRepoFile(path: string): Promise<Buffer | null> {
   } catch {
     return null
   }
+}
+
+// Strict reads are used for all edit sessions. A failed remote read is never a new document.
+const revisionOf = (data: Buffer) => createHash('sha256').update(data).digest('hex')
+export async function readVersionedRepoFile(path: string, allowMissing = false): Promise<{ data: Buffer | null; revision: string }> {
+  try {
+    if (gh()) {
+      const current = await ghMeta(path)
+      if (!current) {
+        // GitHub also returns 404 for inaccessible private repositories.
+        if (!allowMissing || !await ghMeta('content/site-edits.json')) throw Error('Remote file inaccessible')
+        return { data: null, revision: 'missing' }
+      }
+      if (current.encoding !== 'base64' || typeof current.content !== 'string' || !current.sha) throw Error('Invalid remote response')
+      return { data: Buffer.from(current.content, 'base64'), revision: current.sha }
+    }
+    if (!import.meta.dev) throw Error('GitHub not configured')
+    try {
+      const data = await fs.readFile(join(process.cwd(), path))
+      return { data, revision: revisionOf(data) }
+    } catch (e: any) {
+      if (allowMissing && e?.code === 'ENOENT') return { data: null, revision: 'missing' }
+      throw e
+    }
+  } catch {
+    throw createError({ statusCode: 503, statusMessage: 'Stockage indisponible : aucune modification enregistrée. Réessayez.' })
+  }
+}
+const conflict = () => createError({statusCode:409,statusMessage:'Une autre version existe. Vos modifications ne sont pas publiées. Rechargez les données avant de recommencer.'})
+export async function writeVersionedRepoFile(path: string, data: Buffer, message: string, revision: unknown, allowMissing = false): Promise<string> {
+  if (typeof revision !== 'string' || !/^(missing|[a-f0-9]{40}|[a-f0-9]{64})$/.test(revision)) throw createError({statusCode:400,statusMessage:'Version manquante : rechargez les données.'})
+  const current = await readVersionedRepoFile(path, allowMissing)
+  if (current.revision !== revision) throw conflict()
+  const g = gh()
+  if (g) {
+    try {
+      // Use exactly the revision the client read, not a newly fetched SHA.
+      const result = await $fetch<{content:{sha:string}}>(apiUrl(g.repo,path), {
+        method:'PUT', headers:headers(g.token), retry:0,
+        body:{message,content:data.toString('base64'),branch:g.branch,...(revision==='missing'?{}:{sha:revision})}
+      })
+      return result.content.sha
+    } catch (e:any) {
+      if ([409,422].includes(e?.response?.status)) throw conflict()
+      throw createError({statusCode:503,statusMessage:'Publication impossible : vérifiez la version avant de réessayer.'})
+    }
+  }
+  // Development only: an exclusive lock prevents concurrent local writes.
+  const full = join(process.cwd(),path)
+  await fs.mkdir(dirname(full),{recursive:true})
+  const lock = await fs.open(full+'.lock','wx').catch(()=>{throw conflict()})
+  try {
+    if ((await readVersionedRepoFile(path,allowMissing)).revision !== revision) throw conflict()
+    await fs.writeFile(full+'.tmp',data)
+    await fs.rename(full+'.tmp',full)
+    return revisionOf(data)
+  } finally { await lock.close(); await fs.unlink(full+'.lock') }
 }
 
 export async function writeRepoFile(path: string, data: Buffer, message: string) {
@@ -79,9 +136,18 @@ export async function readEdits(fresh = false) {
   return data
 }
 
-export async function writeEdits(data: any) {
-  await writeRepoFile(EDITS_FILE, Buffer.from(JSON.stringify(data, null, 2) + '\n'), 'contenu : mise à jour depuis l’éditeur visuel')
+export async function readEditableEdits() {
+  const snapshot = await readVersionedRepoFile(EDITS_FILE)
+  try {
+    const data = JSON.parse(snapshot.data!.toString('utf8'))
+    if (!data || !data.pages || !data.theme) throw Error('Invalid content')
+    return { data, revision: snapshot.revision }
+  } catch { throw createError({statusCode:503,statusMessage:'Contenu enregistré illisible : publication bloquée.'}) }
+}
+export async function writeEdits(data: any, revision: unknown) {
+  const next = await writeVersionedRepoFile(EDITS_FILE, Buffer.from(JSON.stringify(data, null, 2) + '\n'), 'contenu : mise à jour depuis l’éditeur visuel', revision)
   cache = { at: Date.now(), data }
+  return next
 }
 
 // ── Nettoyage de sécurité ──
