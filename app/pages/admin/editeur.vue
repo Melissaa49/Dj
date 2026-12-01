@@ -23,6 +23,7 @@ async function login() {
   }
 }
 async function logout() {
+  if (dirty.value && !confirm('Des modifications ne sont pas publiées. Quitter ?')) return
   await $fetch('/api/admin/logout', { method: 'POST' })
   auth.value = { authed: false, github: false }
 }
@@ -101,8 +102,10 @@ async function save() {
     prune(d)
     const r = await $fetch<{ github: boolean; revision:string }>('/api/admin/save', { method: 'POST', body: { data: d, revision: revision.value } })
     revision.value = r.revision
-    dirty.value = false
-    status.value = r.github ? 'Publié ✓ — visible sur le site d’ici quelques secondes' : 'Enregistré en local ✓'
+    const current = clone(data.value)
+    prune(current)
+    dirty.value = JSON.stringify(current) !== JSON.stringify(d)
+    status.value = dirty.value ? 'Version publiée ; de nouvelles modifications restent à publier.' : r.github ? 'Publié ✓ — visible sur le site d’ici quelques secondes' : 'Enregistré en local ✓'
   } catch (e: any) {
     status.value = 'Erreur : ' + (e?.data?.statusMessage || 'publication impossible')
   } finally {
