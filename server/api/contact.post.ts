@@ -61,7 +61,7 @@ export default defineEventHandler(async (event) => {
   }
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
   const studio=await readStudio()
-  if (['past','booked','unavailable','pending'].includes(bookingStatus(data.date,today,studio.events.filter(e=>!e.preview),studio.dates))) {
+  if (['past','booked','unavailable','pending'].includes(bookingStatus(data.date,today,studio.events,studio.dates))) {
     throw createError({statusCode:409,message:'Cette date n’est pas réservable. Veuillez choisir une autre date.'})
   }
   const config = useRuntimeConfig(event)
