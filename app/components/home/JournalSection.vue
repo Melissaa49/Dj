@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { publicExperiences } from '~/data/experiences'
-const latest=publicExperiences.slice(0,3)
+const {data:studio}=await useStudioContent()
+const latest=computed(()=>[...(studio.value?.stories||[])].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3))
 </script>
 <template>
 <section v-if="latest.length" class="section journal theme-light"><div class="container"><header><div><span class="eyebrow journal-label">Dernières expériences</span><h2 class="display title-lg">Sur la route, en musique</h2></div><NuxtLink to="/experience" class="journal-link">Voir toutes les expériences <UiArrowIcon/></NuxtLink></header><div class="journal-grid"><JournalExperienceCard v-for="item in latest" :key="item.slug" :item="item"/></div></div></section>
