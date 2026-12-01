@@ -17,13 +17,13 @@ export const agendaEvents: AgendaEvent[] = [
 ]
 export const availability: Record<string, 'available' | 'unavailable' | 'pending'> = {}
 
-export function eventsOnDate(date: string) {
-  return agendaEvents.filter(e => date >= e.start.slice(0,10) &&
+export function eventsOnDate(date: string, events = agendaEvents) {
+  return events.filter(e => date >= e.start.slice(0,10) &&
     (date === e.start.slice(0,10) || date < e.end.slice(0,10) ||
     (date === e.end.slice(0,10) && e.end.slice(11,16) >= '06:00')))
 }
-export function bookingStatus(date: string, today: string) {
+export function bookingStatus(date: string, today: string, events = agendaEvents, dates = availability) {
   if (date < today) return 'past'
-  if (eventsOnDate(date).length) return 'booked'
-  return availability[date] || 'unknown'
+  if (eventsOnDate(date, events).length) return 'booked'
+  return dates[date] || 'unknown'
 }
