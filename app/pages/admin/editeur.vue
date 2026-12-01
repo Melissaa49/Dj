@@ -31,12 +31,20 @@ async function logout() {
 const data = ref<SiteEdits>(emptyEdits())
 const history = ref<string[]>([])
 const dirty = ref(false)
+const revision = ref('')
+const loaded = ref(false)
 const saving = ref(false)
 const status = ref('')
 let lastKey = '', lastAt = 0
 
 async function load() {
-  const d = await $fetch<SiteEdits>('/api/content', { query: { fresh: '1' } }).catch(() => emptyEdits())
+  loaded.value = false
+  let snapshot: {data:SiteEdits;revision:string}
+  try { snapshot = await $fetch('/api/admin/edits') }
+  catch { status.value = 'Stockage indisponible : rechargez la page avant de modifier.'; return }
+  const d = snapshot.data
+  revision.value = snapshot.revision
+  loaded.value = true
   data.value = { ...emptyEdits(), ...d, theme: { ...(d?.theme || {}) }, pages: { ...(d?.pages || {}) } }
   history.value = []
   dirty.value = false
@@ -46,6 +54,7 @@ async function load() {
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v))
 
 function commit(mut: (d: SiteEdits) => void, key = '') {
+  if (!loaded.value) return
   const now = Date.now()
   if (!key || key !== lastKey || now - lastAt > 900) {
     history.value.push(JSON.stringify(data.value))
@@ -84,12 +93,14 @@ function prune(d: SiteEdits) {
 }
 
 async function save() {
+  if (!loaded.value || saving.value) return
   saving.value = true
   status.value = 'Publication…'
   try {
     const d = clone(data.value)
     prune(d)
-    const r = await $fetch<{ github: boolean }>('/api/admin/save', { method: 'POST', body: { data: d } })
+    const r = await $fetch<{ github: boolean; revision:string }>('/api/admin/save', { method: 'POST', body: { data: d, revision: revision.value } })
+    revision.value = r.revision
     dirty.value = false
     status.value = r.github ? 'Publié ✓ — visible sur le site d’ici quelques secondes' : 'Enregistré en local ✓'
   } catch (e: any) {
@@ -330,7 +341,7 @@ const blockTypes = Object.entries(blockLabels) as [EdBlockType, string][]
         </div>
         <span class="status" role="status">{{ status || (dirty ? 'Modifications non publiées' : 'À jour') }}</span>
         <button class="icon-btn" :disabled="!history.length" title="Annuler (Ctrl+Z)" @click="undo"><Undo2 :size="18" /></button>
-        <button class="primary" :disabled="saving || !dirty" @click="save">Publier</button>
+        <button class="primary" :disabled="saving || !dirty || !loaded" @click="save">Publier</button>
         <button class="icon-btn" title="Se déconnecter" @click="logout"><LogOut :size="17" /></button>
       </header>
 
