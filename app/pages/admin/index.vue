@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { LayoutDashboard, CalendarDays, CalendarCheck, Inbox, PanelsTopLeft, Image, Music, Languages, Search, Settings, ExternalLink, Plus, ChevronRight, Menu, X, Monitor, Tablet, Smartphone, ArrowLeft, Upload, Check, BookOpen } from 'lucide-vue-next'
+import { LayoutDashboard, CalendarDays, CalendarCheck, Inbox, PanelsTopLeft, Image, Music, Languages, Search, Settings, ExternalLink, Plus, ChevronRight, Menu, X, Monitor, Tablet, Smartphone, ArrowLeft, Upload, Check, BookOpen, History } from 'lucide-vue-next'
 import { site, photos, events, mixes, faq } from '~/data/site'
 import { agendaEvents, type AgendaEvent } from '~/data/agenda'
 import { experiences, experienceCategories, type Experience, type ExperienceCategory } from '~/data/experiences'
 useSeoMeta({title:'Administration',robots:'noindex, nofollow'})
-const sections=[{id:'dashboard',label:'Vue d’ensemble',icon:LayoutDashboard},{id:'events',label:'Événements',icon:CalendarDays},{id:'journal',label:'Journal des événements',icon:BookOpen},{id:'availability',label:'Disponibilités',icon:CalendarCheck},{id:'requests',label:'Réservations',icon:Inbox},{id:'pages',label:'Pages du site',icon:PanelsTopLeft},{id:'media',label:'Médiathèque',icon:Image},{id:'mixes',label:'Discographie',icon:Music},{id:'languages',label:'Traductions',icon:Languages},{id:'seo',label:'Référencement',icon:Search},{id:'settings',label:'Paramètres',icon:Settings}]
+const sections=[{id:'dashboard',label:'Vue d’ensemble',icon:LayoutDashboard},{id:'events',label:'Événements',icon:CalendarDays},{id:'journal',label:'Journal des événements',icon:BookOpen},{id:'availability',label:'Disponibilités',icon:CalendarCheck},{id:'requests',label:'Réservations',icon:Inbox},{id:'pages',label:'Pages du site',icon:PanelsTopLeft},{id:'media',label:'Médiathèque',icon:Image},{id:'mixes',label:'Discographie',icon:Music},{id:'languages',label:'Traductions',icon:Languages},{id:'seo',label:'Référencement',icon:Search},{id:'settings',label:'Paramètres',icon:Settings},{id:'activity',label:'Historique d’activité',icon:History}]
 const auth=ref<{authed:boolean;github:boolean}|null>(null), password=ref(''), busy=ref(false), loaded=ref(false)
 const revision=ref(''), unsaved=ref(false), conflicted=ref(false)
 async function loadStudio(){loaded.value=false;try{const d=await $fetch('/api/admin/studio');localEvents.value=d.events;localStories.value=d.stories;localDates.value=d.dates;revision.value=d.revision;unsaved.value=false;conflicted.value=false;loaded.value=true}catch{feedback.value='Impossible de charger les données. Réessayez.'}}
@@ -14,7 +14,13 @@ onMounted(async()=>{auth.value=await $fetch('/api/admin/me').catch(()=>({authed:
 async function persist(){if(!loaded.value||busy.value||conflicted.value)return false;unsaved.value=true;busy.value=true;try{const result=await $fetch('/api/admin/studio',{method:'POST',body:{events:localEvents.value,stories:localStories.value,dates:localDates.value,revision:revision.value}});revision.value=result.revision;unsaved.value=false;feedback.value='Enregistré et publié.';return true}catch(e:any){conflicted.value=e?.statusCode===409||e?.response?.status===409;feedback.value='Échec de l’enregistrement : '+(e?.data?.statusMessage||'réessayez');return false}finally{busy.value=false}}
 const active=ref('dashboard'), mobileMenu=ref(false), device=ref('desktop'), feedback=ref('')
 const title=computed(()=>sections.find(s=>s.id===active.value)?.label)
-function navigate(id:string){active.value=id;mobileMenu.value=false;feedback.value=''}
+type ActivityRow={id:string;at:string;action:string;detail?:string}
+const activity=ref<ActivityRow[]>([]), activityLoading=ref(false), activityError=ref(false), activityFilter=ref('all')
+const activityLabels:Record<string,string>={login:'Connexion',logout:'Déconnexion',editor_publish:'Publication des pages',studio_publish:'Publication du studio',editor_error:'Échec de publication des pages',studio_error:'Échec de publication du studio'}
+const visibleActivity=computed(()=>activity.value.filter(r=>activityFilter.value==='all'||(activityFilter.value==='sessions'?['login','logout'].includes(r.action):!['login','logout'].includes(r.action))))
+async function loadActivity(){activityLoading.value=true;activityError.value=false;try{activity.value=await $fetch<ActivityRow[]>('/api/admin/activity')}catch{activity.value=[];activityError.value=true}finally{activityLoading.value=false}}
+function navigate(id:string){active.value=id;mobileMenu.value=false;feedback.value='';if(id==='activity')void loadActivity()}
+function activityDate(at:string){return new Date(at).toLocaleString('fr-FR',{timeZone:'Europe/Paris',dateStyle:'short',timeStyle:'medium'})}
 const pageList=[{name:'Accueil',path:'/'},{name:'Présentation',path:'/presentation'},{name:'Prestations',path:'/prestations'},{name:'Expériences',path:'/experience'},{name:'Mixes',path:'/mixes'},{name:'Agenda',path:'/agenda'},{name:'Réserver',path:'/reserver'}]
 const page=ref(pageList[0]!)
 const fields=reactive({title:site.name,description:site.tagline,image:photos.hero.src,alt:photos.hero.alt,button:'Réserver un DJ set'})
@@ -63,7 +69,24 @@ function upload(e:Event){const file=(e.target as HTMLInputElement).files?.[0];if
       <div class="heading"><div><p class="overline">GESTION DU SITE</p><h1>{{title}}</h1></div><button v-if="active==='events'" class="primary" @click="editEvent(null)"><Plus :size="16"/> Nouvel événement</button><button v-else-if="active==='journal'" class="primary" @click="editStory(null)"><Plus :size="16"/> Nouvel article</button><button v-else-if="active==='pages'||active==='seo'||active==='settings'||active==='mixes'||active==='languages'" class="primary" @click="demoSave"><Check :size="16"/> Enregistrer l’aperçu</button></div>
       <p class="hint">Événements, journal et disponibilités : publication réelle. Les autres modules restent en aperçu ; utilisez l’éditeur visuel pour modifier les pages.</p>
       <p v-if="feedback" role="status" class="feedback">{{feedback}}</p><div v-if="unsaved" class="panel"><p>Modifications non publiées, conservées dans cet onglet.</p><button v-if="!conflicted" class="primary" @click="persist">Réessayer la publication</button><button v-else class="primary" @click="reloadConflict">Recharger la version publiée</button><button class="quiet" @click="copyUnsaved">Copier mes modifications</button></div>
-      <template v-if="active==='dashboard'">
+      <template v-if="active==='activity'">
+        <section class="panel">
+          <p>Connexions, déconnexions explicites et publications depuis l’activation du journal. Compte partagé : auteur individuel non identifiable.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0">
+            <label>Filtrer <select v-model="activityFilter"><option value="all">Tout</option><option value="sessions">Connexions et déconnexions</option><option value="changes">Modifications et erreurs</option></select></label>
+            <button class="quiet" :disabled="activityLoading" @click="loadActivity">Actualiser</button>
+          </div>
+          <p v-if="activityLoading" role="status">Chargement…</p>
+          <p v-else-if="activityError" role="alert">Historique indisponible. Réessayez.</p>
+          <p v-else-if="!visibleActivity.length">Aucune activité enregistrée pour ce filtre.</p>
+          <div v-else v-for="row in visibleActivity" :key="row.id" style="border-top:1px solid #8884;padding:12px 0">
+            <strong>{{activityLabels[row.action] || row.action}}</strong>
+            <p>{{activityDate(row.at)}} · heure de Paris</p><p v-if="row.detail">{{row.detail}}</p>
+          </div>
+          <small>90 derniers jours, jusqu’à 1 000 entrées. Les brouillons non publiés et la fermeture du navigateur ne sont pas enregistrés.</small>
+        </section>
+      </template>
+      <template v-else-if="active==='dashboard'">
         <div class="metrics"><button @click="navigate('events')"><CalendarDays :size="19"/><span>Événements</span><strong>{{localEvents.length}}</strong></button><button @click="navigate('requests')"><Inbox :size="19"/><span>Demandes reçues</span><strong>—</strong></button><button @click="navigate('pages')"><PanelsTopLeft :size="19"/><span>Pages</span><strong>{{pageList.length}}</strong></button><button @click="navigate('media')"><Image :size="19"/><span>Images</span><strong>{{media.length}}</strong></button></div>
         <div class="split"><section class="panel"><h2>Prochaines dates</h2><div v-for="e in localEvents" :key="e.id" class="line"><div><strong>{{e.title}}</strong><small>{{e.start.slice(0,10)}} · {{e.city}}</small></div><button class="quiet" @click="navigate('events')">Gérer <ChevronRight :size="15"/></button></div></section><section class="panel"><h2>Accès rapides</h2><button class="quick" @click="navigate('events');editEvent(null)"><Plus :size="17"/> Créer un événement <ChevronRight :size="15"/></button><button class="quick" @click="navigate('availability')"><CalendarCheck :size="17"/> Bloquer une date <ChevronRight :size="15"/></button><button class="quick" @click="navigate('pages')"><PanelsTopLeft :size="17"/> Modifier le site <ChevronRight :size="15"/></button></section></div>
       </template>

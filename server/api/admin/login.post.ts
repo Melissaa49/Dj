@@ -10,5 +10,6 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, statusMessage: 'Mot de passe incorrect' })
   }
   setCookie(event, 'nino_admin', sessionToken(), { httpOnly: true, secure: !import.meta.dev, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 24 * 30 })
-  return { ok: true }
+  const activityRecorded = await recordAdminActivity('login')
+  return { ok: true, activityRecorded }
 })
