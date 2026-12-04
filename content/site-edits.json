@@ -1,5 +1,15 @@
 {
   "version": 1,
   "theme": {},
-  "pages": {}
+  "pages": {
+    "/": {
+      "edits": {
+        "p6.3.1": {
+          "html": "Créons ensemble un événement <br data-v-42fef228=\"\">à votre image"
+        }
+      },
+      "blocks": {}
+    }
+  },
+  "updatedAt": "2026-12-04T22:19:24.582Z"
 }
