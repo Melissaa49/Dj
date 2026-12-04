@@ -1,0 +1,101 @@
+{
+  "events": [
+    {
+      "id": "sainte-barbe-les-touches-2026",
+      "title": "Sainte-Barbe",
+      "start": "2026-12-05T20:00:00+01:00",
+      "end": "2026-12-06T02:00:00+01:00",
+      "visibility": "public",
+      "city": "Les Touches (44), France",
+      "venue": "",
+      "address": "",
+      "description": "DJ set à l’occasion de la Sainte-Barbe. Les modalités d’accès et le lieu précis restent à confirmer.",
+      "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745",
+      "preview": true
+    }
+  ],
+  "stories": [
+    {
+      "slug": "halloween-les-krapados",
+      "title": "Halloween aux Krapados",
+      "date": "2026-10-30",
+      "dateLabel": "30 octobre 2026",
+      "city": "Saint-Lyphard",
+      "category": "etablissement",
+      "status": "archive",
+      "excerpt": "Une programmation Halloween au restaurant Les Krapados.",
+      "paragraphs": [
+        "NINO ARANGIO figurait dans la programmation annoncée pour la soirée Halloween du restaurant, entre cocktails, buffet et ambiance festive.",
+        "Cette fiche présente la programmation publique ; le reportage et les photos de la prestation restent à compléter."
+      ],
+      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745",
+      "coverAlt": "Ambiance de soirée, photographie illustrative",
+      "illustrative": true,
+      "featured": false,
+      "gallery": [],
+      "videos": [],
+      "audio": "",
+      "source": "https://www.jds.fr/saint-nazaire/manifestations/halloween/halloween-party-1825474_A",
+      "sourceLabel": "Voir la programmation",
+      "seoTitle": "",
+      "seoDescription": "",
+      "agendaId": ""
+    },
+    {
+      "slug": "les-nantais-la-carriere",
+      "title": "Les Nantais — La Carrière",
+      "date": "2026-09-27",
+      "dateLabel": "27 septembre 2026",
+      "city": "Saint-Herblain",
+      "category": "etablissement",
+      "status": "archive",
+      "excerpt": "Une programmation musicale pour la clôture de saison de la guinguette.",
+      "paragraphs": [
+        "Un DJ set de NINO ARANGIO était annoncé de 16 h à 20 h pour la clôture de saison de la guinguette Les Nantais.",
+        "Les images et le récit de la prestation restent à compléter."
+      ],
+      "cover": "https://images.unsplash.com/photo-1602212356541-b9b31ea96a42",
+      "coverAlt": "Ambiance extérieure au coucher du soleil, photographie illustrative",
+      "illustrative": true,
+      "featured": false,
+      "gallery": [],
+      "videos": [],
+      "audio": "",
+      "source": "https://www.bigcitynantes.fr/que-faire-a-nantes/week-end-de-cloture-de-la-guinguette-les-nantais/",
+      "sourceLabel": "Voir la programmation",
+      "seoTitle": "",
+      "seoDescription": "",
+      "agendaId": ""
+    },
+    {
+      "slug": "kollab-db7-autos",
+      "title": "KOLLAB — Live @ DB7 Autos",
+      "date": "2021",
+      "dateLabel": "2021",
+      "city": "Guérande",
+      "category": "artistique",
+      "status": "reportage",
+      "excerpt": "Un DJ set en collaboration avec Chris Da Goya, dans un lieu insolite.",
+      "paragraphs": [
+        "Une collaboration artistique entre NINO ARANGIO et Chris Da Goya, enregistrée chez DB7 Autos à Guérande. Retrouvez le live original pour découvrir cette rencontre musicale."
+      ],
+      "cover": "https://images.unsplash.com/photo-1571266028243-d220c6a7edbf",
+      "coverAlt": "Photographie illustrative de DJ set",
+      "illustrative": true,
+      "featured": true,
+      "gallery": [],
+      "videos": [],
+      "audio": "",
+      "source": "https://www.youtube.com/watch?v=akdFLWsOG5I",
+      "sourceLabel": "Découvrir le live",
+      "seoTitle": "",
+      "seoDescription": "",
+      "agendaId": ""
+    }
+  ],
+  "dates": {},
+  "hiddenPages": [
+    "/presentation",
+    "/prestations"
+  ]
+}
