@@ -94,7 +94,7 @@ function prune(d: SiteEdits) {
 }
 
 async function save() {
-  if (!loaded.value || saving.value) return
+  if (!loaded.value || saving.value || uploading.value) return
   saving.value = true
   status.value = 'Publication…'
   try {
@@ -141,11 +141,13 @@ const sections = ref<Section[]>([])
 const themeDefaults = ref<Record<string, string>>({})
 let runtime: any = null
 let pendingSelect = ''
+const heroImage = ref<Info|null>(null)
+const heroText = ref<{id:string;label:string}[]>([])
 
 function push() {
   runtime?.render(clone(data.value))
 }
-watch(pagePath, () => { runtime = null; sel.value = null; sections.value = [] })
+watch(pagePath, () => { runtime = null; sel.value = null; sections.value = []; heroImage.value = null; heroText.value = [] })
 
 if (import.meta.client) {
   ;(window as any).__ninoEditor = {
@@ -160,6 +162,8 @@ if (import.meta.client) {
     },
     sections(list: Section[]) {
       sections.value = list
+      heroImage.value = runtime?.heroImage() || null
+      heroText.value = runtime?.heroText() || []
       if (pendingSelect) { const id = pendingSelect; pendingSelect = ''; runtime?.select(id) }
     },
     textEdited(id: string, html: string) {
@@ -220,6 +224,8 @@ async function compress(file: File): Promise<Blob> {
 }
 async function replaceImage(id: string, file: File) {
   if (!file.type.startsWith('image/')) return
+  if (uploading.value) return
+  const targetPage = pageKey.value
   uploading.value = true
   status.value = 'Envoi de l’image…'
   try {
@@ -228,7 +234,8 @@ async function replaceImage(id: string, file: File) {
     fd.append('file', blob, file.name.replace(/\.[^.]+$/, '') + (blob.type === 'image/webp' ? '.webp' : '.' + file.name.split('.').pop()))
     const { url } = await $fetch<{ url: string }>('/api/admin/upload', { method: 'POST', body: fd })
     commit((d) => {
-      const e = editOf(d, id)
+      const p = pageOf(d, scopeKey(id, targetPage))
+      const e = (p.edits[id] ||= {})
       e.src = url
       if (!e.alt) e.alt = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ')
     })
@@ -238,6 +245,11 @@ async function replaceImage(id: string, file: File) {
   } finally {
     uploading.value = false
   }
+}
+function resetHeroImage() {
+  const id = heroImage.value?.id
+  if (!id) return
+  commit(d => { const e = editOf(d,id); delete e.src; delete e.alt })
 }
 function onPick(e: Event, id: string) {
   const f = (e.target as HTMLInputElement).files?.[0]
@@ -344,7 +356,7 @@ const blockTypes = Object.entries(blockLabels) as [EdBlockType, string][]
         </div>
         <span class="status" role="status">{{ status || (dirty ? 'Modifications non publiées' : 'À jour') }}</span>
         <button class="icon-btn" :disabled="!history.length" title="Annuler (Ctrl+Z)" @click="undo"><Undo2 :size="18" /></button>
-        <button class="primary" :disabled="saving || !dirty || !loaded" @click="save">Publier</button>
+        <button class="primary" :disabled="saving || uploading || !dirty || !loaded" @click="save">Publier</button>
         <button class="icon-btn" title="Se déconnecter" @click="logout"><LogOut :size="17" /></button>
       </header>
 
@@ -358,6 +370,17 @@ const blockTypes = Object.entries(blockLabels) as [EdBlockType, string][]
         <!-- Sections de la page -->
         <div v-if="tab === 'sections'" class="pane">
           <p class="hint">Glissez les sections pour changer leur ordre. Cliquez sur un élément dans l’aperçu pour le modifier, double-cliquez sur un texte pour l’écrire.</p>
+          <div v-if="heroImage" class="group">
+            <h3>Bannière — photo de fond</h3>
+            <img :src="heroImage.src" alt="Photo actuelle de la bannière" class="thumb">
+            <label class="drop" @dragover.prevent @drop.prevent="onDrop($event, heroImage.id)">
+              <Upload :size="18"/> {{ uploading ? 'Envoi…' : 'Changer la photo de fond' }}
+              <input type="file" accept="image/*" :disabled="uploading || !loaded" @change="onPick($event, heroImage.id)">
+            </label>
+            <button class="quiet" @click="resetHeroImage"><RotateCcw :size="14"/> Rétablir la photo d’origine</button>
+            <button v-for="item in heroText" :key="item.id" class="secondary" @click="runtime?.select(item.id);runtime?.edit(item.id)"><Type :size="15"/> Modifier : {{item.label}}</button>
+            <p class="hint small">Cliquez sur Publier pour enregistrer vos modifications sur le site.</p>
+          </div>
           <ul class="sections">
             <li
               v-for="(s, i) in sections" :key="s.key" draggable="true" :class="{ off: s.hidden, cur: sel?.id === s.key }"

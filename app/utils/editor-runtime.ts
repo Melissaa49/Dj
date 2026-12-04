@@ -151,6 +151,14 @@ export function startRuntime() {
       const el = byId(id)
       if (el && isText(el)) startEditing(el)
     },
+    heroImage() {
+      const img = document.querySelector<HTMLElement>('#contenu .journal-hero__image img[data-ed]')
+      return img ? info(img) : null
+    },
+    heroText() {
+      const root = document.querySelector('#contenu .journal-intro')
+      return root ? Array.from(root.querySelectorAll<HTMLElement>('.journal-label,h1,.journal-tagline,.lead')).filter(el => el.dataset.ed).map(el => ({ id: el.dataset.ed!, label: el.tagName === 'H1' ? 'Titre' : el.classList.contains('journal-label') ? 'Petit titre' : el.classList.contains('journal-tagline') ? 'Sous-titre' : 'Texte de présentation' })) : []
+    },
     themeDefaults: () => themeDefaults
   }
   ;(window as any).__ninoRuntime = api
