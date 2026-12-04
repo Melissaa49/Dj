@@ -30,6 +30,8 @@ watch(open, (value) => {
 const closeMenu = () => { open.value = false }
 
 const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash : route.path === to
+const { data: studioVisibility } = useStudioContent()
+const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.value?.hiddenPages?.includes(link.to)))
 </script>
 
 <template>
@@ -41,7 +43,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
 
       <nav class="nav" aria-label="Navigation principale">
         <NuxtLink
-          v-for="link in navLinks"
+          v-for="link in visibleLinks"
           :key="link.to"
           :to="link.to"
           class="nav__link"
@@ -51,7 +53,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
         </NuxtLink>
       </nav>
 
-      <NuxtLink to="/reserver" class="btn header__cta">Réserver</NuxtLink>
+      <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn header__cta">Réserver</NuxtLink>
 
       <button
         class="burger"
@@ -69,7 +71,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
       <div v-if="open" id="menu-mobile" class="menu">
         <nav class="menu__nav" aria-label="Navigation mobile">
           <NuxtLink
-            v-for="(link, i) in navLinks"
+            v-for="(link, i) in visibleLinks"
             :key="link.to"
             :to="link.to"
             class="menu__link display"
@@ -80,7 +82,7 @@ const isActive = (to: string) => to === '/' ? route.path === '/' && !route.hash 
             {{ link.label }}
           </NuxtLink>
         </nav>
-        <NuxtLink to="/reserver" class="btn btn--solid menu__cta" @click="closeMenu">
+        <NuxtLink v-if="!studioVisibility?.hiddenPages?.includes('/reserver')" to="/reserver" class="btn btn--solid menu__cta" @click="closeMenu">
           Réserver votre date
           <UiArrowIcon />
         </NuxtLink>

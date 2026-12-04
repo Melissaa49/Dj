@@ -1,15 +1,19 @@
 import { agendaEvents, availability, type AgendaEvent } from '../../app/data/agenda'
 import { experiences, type Experience } from '../../app/data/experiences'
+const hideablePages = new Set(['/presentation','/prestations','/experience','/mixes','/agenda','/reserver','/contact'])
+function normalizeHiddenPages(value: unknown): string[] {
+  return Array.isArray(value) ? [...new Set(value.filter((p): p is string => typeof p === 'string' && hideablePages.has(p)))] : []
+}
 const FILE = 'content/studio.json'
 type Dates = Record<string, 'available'|'unavailable'|'pending'>
-export type StudioData = { events: AgendaEvent[]; stories: Experience[]; dates: Dates }
+export type StudioData = { events: AgendaEvent[]; stories: Experience[]; dates: Dates; hiddenPages: string[] }
 export async function readStudioSnapshot(): Promise<{data:StudioData;revision:string}> {
   const snapshot = await readVersionedRepoFile(FILE,true)
-  if (!snapshot.data) return {data:{events:agendaEvents,stories:experiences,dates:availability},revision:snapshot.revision}
+  if (!snapshot.data) return {data:{events:agendaEvents,stories:experiences,dates:availability,hiddenPages:[]},revision:snapshot.revision}
   try {
     const data=JSON.parse(snapshot.data.toString('utf8'))
     if (!data || !Array.isArray(data.events) || !Array.isArray(data.stories) || !data.dates || typeof data.dates!=='object' || Array.isArray(data.dates)) throw Error('Invalid content')
-    return {data,revision:snapshot.revision}
+    return {data:{...data,hiddenPages:normalizeHiddenPages(data.hiddenPages)},revision:snapshot.revision}
   } catch { throw createError({statusCode:503,statusMessage:'Contenu enregistré illisible : publication bloquée.'}) }
 }
 export async function readStudio(): Promise<StudioData> {
@@ -32,11 +36,11 @@ export function validateStudio(input: any): StudioData {
   if(new Set(events.map(e=>e.id)).size!==events.length||new Set(stories.map(s=>s.slug)).size!==stories.length) return bad()
   const dates: Dates={}
   for(const [k,v] of Object.entries(input.dates)) {if(!dateKey(k)||!['available','unavailable','pending'].includes(String(v))) return bad();dates[k]=v as Dates[string]}
-  return {events,stories,dates}
+  return {events,stories,dates,hiddenPages:normalizeHiddenPages(input.hiddenPages)}
 }
 export async function saveStudio(data: StudioData, revision: unknown) {
-  return await writeVersionedRepoFile(FILE,Buffer.from(JSON.stringify(data,null,2)+'\n'),'studio : publication des événements et expériences',revision,true)
+  return await writeVersionedRepoFile(FILE,Buffer.from(JSON.stringify(data,null,2)+'\n'),'studio : publication du contenu et de la visibilité',revision,true)
 }
 export function publicStudio(data: StudioData): StudioData {
-  return {events:data.events.map(e=>e.visibility==='private'?{id:e.id,title:'Événement privé',start:e.start,end:e.end,visibility:e.visibility,city:''}:e),stories:data.stories.filter(s=>s.status!=='draft'),dates:data.dates}
+  return {events:data.events.map(e=>e.visibility==='private'?{id:e.id,title:'Événement privé',start:e.start,end:e.end,visibility:e.visibility,city:''}:e),stories:data.stories.filter(s=>s.status!=='draft'),dates:data.dates,hiddenPages:data.hiddenPages}
 }

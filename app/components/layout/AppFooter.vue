@@ -2,6 +2,8 @@
 import { navLinks, site } from '~/data/site'
 
 const year = new Date().getFullYear()
+const { data: studioVisibility } = useStudioContent()
+const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.value?.hiddenPages?.includes(link.to)))
 </script>
 
 <template>
@@ -15,7 +17,7 @@ const year = new Date().getFullYear()
 
       <nav class="footer__col" aria-label="Pied de page">
         <span class="eyebrow">Navigation</span>
-        <NuxtLink v-for="link in navLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
+        <NuxtLink v-for="link in visibleLinks" :key="link.to" :to="link.to">{{ link.label }}</NuxtLink>
       </nav>
 
       <div class="footer__col">
