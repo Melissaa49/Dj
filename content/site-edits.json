@@ -9,7 +9,21 @@
         }
       },
       "blocks": {}
+    },
+    "/reserver": {
+      "edits": {
+        "p1.0.1.0.0.1": {
+          "html": "Imaginons ensemble votre événement."
+        },
+        "p0": {
+          "hidden": true
+        },
+        "p1.0.0.0": {
+          "hidden": true
+        }
+      },
+      "blocks": {}
     }
   },
-  "updatedAt": "2026-12-04T22:19:24.582Z"
+  "updatedAt": "2026-12-04T22:22:04.438Z"
 }
