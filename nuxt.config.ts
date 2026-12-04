@@ -33,7 +33,9 @@ export default defineNuxtConfig({
   },
 
   sitemap: {
-    autoLastmod: true
+    autoLastmod: true,
+    // Visibility is published at runtime; do not serve a stale sitemap.
+    cacheMaxAgeSeconds: 0
   },
 
   // On utilise notre propre image OG statique (public/og-image.jpg).
