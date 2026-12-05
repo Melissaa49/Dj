@@ -481,8 +481,19 @@ onBeforeUnmount(() => {
   .hero { display:flex; flex-direction:column; align-items:stretch; min-height:0; padding-top:76px; }
   .hero__media { position:relative; inset:auto; height:clamp(190px,56.25vw,405px); width:100%; z-index:0; order:0; overflow:hidden; background:#090909; }
   .hero__video { object-fit:cover; object-position:50% 50%; width:100%; height:100%; filter:brightness(1.35); }
-  /* Lift shadows specifically on the left of the already graded video. */
-  .hero__media::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.09) 24%,transparent 64%); mix-blend-mode:screen; }
+  /* Correct the left-side exposure locally, including on iOS Safari.
+     A feathered backdrop filter boosts actual video detail rather than adding a white veil. */
+  .hero__media::after {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(90deg,rgba(219,184,126,.055),transparent 65%);
+    -webkit-backdrop-filter:brightness(2.4) contrast(.88);
+    backdrop-filter:brightness(2.4) contrast(.88);
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 18%,rgba(0,0,0,.7) 35%,transparent 68%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 18%,rgba(0,0,0,.7) 35%,transparent 68%);
+  }
+  @supports not ((backdrop-filter:brightness(2)) or (-webkit-backdrop-filter:brightness(2))) {
+    .hero__media::after { background:linear-gradient(90deg,rgba(219,184,126,.20),rgba(219,184,126,.10) 30%,transparent 68%); }
+  }
   .hero__veil { z-index:1; background:linear-gradient(180deg,transparent 0%,transparent 88%,#000 100%); }
   .hero__content { order:1; position:relative; z-index:1; padding-top:12px; padding-bottom:30px; text-align:center; }
   .hero__title { font-size:clamp(1.7rem,6.6vw,2.4rem); line-height:1.15; }
