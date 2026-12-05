@@ -480,8 +480,10 @@ onBeforeUnmount(() => {
 @media(max-width:720px){
   .hero { display:flex; flex-direction:column; align-items:stretch; min-height:0; padding-top:76px; }
   .hero__media { position:relative; inset:auto; height:clamp(190px,56.25vw,405px); width:100%; z-index:0; order:0; overflow:hidden; background:#090909; }
-  .hero__video { object-fit:cover; object-position:50% 50%; width:100%; height:100%; filter:brightness(1.22); }
-  .hero__veil { background:linear-gradient(180deg,rgba(0,0,0,.04),transparent 12%,transparent 88%,#000 100%); }
+  .hero__video { object-fit:cover; object-position:50% 50%; width:100%; height:100%; filter:brightness(1.35); }
+  /* Lift shadows specifically on the left of the already graded video. */
+  .hero__media::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.09) 24%,transparent 64%); mix-blend-mode:screen; }
+  .hero__veil { z-index:1; background:linear-gradient(180deg,transparent 0%,transparent 88%,#000 100%); }
   .hero__content { order:1; position:relative; z-index:1; padding-top:12px; padding-bottom:30px; text-align:center; }
   .hero__title { font-size:clamp(1.7rem,6.6vw,2.4rem); line-height:1.15; }
   .hero__tagline { flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 8px; margin-top:8px; font-size:.62rem; letter-spacing:.06em; }
