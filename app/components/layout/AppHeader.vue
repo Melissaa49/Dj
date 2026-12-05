@@ -298,27 +298,40 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
   }
 }
 
-/* Compact booking action in the mobile navigation only. */
+/* Mobile: reserve the right edge for the menu, independently of the CTA. */
 @media (max-width: 720px) {
-  .header__inner { gap: clamp(8px, 3vw, 14px); }
-  .header__cta.btn {
-    display: inline-flex;
-    margin-left: auto;
-    flex: 0 0 auto;
-    min-height: 44px;
-    padding: 8px clamp(10px, 3vw, 16px);
-    border: 1px solid rgba(219,184,126,.75);
-    border-radius: 6px;
-    background: transparent;
-    color: #dbb87e;
-    font-size: .64rem;
-    font-weight: 500;
-    letter-spacing: .095em;
-    white-space: nowrap;
-    line-height: 1.2;
+  .header__inner {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto 44px;
+    column-gap: 10px;
+    padding-inline: clamp(12px, 5vw, 24px);
   }
-  .header__cta.btn:hover, .header__cta.btn:active { background: #dbb87e; color: #000; }
-  .burger { flex: 0 0 44px; margin-left: 0; }
-  .logo__image { width: clamp(98px, 31vw, 125px); }
+  .logo { grid-column:1; min-width:0; justify-self:start; }
+  .logo__image { width:125px; max-width:100%; }
+  .header__cta.btn {
+    grid-column:2;
+    display:inline-flex !important;
+    justify-self:end;
+    margin:0 !important;
+    width:auto !important;
+    min-width:0 !important;
+    min-height:44px !important;
+    height:44px !important;
+    padding:0 10px !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    color:#dbb87e !important;
+    font-size:11px !important;
+    font-weight:500;
+    letter-spacing:.075em !important;
+    white-space:nowrap;
+    line-height:1.2;
+    text-decoration:underline;
+    text-decoration-color:rgba(219,184,126,.65);
+    text-underline-offset:6px;
+  }
+  .header__cta.btn:hover, .header__cta.btn:active { color:#fff !important; }
+  .burger { grid-column:3; justify-self:end; margin:0 !important; width:44px; height:44px; }
 }
 </style>
