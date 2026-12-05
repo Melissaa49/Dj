@@ -297,4 +297,28 @@ const visibleLinks = computed(() => navLinks.filter(link => !studioVisibility.va
     box-sizing: border-box;
   }
 }
+
+/* Compact booking action in the mobile navigation only. */
+@media (max-width: 720px) {
+  .header__inner { gap: clamp(8px, 3vw, 14px); }
+  .header__cta.btn {
+    display: inline-flex;
+    margin-left: auto;
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px clamp(10px, 3vw, 16px);
+    border: 1px solid rgba(219,184,126,.75);
+    border-radius: 6px;
+    background: transparent;
+    color: #dbb87e;
+    font-size: .64rem;
+    font-weight: 500;
+    letter-spacing: .095em;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .header__cta.btn:hover, .header__cta.btn:active { background: #dbb87e; color: #000; }
+  .burger { flex: 0 0 44px; margin-left: 0; }
+  .logo__image { width: clamp(98px, 31vw, 125px); }
+}
 </style>
