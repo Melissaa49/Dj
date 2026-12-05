@@ -480,7 +480,7 @@ onBeforeUnmount(() => {
 @media(max-width:720px){
   .hero { display:flex; flex-direction:column; align-items:stretch; min-height:0; padding-top:76px; }
   .hero__media { position:relative; inset:auto; height:clamp(190px,56.25vw,405px); width:100%; z-index:0; order:0; overflow:hidden; background:#090909; }
-  .hero__video { object-fit:cover; object-position:50% 50%; width:100%; height:100%; filter:brightness(1.35); }
+  .hero__video { object-fit:cover; object-position:50% 50%; width:100%; height:100%; filter:brightness(1.35); transform:scale(1.14); transform-origin:100% 50%; }
   /* Exposure only: preserve true blacks, without a colored or gray overlay. */
   .hero__media::after {
     content:''; position:absolute; inset:0; pointer-events:none;
